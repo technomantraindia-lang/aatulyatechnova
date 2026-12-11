@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Aatulya Technova — Engineering Desk &amp; RFQ Portal</title>
+  <meta name="description" content="Contact Aatulya Technova for precision CNC Machining, Sheet Metal Fabrication, Forging, Container Corner Blocks, and Aluminium Pressure Die Casting enquiries." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy: #041638;
+      --cobalt: #0066B3;
+      --cyan: #009FE3;
+      --star: #00B4F0;
+      --amber: #C85A17;
+      --white: #FFFFFF;
+      --slate-50: #F4F7FA;
+      --slate-100: #E9EEF4;
+      --border: #CFD9E5;
+      --ink: #1E293B;
+      --muted: #475569;
+      --font-display: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --max-w: 1360px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--white);
+      color: var(--ink);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--white);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    svg {
+      max-width: 100%;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding-left: 32px;
+        padding-right: 32px;
+      }
+    }
+
+    .drafting-grid {
+      background-image:
+        linear-gradient(to right, rgba(4, 22, 56, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(4, 22, 56, 0.035) 1px, transparent 1px);
+      background-size: 38px 38px;
+    }
+
+    /* TOP UTILITY & HEADER */
+    .top-utility {
+      background-color: var(--slate-50);
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .top-utility-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 7px;
+      padding-bottom: 7px;
+    }
+
+    .utility-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background-color: rgba(255, 255, 255, 0.98);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-main {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+
+    .logo-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+
+    .logo-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .logo-technova {
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.34em;
+      color: var(--cobalt);
+      text-transform: uppercase;
+      margin-top: 3px;
+      padding-left: 2px;
+    }
+
+    .logo-tagline {
+      font-family: var(--font-sans);
+      font-size: 7.2px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    @media (min-width: 1180px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .nav-links a {
+      padding: 6px 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--cobalt);
+      border-bottom-color: var(--cobalt);
+    }
+
+    .btn-cobalt {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--cobalt);
+      color: var(--white);
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 11px 22px;
+      border: 1px solid var(--cobalt);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-cobalt:hover {
+      background-color: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .btn-outline-navy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--white);
+      color: var(--navy);
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 11px 22px;
+      border: 1px solid var(--navy);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-outline-navy:hover {
+      background-color: var(--navy);
+      color: var(--white);
+    }
+
+    .mobile-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 10px;
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    @media (min-width: 1180px) {
+      .mobile-toggle {
+        display: none;
+      }
+    }
+
+    .mobile-nav {
+      display: none;
+      background-color: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 10px 20px 18px;
+    }
+
+    .mobile-nav.open {
+      display: block;
+    }
+
+    .mobile-nav a {
+      display: block;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    /* UNIQUE CONTACT HERO */
+    .contact-hero {
+      background-color: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding-top: 56px;
+      padding-bottom: 52px;
+    }
+
+    .contact-hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: end;
+    }
+
+    @media (min-width: 1024px) {
+      .contact-hero-grid {
+        grid-template-columns: 8fr 4fr;
+      }
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      background-color: var(--slate-100);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cobalt);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .contact-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(38px, 5vw, 62px);
+      font-weight: 800;
+      color: var(--navy);
+      text-transform: uppercase;
+      line-height: 1.02;
+      margin: 16px 0 14px 0;
+    }
+
+    .contact-h1 span {
+      color: var(--cobalt);
+    }
+
+    .sla-panel {
+      background-color: var(--navy);
+      color: var(--white);
+      padding: 22px;
+      border-left: 4px solid var(--cyan);
+    }
+
+    /* 3-CHANNEL DIRECT DESK STRIP */
+    .channel-strip {
+      background-color: var(--slate-50);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .channel-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 768px) {
+      .channel-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .channel-card {
+      padding: 24px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: background-color 0.2s ease;
+    }
+
+    .channel-card:hover {
+      background-color: var(--white);
+    }
+
+    @media (min-width: 768px) {
+      .channel-card {
+        border-bottom: none;
+        border-right: 1px solid var(--border);
+      }
+      .channel-card:first-child {
+        padding-left: 0;
+      }
+      .channel-card:last-child {
+        border-right: none;
+        padding-right: 0;
+      }
+    }
+
+    /* MAIN ASYMMETRIC CONSOLE */
+    .console-section {
+      padding-top: 64px;
+      padding-bottom: 72px;
+      background-color: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .console-frame {
+      display: grid;
+      grid-template-columns: 1fr;
+      border: 1px solid var(--border);
+      background-color: var(--white);
+      box-shadow: 0 18px 40px rgba(4, 22, 56, 0.06);
+    }
+
+    @media (min-width: 1024px) {
+      .console-frame {
+        grid-template-columns: 4.5fr 7.5fr;
+      }
+    }
+
+    .console-sidebar {
+      background-color: var(--navy);
+      color: var(--white);
+      padding: 32px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .dept-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .dept-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #E2E8F0;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .dept-btn:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-color: var(--cyan);
+    }
+
+    .dept-btn.active {
+      background-color: var(--cobalt);
+      border-color: var(--cyan);
+      color: var(--white);
+    }
+
+    .console-form-wrap {
+      padding: 28px 24px;
+      background-color: var(--white);
+    }
+
+    @media (min-width: 640px) {
+      .console-form-wrap {
+        padding: 36px;
+      }
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .field-lbl {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 10px 12px;
+      background-color: var(--slate-50);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 13.5px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: var(--cobalt);
+      background-color: var(--white);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .grade-quick-chip {
+      padding: 4px 9px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      background-color: var(--slate-100);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .grade-quick-chip:hover {
+      border-color: var(--cobalt);
+      background-color: var(--white);
+    }
+
+    .upload-box {
+      padding: 14px;
+      border: 1px dashed var(--cobalt);
+      background-color: var(--slate-50);
+    }
+
+    /* FAQ & LOCATION SECTION */
+    .faq-section {
+      padding-top: 64px;
+      padding-bottom: 64px;
+      background-color: var(--slate-50);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    @media (min-width: 1024px) {
+      .faq-grid {
+        grid-template-columns: 7fr 5fr;
+      }
+    }
+
+    .faq-item {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      padding: 16px 18px;
+      background: none;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--navy);
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .faq-a {
+      display: none;
+      padding: 0 18px 16px 18px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.65;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
+    }
+
+    .location-card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* FOOTER */
+    .site-footer {
+      background-color: var(--white);
+      padding-top: 48px;
+      padding-bottom: 36px;
+    }
+
+    .footer-cols {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-cols {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .footer-cols {
+        grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      }
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 10px 0 0 0;
+      padding: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .footer-links li {
+      margin-bottom: 7px;
+    }
+
+    .footer-links a:hover {
+      color: var(--cobalt);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. TOP UTILITY BAR -->
+  <div class="top-utility">
+    <div class="container top-utility-inner">
+      <div class="utility-group">
+        <a href="mailto:sales@aatulyatechnova.com" style="display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--navy);">
+          <svg width="14" height="14" style="width:14px;height:14px;color:var(--cobalt);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          <span>sales@aatulyatechnova.com</span>
+        </a>
+        <span style="color:var(--border);">|</span>
+        <span style="font-family:var(--font-mono);font-size:11px;color:var(--muted);">aatulyatechnova.com</span>
+      </div>
+      <div class="utility-group">
+        <span style="color:var(--muted);font-size:11.5px;">From Raw Material to Finished Component &bull; Complete Manufacturing Solutions</span>
+        <span style="color:var(--border);">|</span>
+        <a href="#rfq-console" style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);text-transform:uppercase;">Submit CAD / RFQ &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. STICKY HEADER -->
+  <header class="site-header">
+    <div class="container header-main">
+      <a href="index.html" class="logo-lockup" aria-label="Aatulya Technova Home">
+        <svg width="46" height="44" style="width:46px;height:44px;" viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="at-facet-l" x1="25" y1="95" x2="62" y2="12" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#041638"/>
+              <stop offset="55%" stop-color="#00529B"/>
+              <stop offset="100%" stop-color="#0088D1"/>
+            </linearGradient>
+            <linearGradient id="at-facet-r" x1="58" y1="12" x2="92" y2="95" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#00AEEF"/>
+              <stop offset="50%" stop-color="#0066B3"/>
+              <stop offset="100%" stop-color="#041638"/>
+            </linearGradient>
+            <linearGradient id="at-swoosh" x1="16" y1="96" x2="104" y2="34" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#00529B"/>
+              <stop offset="55%" stop-color="#008FD5"/>
+              <stop offset="100%" stop-color="#00C4FF"/>
+            </linearGradient>
+          </defs>
+          <polygon points="58,10 24,95 40,95 63,34" fill="url(#at-facet-l)"/>
+          <polygon points="58,10 66,30 94,95 77,95 54,36" fill="url(#at-facet-r)"/>
+          <polygon points="58,10 65,28 54,36" fill="#38BDF8"/>
+          <path d="M16 96 C36 66, 65 44, 102 35 C72 47, 45 69, 25 96 Z" fill="url(#at-swoosh)"/>
+          <path d="M27 76 C45 57, 68 43, 98 36 C73 44, 51 58, 32 76 Z" fill="#009FE3" opacity="0.78"/>
+          <path d="M103 24 L105.5 32.5 L114 35 L105.5 37.5 L103 46 L100.5 37.5 L92 35 L100.5 32.5 Z" fill="#00B4F0"/>
+        </svg>
+
+        <div class="logo-meta">
+          <svg width="174" height="21" style="width:174px;height:21px;" viewBox="0 0 260 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 28 L16 5 L28 28 L22.5 28 L16 15.5 L9.5 28 Z" fill="#041638"/>
+            <path d="M35 28 L47 5 L59 28 L53.5 28 L47 15.5 L40.5 28 Z" fill="#041638"/>
+            <path d="M64 6 H89 V11 H79.2 V28 H73.8 V11 H64 Z" fill="#041638"/>
+            <path d="M96 6 H101.5 V18.5 C101.5 22 103.8 23.8 107.5 23.8 C111.2 23.8 113.5 22 113.5 18.5 V6 H119 V18.8 C119 25.2 114.4 28.5 107.5 28.5 C100.6 28.5 96 25.2 96 18.8 Z" fill="#041638"/>
+            <path d="M128 6 H133.5 V23.2 H148 V28 H128 Z" fill="#041638"/>
+            <path d="M153 6 H159.2 L166.5 16.5 L173.8 6 H180 L169.2 21 V28 H163.8 V21 Z" fill="#041638"/>
+            <path d="M185 28 L197 5 L209 28 L203.5 28 L197 15.5 L190.5 28 Z" fill="#041638"/>
+          </svg>
+          <span class="logo-technova">TECHNOVA</span>
+          <span class="logo-tagline">&mdash; ENGINEERING A BRIGHTER TOMORROW &mdash;</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#sec-capabilities">Services</a>
+        <a href="index.html#sec-timeline">Manufacturing Facilities</a>
+        <a href="index.html#sec-industries">Industries We Serve</a>
+        <a href="quality.html">Quality</a>
+        <a href="contact.html" class="active">Contact Us</a>
+      </nav>
+
+      <div style="display:flex;align-items:center;gap:10px;">
+        <a href="#rfq-console" class="btn-cobalt">Request a Quote</a>
+        <button type="button" class="mobile-toggle" onclick="toggleMobileNav()" aria-label="Toggle Navigation">
+          <svg width="20" height="20" style="width:20px;height:20px;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav" class="mobile-nav">
+      <a href="index.html" onclick="toggleMobileNav()">Home</a>
+      <a href="index.html#sec-capabilities" onclick="toggleMobileNav()">Services</a>
+      <a href="index.html#sec-timeline" onclick="toggleMobileNav()">Manufacturing Facilities</a>
+      <a href="index.html#sec-industries" onclick="toggleMobileNav()">Industries We Serve</a>
+      <a href="quality.html" onclick="toggleMobileNav()">Quality</a>
+      <a href="contact.html" onclick="toggleMobileNav()" style="color:var(--cobalt);border-bottom:none;">Contact Us</a>
+    </div>
+  </header>
+
+  <!-- 3. ARCHITECTURAL CONTACT HERO -->
+  <section class="contact-hero drafting-grid">
+    <div class="container">
+      <div class="contact-hero-grid">
+        <div>
+          <div class="hero-tag">
+            <span style="width:7px;height:7px;background-color:var(--cyan);display:inline-block;"></span>
+            <span>ENGINEERING &amp; PROCUREMENT DESK</span>
+          </div>
+          <h1 class="contact-h1">
+            Connect With Our <span>Manufacturing Team</span>
+          </h1>
+          <p style="font-size:15.5px;color:var(--muted);max-width:680px;margin:0;line-height:1.65;">
+            Send your 2D/3D CAD drawings, material grades, and batch quantities directly to Aatulya Technova. Our engineering desk evaluates machinability, fabrication routes, surface treatments, and partner-supported forging or die-casting requirements.
+          </p>
+        </div>
+
+        <div class="sla-panel">
+          <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--cyan);font-weight:700;letter-spacing:0.1em;">
+            TECHNICAL QUOTATION SLA
+          </div>
+          <div style="font-family:var(--font-display);font-size:32px;font-weight:700;margin:4px 0;">
+            24 – 48 WORKING HOURS
+          </div>
+          <div style="font-size:12.5px;color:#CBD5E1;line-height:1.5;">
+            Direct review for PDF, DWG, DXF, STEP, STP &amp; IGES files with NDA-ready confidentiality.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 3-CHANNEL DIRECT CONTACT STRIP -->
+  <section class="channel-strip">
+    <div class="container">
+      <div class="channel-grid">
+        <div class="channel-card">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);">CHANNEL // SALES &amp; RFQ EMAIL</div>
+            <div style="font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--navy);margin-top:4px;">sales@aatulyatechnova.com</div>
+            <p style="font-size:12.5px;color:var(--muted);margin:6px 0 0 0;">Send drawings, BOMs, and purchase specifications directly to our engineering desk.</p>
+          </div>
+          <a href="mailto:sales@aatulyatechnova.com?subject=Engineering%20Enquiry%20-%20Aatulya%20Technova" style="font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--cobalt);margin-top:6px;">OPEN EMAIL CLIENT &rarr;</a>
+        </div>
+
+        <div class="channel-card">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);">CHANNEL // WHATSAPP DESK</div>
+            <div style="font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--navy);margin-top:4px;">Instant Engineering Chat</div>
+            <p style="font-size:12.5px;color:var(--muted);margin:6px 0 0 0;">Quick feasibility checks, sample photos, and urgent batch lead-time queries.</p>
+          </div>
+          <a href="https://wa.me/?text=Hello%20Aatulya%20Technova%2C%20I%20would%20like%20to%20discuss%20a%20manufacturing%20requirement." target="_blank" rel="noopener noreferrer" style="font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:#065F46;margin-top:6px;">START WHATSAPP CHAT &rarr;</a>
+        </div>
+
+        <div class="channel-card">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);">CHANNEL // CAD &amp; DRAWING SUPPORT</div>
+            <div style="font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--navy);margin-top:4px;">PDF, DWG, DXF, STEP, STP, IGES</div>
+            <p style="font-size:12.5px;color:var(--muted);margin:6px 0 0 0;">Attach 2D tolerance prints alongside 3D STEP/IGES models below for faster quoting.</p>
+          </div>
+          <a href="#rfq-console" style="font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--cobalt);margin-top:6px;">JUMP TO UPLOAD CONSOLE &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. UNIQUE ASYMMETRIC CONTACT & CAD RFQ CONSOLE -->
+  <section id="rfq-console" class="console-section">
+    <div class="container">
+      <div class="console-frame">
+
+        <!-- Left Navy Engineering Dossier & Routing Panel -->
+        <aside class="console-sidebar">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cyan);letter-spacing:0.1em;">
+              ROUTE YOUR ENQUIRY
+            </div>
+            <h2 style="font-family:var(--font-display);font-size:30px;font-weight:700;text-transform:uppercase;margin:6px 0 8px 0;line-height:1.05;">
+              Select Manufacturing Scope
+            </h2>
+            <p style="font-size:12.5px;color:#CBD5E1;margin:0;">
+              Pick a category below to automatically configure the enquiry form for the right engineering team.
+            </p>
+
+            <div class="dept-list">
+              <button type="button" class="dept-btn active" onclick="selectDept(this, 'CNC Machining')">
+                <strong style="display:block;font-family:var(--font-display);font-size:17px;text-transform:uppercase;">CNC Machining Desk</strong>
+                <span style="font-size:11.5px;color:#CBD5E1;">Turning, VMC, VTL, Multi-Axis &amp; Gun Drilling</span>
+              </button>
+              <button type="button" class="dept-btn" onclick="selectDept(this, 'Sheet Metal Fabrication')">
+                <strong style="display:block;font-family:var(--font-display);font-size:17px;text-transform:uppercase;">Sheet Metal Fabrication</strong>
+                <span style="font-size:11.5px;color:#CBD5E1;">Laser/Waterjet Cutting &amp; CNC Bending (MS &amp; SS)</span>
+              </button>
+              <button type="button" class="dept-btn" onclick="selectDept(this, 'Forging (Partner-Supported)')">
+                <strong style="display:block;font-family:var(--font-display);font-size:17px;text-transform:uppercase;">Forging &amp; Rings [Partner]</strong>
+                <span style="font-size:11.5px;color:#CBD5E1;">Open Die, Closed Die &amp; Seamless Ring Forging</span>
+              </button>
+              <button type="button" class="dept-btn" onclick="selectDept(this, 'Container Corner Blocks')">
+                <strong style="display:block;font-family:var(--font-display);font-size:17px;text-transform:uppercase;">Container Corner Blocks</strong>
+                <span style="font-size:11.5px;color:#CBD5E1;">ISO Corner Blocks &amp; Container Hardware</span>
+              </button>
+              <button type="button" class="dept-btn" onclick="selectDept(this, 'Aluminium Pressure Die Casting')">
+                <strong style="display:block;font-family:var(--font-display);font-size:17px;text-transform:uppercase;">Aluminium Die Casting [Partner]</strong>
+                <span style="font-size:11.5px;color:#CBD5E1;">High-Pressure Die Castings per Drawings/Samples</span>
+              </button>
+            </div>
+          </div>
+
+          <div style="border-top:1px solid rgba(255,255,255,0.16);padding-top:18px;font-size:12px;color:#CBD5E1;line-height:1.6;">
+            <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:var(--cyan);margin-bottom:6px;">
+              QUALITY &amp; TRACEABILITY ASSURANCE
+            </div>
+            MTC 3.1 traceability, calibrated gauge inspection, and partner CMM verification available as per customer drawing and order requirements.
+          </div>
+        </aside>
+
+        <!-- Right Interactive Form -->
+        <div class="console-form-wrap">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-bottom:18px;margin-bottom:22px;border-bottom:1px solid var(--border);">
+            <div>
+              <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);text-transform:uppercase;">
+                DIRECT ENQUIRY &amp; RFQ CONSOLE
+              </div>
+              <h3 style="font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:2px 0 0 0;">
+                Project &amp; Drawing Submission
+              </h3>
+            </div>
+            <span id="active-route-pill" style="font-family:var(--font-mono);font-size:11px;font-weight:700;background:var(--slate-100);color:var(--navy);border:1px solid var(--border);padding:5px 10px;">
+              ROUTE: CNC MACHINING
+            </span>
+          </div>
+
+          <form id="contact-rfq-form" onsubmit="handleContactSubmit(event)">
+            <div class="grid-2">
+              <div>
+                <label class="field-lbl" for="c-company">Company Name *</label>
+                <input type="text" id="c-company" class="input-field" required placeholder="e.g., Apex Engineering Pvt. Ltd." />
+              </div>
+              <div>
+                <label class="field-lbl" for="c-person">Contact Person *</label>
+                <input type="text" id="c-person" class="input-field" required placeholder="Full Name &amp; Role" />
+              </div>
+            </div>
+
+            <div class="grid-3">
+              <div>
+                <label class="field-lbl" for="c-email">Business Email *</label>
+                <input type="email" id="c-email" class="input-field" required placeholder="name@company.com" />
+              </div>
+              <div>
+                <label class="field-lbl" for="c-mobile">Mobile / Phone *</label>
+                <input type="tel" id="c-mobile" class="input-field" required placeholder="+91 XXXXX XXXXX" />
+              </div>
+              <div>
+                <label class="field-lbl" for="c-country">Country *</label>
+                <input type="text" id="c-country" class="input-field" required value="India" />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label class="field-lbl" for="c-process">Manufacturing Process *</label>
+                <select id="c-process" class="input-field" required onchange="syncDeptFromSelect(this.value)">
+                  <option value="CNC Machining">CNC Machining (Turning / VMC / VTL / Multi-Axis / Gun Drilling)</option>
+                  <option value="Sheet Metal Fabrication">Sheet Metal Fabrication (MS &amp; SS)</option>
+                  <option value="Forging (Partner-Supported)">Forging (Open Die / Closed Die / Ring Forging)</option>
+                  <option value="Container Corner Blocks">Container Corner Blocks</option>
+                  <option value="Aluminium Pressure Die Casting">Aluminium Pressure Die Casting</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-lbl" for="c-material">Material Grade *</label>
+                <input type="text" id="c-material" class="input-field" required placeholder="e.g., EN24, SS 316L, Al 6061, IS 2062 E250" style="font-family:var(--font-mono);" />
+                <div class="chip-row">
+                  <button type="button" class="grade-quick-chip" onclick="setGrade('EN24/817M40')">EN24</button>
+                  <button type="button" class="grade-quick-chip" onclick="setGrade('SS 316L')">SS 316L</button>
+                  <button type="button" class="grade-quick-chip" onclick="setGrade('IS 2062 E250')">IS 2062 E250</button>
+                  <button type="button" class="grade-quick-chip" onclick="setGrade('Al 6061')">Al 6061</button>
+                  <button type="button" class="grade-quick-chip" onclick="setGrade('Inconel 718')">Inconel 718</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-3">
+              <div style="grid-column: span 2;">
+                <label class="field-lbl" for="c-part">Component Name / Description *</label>
+                <input type="text" id="c-part" class="input-field" required placeholder="e.g., Precision Machined Shaft / Fabricated SS Enclosure" />
+              </div>
+              <div>
+                <label class="field-lbl" for="c-qty">Quantity *</label>
+                <input type="text" id="c-qty" class="input-field" required placeholder="e.g., 100 Nos" />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="upload-box">
+                <label class="field-lbl" for="c-cad-file">Drawing Upload (PDF, DWG, DXF, STEP, STP, IGES)</label>
+                <input type="file" id="c-cad-file" accept=".pdf,.dwg,.dxf,.step,.stp,.iges,.igs" onchange="updateUploadText('c-cad-file', 'c-cad-status')" style="font-size:12px;width:100%;" />
+                <div id="c-cad-status" style="font-family:var(--font-mono);font-size:11px;color:var(--cobalt);margin-top:5px;">No drawing file selected</div>
+              </div>
+              <div class="upload-box" style="border-color:var(--border);">
+                <label class="field-lbl" for="c-img-file">Reference Image Upload (Optional)</label>
+                <input type="file" id="c-img-file" accept="image/*" onchange="updateUploadText('c-img-file', 'c-img-status')" style="font-size:12px;width:100%;" />
+                <div id="c-img-status" style="font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-top:5px;">No reference image selected</div>
+              </div>
+            </div>
+
+            <div style="margin-bottom:18px;">
+              <label class="field-lbl" for="c-remarks">Technical Specifications &amp; Message</label>
+              <textarea id="c-remarks" class="input-field" rows="3" placeholder="Mention tolerances, surface treatment / anodizing / plating, heat treatment, MTC 3.1, or target delivery schedule..."></textarea>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
+              <label style="display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);cursor:pointer;">
+                <input type="checkbox" required />
+                <span>I confirm these details are provided for technical review and quotation.</span>
+              </label>
+              <button type="submit" class="btn-cobalt">Send Enquiry &amp; RFQ &rarr;</button>
+            </div>
+
+            <div id="c-success-box" style="display:none;margin-top:20px;padding:18px;background:var(--slate-100);border-left:4px solid var(--cobalt);font-size:13px;color:var(--ink);">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+                <strong style="font-family:var(--font-display);font-size:20px;color:var(--navy);text-transform:uppercase;">Enquiry Registered Successfully</strong>
+                <span id="c-ticket-badge" style="font-family:var(--font-mono);font-size:11.5px;font-weight:700;background:var(--navy);color:var(--cyan);padding:3px 9px;"></span>
+              </div>
+              <div id="c-success-msg" style="line-height:1.6;"></div>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PRE-QUOTE FAQ & CORPORATE DETAILS -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="faq-grid">
+        <div>
+          <div style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--cobalt);text-transform:uppercase;">
+            PRE-QUOTE TECHNICAL FAQ
+          </div>
+          <h2 style="font-family:var(--font-display);font-size:34px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:4px 0 20px 0;">
+            Frequently Asked Questions
+          </h2>
+
+          <div class="faq-item open">
+            <button type="button" class="faq-q" onclick="toggleFaq(this)">
+              <span>What CAD and drawing formats should I attach?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-a">
+              We accept 2D engineering prints in <strong>PDF, DWG, and DXF</strong> alongside 3D solid models in <strong>STEP, STP, and IGES</strong>. Including 2D tolerance callouts with your 3D STEP model helps us quote faster and more accurately.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" onclick="toggleFaq(this)">
+              <span>Do you supply Material Test Certificates (MTC) and inspection reports?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-a">
+              Yes. Raw material traceability, Material Test Certificates (MTC), dimensional inspection reports (calibrated gauges), and partner CMM inspection reports are provided where required and specified in your enquiry.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" onclick="toggleFaq(this)">
+              <span>How are partner-supported processes coordinated?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-a">
+              Forging (open die, closed die, ring), Container Corner Blocks, Aluminium Pressure Die Casting, and specialized surface treatments are executed through vetted manufacturing partners under Aatulya Technova technical coordination and final quality inspection.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" onclick="toggleFaq(this)">
+              <span>Do you handle both prototypes and production batches?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-a">
+              Yes. We support single-piece prototypes, small pilot lots, and recurring OEM production batches across CNC Machining and Sheet Metal Fabrication, subject to material availability and order confirmation.
+            </div>
+          </div>
+        </div>
+
+        <div class="location-card">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);text-transform:uppercase;">
+              CORPORATE DESK
+            </div>
+            <h3 style="font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:6px 0 12px 0;">
+              Aatulya Technova
+            </h3>
+            <p style="font-size:13.5px;color:var(--muted);margin:0 0 16px 0;line-height:1.65;">
+              From Raw Material to Finished Component &mdash; Complete Manufacturing Solutions as per Customer Requirements.
+            </p>
+            <div style="border-top:1px solid var(--border);padding-top:14px;font-size:13px;display:flex;flex-direction:column;gap:10px;">
+              <div>
+                <strong style="font-family:var(--font-mono);font-size:10.5px;color:var(--muted);display:block;">OFFICIAL EMAIL</strong>
+                <a href="mailto:sales@aatulyatechnova.com" style="font-weight:700;color:var(--cobalt);">sales@aatulyatechnova.com</a>
+              </div>
+              <div>
+                <strong style="font-family:var(--font-mono);font-size:10.5px;color:var(--muted);display:block;">WEBSITE</strong>
+                <span style="font-weight:600;color:var(--navy);">aatulyatechnova.com</span>
+              </div>
+              <div>
+                <strong style="font-family:var(--font-mono);font-size:10.5px;color:var(--muted);display:block;">WORKING HOURS</strong>
+                <span style="color:var(--ink);">Monday – Saturday &bull; 09:00 AM – 06:30 PM IST</span>
+              </div>
+            </div>
+          </div>
+
+          <a href="index.html#sec-capabilities" class="btn-outline-navy" style="width:100%;">
+            Explore Machine Capacities &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cols">
+        <div>
+          <div class="logo-lockup">
+            <svg width="40" height="38" style="width:40px;height:38px;" viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="58,10 24,95 40,95 63,34" fill="#041638"/>
+              <polygon points="58,10 66,30 94,95 77,95 54,36" fill="#0066B3"/>
+              <polygon points="58,10 65,28 54,36" fill="#38BDF8"/>
+              <path d="M16 96 C36 66, 65 44, 102 35 C72 47, 45 69, 25 96 Z" fill="#009FE3"/>
+              <path d="M103 24 L105.5 32.5 L114 35 L105.5 37.5 L103 46 L100.5 37.5 L92 35 L100.5 32.5 Z" fill="#00B4F0"/>
+            </svg>
+            <div class="logo-meta">
+              <svg width="148" height="18" style="width:148px;height:18px;" viewBox="0 0 260 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 28 L16 5 L28 28 L22.5 28 L16 15.5 L9.5 28 Z" fill="#041638"/>
+                <path d="M35 28 L47 5 L59 28 L53.5 28 L47 15.5 L40.5 28 Z" fill="#041638"/>
+                <path d="M64 6 H89 V11 H79.2 V28 H73.8 V11 H64 Z" fill="#041638"/>
+                <path d="M96 6 H101.5 V18.5 C101.5 22 103.8 23.8 107.5 23.8 C111.2 23.8 113.5 22 113.5 18.5 V6 H119 V18.8 C119 25.2 114.4 28.5 107.5 28.5 C100.6 28.5 96 25.2 96 18.8 Z" fill="#041638"/>
+                <path d="M128 6 H133.5 V23.2 H148 V28 H128 Z" fill="#041638"/>
+                <path d="M153 6 H159.2 L166.5 16.5 L173.8 6 H180 L169.2 21 V28 H163.8 V21 Z" fill="#041638"/>
+                <path d="M185 28 L197 5 L209 28 L203.5 28 L197 15.5 L190.5 28 Z" fill="#041638"/>
+              </svg>
+              <span class="logo-technova" style="font-size:9.5px;">TECHNOVA</span>
+              <span class="logo-tagline" style="font-size:7px;">&mdash; ENGINEERING A BRIGHTER TOMORROW &mdash;</span>
+            </div>
+          </div>
+          <p style="font-size:12.5px;color:var(--muted);margin:12px 0 0 0;line-height:1.6;">
+            From Raw Material to Finished Component &mdash; Complete Manufacturing Solutions as per Customer Requirements.
+          </p>
+        </div>
+
+        <div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Capabilities</div>
+          <ul class="footer-links">
+            <li><a href="index.html#sec-capabilities">CNC Machining</a></li>
+            <li><a href="index.html#sec-capabilities">Sheet Metal Fabrication</a></li>
+            <li><a href="index.html#sec-capabilities">Forging (Partner-Supported)</a></li>
+            <li><a href="index.html#sec-capabilities">Container Corner Blocks</a></li>
+            <li><a href="index.html#sec-capabilities">Aluminium Pressure Die Casting</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Navigation</div>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#sec-timeline">Manufacturing Facilities</a></li>
+            <li><a href="index.html#sec-materials">Material Grades</a></li>
+            <li><a href="index.html#sec-industries">Industries We Serve</a></li>
+            <li><a href="quality.html">Quality &amp; Inspection</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Contact &amp; RFQ</div>
+          <p style="font-size:12.5px;color:var(--muted);margin:10px 0 6px 0;">Email: <a href="mailto:sales@aatulyatechnova.com" style="color:var(--cobalt);font-weight:600;">sales@aatulyatechnova.com</a></p>
+          <p style="font-size:12.5px;color:var(--muted);margin:0 0 14px 0;">Domain: aatulyatechnova.com</p>
+          <a href="#rfq-console" class="btn-cobalt" style="padding:8px 16px;font-size:13px;">Submit Enquiry</a>
+        </div>
+      </div>
+
+      <div style="margin-top:32px;padding-top:20px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:11.5px;color:var(--muted);">
+        <div>&copy; 2026 Aatulya Technova. All rights reserved.</div>
+        <div>All grades, capacities, treatments, certifications and outsourced capabilities are subject to customer specification, supplier capability and order confirmation.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMobileNav() {
+      var el = document.getElementById('mobile-nav');
+      if (el) el.classList.toggle('open');
+    }
+
+    function selectDept(btn, processValue) {
+      var btns = document.querySelectorAll('.dept-btn');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.remove('active');
+      }
+      btn.classList.add('active');
+      var sel = document.getElementById('c-process');
+      if (sel) sel.value = processValue;
+      var pill = document.getElementById('active-route-pill');
+      if (pill) pill.textContent = 'ROUTE: ' + processValue.toUpperCase();
+    }
+
+    function syncDeptFromSelect(val) {
+      var pill = document.getElementById('active-route-pill');
+      if (pill) pill.textContent = 'ROUTE: ' + val.toUpperCase();
+    }
+
+    function setGrade(val) {
+      var inp = document.getElementById('c-material');
+      if (inp) inp.value = val;
+    }
+
+    function updateUploadText(inputId, statusId) {
+      var inp = document.getElementById(inputId);
+      var lbl = document.getElementById(statusId);
+      if (inp && lbl && inp.files && inp.files.length > 0) {
+        lbl.textContent = 'Attached: ' + inp.files[0].name;
+      }
+    }
+
+    function toggleFaq(btn) {
+      var item = btn.parentElement;
+      if (item) item.classList.toggle('open');
+    }
+
+    function handleContactSubmit(ev) {
+      ev.preventDefault();
+      var company = document.getElementById('c-company').value.trim();
+      var person = document.getElementById('c-person').value.trim();
+      var email = document.getElementById('c-email').value.trim();
+      var proc = document.getElementById('c-process').value;
+      var mat = document.getElementById('c-material').value.trim();
+      var part = document.getElementById('c-part').value.trim();
+      var qty = document.getElementById('c-qty').value.trim();
+      var cadName = document.getElementById('c-cad-file').files[0] ? document.getElementById('c-cad-file').files[0].name : 'No drawing attached';
+      var imgName = document.getElementById('c-img-file').files[0] ? document.getElementById('c-img-file').files[0].name : 'No reference image attached';
+      var ticketId = 'AT-RFQ-' + Math.floor(100000 + Math.random() * 900000);
+
+      document.getElementById('c-ticket-badge').textContent = ticketId;
+      document.getElementById('c-success-msg').innerHTML =
+        'Thank you, <strong>' + person + '</strong> (<strong>' + company + '</strong> &bull; ' + email + '). Your enquiry for <strong>' + part + '</strong> (Qty: <strong>' + qty + '</strong>) under <strong>' + proc + '</strong> [Grade: <strong>' + mat + '</strong>] has been logged.<br>' +
+        'Drawing: <strong>' + cadName + '</strong> &bull; Reference Image: <strong>' + imgName + '</strong>.';
+      var box = document.getElementById('c-success-box');
+      box.style.display = 'block';
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,2425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quality &amp; Inspection | Aatulya Technova — Dimensional Metrology &amp; Traceable QA</title>
+  <meta name="description" content="Quality & Inspection at Aatulya Technova (aatulyatechnova.com): Dimensional inspection (Vernier calipers, micrometers, bore & height gauges), CMM inspection via available facilities/partners, Material Test Certificates (MTC), traceability & customer drawing compliance." />
+
+  <!-- Industrial Typography with Clean System Fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       1. DESIGN SYSTEM & STRICT LIGHT-THEME INDUSTRIAL PALETTE
+       ===================================================================== */
+    :root {
+      --navy: #041638;
+      --cobalt: #0066B3;
+      --cyan: #009FE3;
+      --star: #00B4F0;
+      --emerald: #047857;
+      --amber: #B45309;
+      --white: #FFFFFF;
+      --slate-50: #F4F7FA;
+      --slate-100: #E9EEF4;
+      --border: #CFD9E5;
+      --ink: #1E293B;
+      --muted: #475569;
+      --font-display: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --max-w: 1360px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--white);
+      color: var(--ink);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--white);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    section, header, footer, article, aside, div, img, svg {
+      opacity: 1;
+    }
+
+    svg {
+      max-width: 100%;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding-left: 32px;
+        padding-right: 32px;
+      }
+    }
+
+    .drafting-grid {
+      background-image:
+        linear-gradient(to right, rgba(4, 22, 56, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(4, 22, 56, 0.032) 1px, transparent 1px);
+      background-size: 42px 42px;
+    }
+
+    /* =====================================================================
+       2. UNIFIED 16:10 ENGINEERING FIGURE PLATE SYSTEM
+       ===================================================================== */
+    .fig-plate {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .fig-plate-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 11px;
+      background-color: var(--slate-50);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--navy);
+      text-transform: uppercase;
+    }
+
+    .fig-plate-bar span:last-child {
+      color: var(--cobalt);
+    }
+
+    .img-16-10 {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background-color: var(--slate-100);
+      overflow: hidden;
+    }
+
+    .img-16-10 img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: contrast(1.03) saturate(0.95);
+      transition: transform 0.35s ease;
+    }
+
+    .fig-plate:hover .img-16-10 img {
+      transform: scale(1.02);
+    }
+
+    /* =====================================================================
+       3. TOP UTILITY BAR & STICKY NAVIGATION HEADER
+       ===================================================================== */
+    .top-utility {
+      background-color: var(--slate-50);
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--ink);
+    }
+
+    .top-utility-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 7px;
+      padding-bottom: 7px;
+    }
+
+    .utility-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background-color: rgba(255, 255, 255, 0.98);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .scroll-progress-bar {
+      width: 100%;
+      height: 3px;
+      background-color: var(--slate-100);
+      overflow: hidden;
+    }
+
+    #scroll-progress-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--cobalt) 55%, var(--cyan) 100%);
+      transform-origin: left center;
+      transform: scaleX(0.04);
+      transition: transform 0.08s linear;
+    }
+
+    .header-main {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+
+    .logo-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+
+    .logo-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .logo-technova {
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.34em;
+      color: var(--cobalt);
+      text-transform: uppercase;
+      margin-top: 3px;
+      padding-left: 2px;
+    }
+
+    .logo-tagline {
+      font-family: var(--font-sans);
+      font-size: 7.2px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    @media (min-width: 1180px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .nav-links a {
+      padding: 6px 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--cobalt);
+      border-bottom-color: var(--cobalt);
+    }
+
+    .nav-dropdown {
+      position: relative;
+    }
+
+    .nav-dropdown-panel {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 320px;
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 26px rgba(4, 22, 56, 0.08);
+      z-index: 70;
+    }
+
+    .nav-dropdown:hover .nav-dropdown-panel,
+    .nav-dropdown:focus-within .nav-dropdown-panel {
+      display: block;
+    }
+
+    .nav-dropdown-panel a {
+      display: block;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-dropdown-panel a:last-child {
+      border-bottom: none;
+    }
+
+    .nav-dropdown-panel a:hover {
+      background-color: var(--slate-100);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .scroll-indicator-box {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 11px;
+      background-color: var(--slate-50);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    @media (min-width: 960px) {
+      .scroll-indicator-box {
+        display: inline-flex;
+      }
+    }
+
+    .btn-cobalt {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--cobalt);
+      color: var(--white);
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 11px 22px;
+      border: 1px solid var(--cobalt);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-cobalt:hover {
+      background-color: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .btn-outline-navy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--white);
+      color: var(--navy);
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 11px 22px;
+      border: 1px solid var(--navy);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-outline-navy:hover {
+      background-color: var(--navy);
+      color: var(--white);
+    }
+
+    .mobile-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 10px;
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    @media (min-width: 1180px) {
+      .mobile-toggle {
+        display: none;
+      }
+    }
+
+    .mobile-nav {
+      display: none;
+      background-color: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 10px 20px 18px;
+    }
+
+    .mobile-nav.open {
+      display: block;
+    }
+
+    .mobile-nav a {
+      display: block;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    /* =====================================================================
+       4. BREADCRUMB & ASYMMETRIC SPLIT DRAFTING HERO
+       ===================================================================== */
+    .breadcrumb-strip {
+      background-color: var(--slate-50);
+      border-bottom: 1px solid var(--border);
+      padding-top: 10px;
+      padding-bottom: 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .breadcrumb-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hero-wrap {
+      background-color: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      padding-top: 42px;
+      padding-bottom: 48px;
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 6.5fr 5.5fr;
+        gap: 44px;
+        padding-top: 56px;
+        padding-bottom: 60px;
+      }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 12px;
+      background-color: var(--slate-100);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cobalt);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+    }
+
+    .hero-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 4.8vw, 60px);
+      font-weight: 800;
+      color: var(--navy);
+      text-transform: uppercase;
+      line-height: 1.02;
+      letter-spacing: -0.01em;
+      margin: 16px 0;
+    }
+
+    .hero-h1 span {
+      color: var(--cobalt);
+    }
+
+    .hero-positioning {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      background-color: var(--slate-50);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      margin-bottom: 16px;
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      color: var(--ink);
+      font-weight: 500;
+      line-height: 1.65;
+      border-left: 4px solid var(--cobalt);
+      padding-left: 16px;
+      margin: 0 0 24px 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .hero-highlights {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (min-width: 640px) {
+      .hero-highlights {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .hero-hl-title {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .hero-hl-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .hero-media-stack {
+      background-color: var(--slate-50);
+      border: 1px solid var(--border);
+      padding: 12px;
+    }
+
+    .hero-caption-strip {
+      padding: 11px 13px;
+      background-color: var(--white);
+      border-top: 1px solid var(--border);
+    }
+
+    .hero-sub-plates {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .hero-sub-caption {
+      padding: 7px 10px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--navy);
+      border-top: 1px solid var(--border);
+      background-color: var(--white);
+      text-transform: uppercase;
+    }
+
+    /* 4-Column Quality Pillars Summary Strip */
+    .metrology-strip {
+      background-color: var(--slate-50);
+      border-top: 1px solid var(--border);
+    }
+
+    .metrology-strip-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 640px) {
+      .metrology-strip-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .metrology-strip-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .m-strip-box {
+      padding: 18px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (min-width: 1024px) {
+      .m-strip-box {
+        border-bottom: none;
+        border-right: 1px solid var(--border);
+      }
+      .m-strip-box:first-child {
+        padding-left: 0;
+      }
+      .m-strip-box:last-child {
+        border-right: none;
+        padding-right: 0;
+      }
+    }
+
+    /* =====================================================================
+       5. SHARED SECTION STRUCTURE
+       ===================================================================== */
+    .sec-pad {
+      padding-top: 64px;
+      padding-bottom: 64px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (min-width: 1024px) {
+      .sec-pad {
+        padding-top: 80px;
+        padding-bottom: 80px;
+      }
+    }
+
+    .bg-white { background-color: var(--white); }
+    .bg-slate { background-color: var(--slate-50); }
+
+    .sec-head {
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 32px;
+    }
+
+    .sec-head-row {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 32px;
+    }
+
+    @media (min-width: 1024px) {
+      .sec-head-row {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .sec-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cobalt);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .sec-h2 {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 4vw, 46px);
+      font-weight: 700;
+      color: var(--navy);
+      text-transform: uppercase;
+      line-height: 1.04;
+      margin: 6px 0 0 0;
+    }
+
+    .sec-intro {
+      font-size: 14.5px;
+      color: var(--muted);
+      max-width: 760px;
+      margin: 10px 0 0 0;
+    }
+
+    /* =====================================================================
+       6. SECTION 01 & 02: LAB VISUALS, CAPABILITY PILLARS & SCHEDULE
+       ===================================================================== */
+    .grid-4-cols {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-4-cols {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .grid-4-cols {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .lab-card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .lab-card:hover {
+      border-color: var(--cobalt);
+      transform: translateY(-2px);
+    }
+
+    .pillar-card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--cobalt);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .data-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      margin-top: 28px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 680px;
+    }
+
+    .data-table th {
+      background-color: var(--navy);
+      color: var(--white);
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      padding: 12px 16px;
+    }
+
+    .data-table td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table td:first-child {
+      font-weight: 700;
+      color: var(--navy);
+      background-color: var(--slate-50);
+    }
+
+    .scope-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .scope-badge-core {
+      background-color: var(--slate-100);
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+
+    .scope-badge-partner {
+      background-color: #E0F2FE;
+      color: var(--cobalt);
+      border: 1px solid #BAE6FD;
+    }
+
+    /* =====================================================================
+       7. SECTION 03: INTERACTIVE 4-STAGE QUALITY GATE WORKFLOW
+       ===================================================================== */
+    .gate-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .gate-layout {
+        grid-template-columns: 5fr 7fr;
+      }
+    }
+
+    .gate-tabs {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+    }
+
+    .gate-tab-btn {
+      width: 100%;
+      text-align: left;
+      padding: 18px 20px;
+      background-color: var(--white);
+      color: var(--navy);
+      border: none;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      display: block;
+      transition: background-color 0.15s ease;
+    }
+
+    .gate-tab-btn:last-child {
+      border-bottom: none;
+    }
+
+    .gate-tab-btn:hover {
+      background-color: var(--slate-100);
+    }
+
+    .gate-tab-btn.active {
+      background-color: var(--navy);
+      color: var(--white);
+    }
+
+    .gate-panel {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      padding: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .gate-panel {
+        padding: 30px;
+      }
+    }
+
+    .gate-stage-header {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+      padding: 14px;
+      background-color: var(--slate-50);
+      border: 1px solid var(--border);
+      align-items: center;
+    }
+
+    @media (min-width: 640px) {
+      .gate-stage-header {
+        grid-template-columns: 240px 1fr;
+      }
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .checklist-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .check-item {
+      padding: 12px 14px;
+      background-color: var(--slate-50);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    /* =====================================================================
+       8. SECTION 04: INTERACTIVE SAMPLE INSPECTION & MTC REPORT PREVIEWER
+       ===================================================================== */
+    .mode-switch {
+      display: inline-flex;
+      flex-wrap: wrap;
+      border: 1px solid var(--navy);
+      background-color: var(--white);
+    }
+
+    .mode-btn {
+      padding: 11px 18px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background-color: var(--white);
+      color: var(--navy);
+      border: none;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background-color: var(--navy);
+      color: var(--white);
+    }
+
+    .doc-sheet {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 28px rgba(4, 22, 56, 0.05);
+    }
+
+    .doc-header-band {
+      background-color: var(--slate-50);
+      border-bottom: 2px solid var(--navy);
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .sample-preview-banner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 20px 24px;
+      background-color: var(--white);
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .sample-preview-banner {
+        grid-template-columns: 270px 1fr;
+      }
+    }
+
+    .doc-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (min-width: 640px) {
+      .doc-meta-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .doc-meta-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .doc-meta-cell {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+
+    .doc-footer-band {
+      padding: 18px 24px;
+      background-color: var(--slate-50);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    /* =====================================================================
+       9. SECTION 05 & 06: PARTNER TRANSPARENCY, QA ENQUIRY & FOOTER
+       ===================================================================== */
+    .gov-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      margin-top: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .gov-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .gov-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .gov-card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .split-5-7 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .split-5-7 {
+        grid-template-columns: 5fr 7fr;
+      }
+    }
+
+    .rfq-card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      padding: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .rfq-card {
+        padding: 32px;
+      }
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 9px 12px;
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 13.5px;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: var(--cobalt);
+    }
+
+    .field-lbl {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .upload-box {
+      padding: 13px;
+      border: 1px dashed var(--cobalt);
+      background-color: var(--slate-50);
+      margin-bottom: 16px;
+    }
+
+    .site-footer {
+      background-color: var(--white);
+      border-top: 1px solid var(--border);
+      padding-top: 48px;
+      padding-bottom: 36px;
+    }
+
+    .footer-cols {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-cols {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .footer-cols {
+        grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      }
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 10px 0 0 0;
+      padding: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .footer-links li {
+      margin-bottom: 7px;
+    }
+
+    .footer-links a:hover {
+      color: var(--cobalt);
+    }
+
+    /* Lightbox Modal for Lab Plate Inspection */
+    .lightbox-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: rgba(4, 22, 56, 0.65);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .lightbox-overlay.open {
+      display: flex;
+    }
+
+    .lightbox-dialog {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      max-width: 580px;
+      width: 100%;
+      box-shadow: 0 20px 44px rgba(4, 22, 56, 0.22);
+    }
+
+    @media print {
+      .top-utility, .site-header, .breadcrumb-strip, .mode-switch, .doc-footer-band, .site-footer {
+        display: none !important;
+      }
+      section {
+        border: none !important;
+        padding: 12px 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================== -->
+  <!-- 1. TOP UTILITY BAR                                                  -->
+  <!-- ===================================================================== -->
+  <div class="top-utility">
+    <div class="container top-utility-inner">
+      <div class="utility-group">
+        <a href="mailto:sales@aatulyatechnova.com"
+          style="display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--navy);">
+          <svg width="14" height="14" style="width:14px;height:14px;color:var(--cobalt);" fill="none"
+            stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          <span>sales@aatulyatechnova.com</span>
+        </a>
+        <span style="color:var(--border);">|</span>
+        <span style="font-family:var(--font-mono);font-size:11px;color:var(--muted);">aatulyatechnova.com</span>
+      </div>
+      <div class="utility-group">
+        <span style="color:var(--muted);font-size:11.5px;">From Raw Material to Finished Component &bull; Complete
+          Manufacturing Solutions</span>
+        <span style="color:var(--border);">|</span>
+        <a href="index.html#sec-rfq"
+          style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);text-transform:uppercase;">Request
+          a Quote &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. STICKY NAVIGATION HEADER WITH OFFICIAL LOGO & SCROLL PROGRESS     -->
+  <!-- ===================================================================== -->
+  <header class="site-header">
+    <div class="scroll-progress-bar">
+      <div id="scroll-progress-fill"></div>
+    </div>
+
+    <div class="container header-main">
+      <!-- Official AATULYA TECHNOVA Faceted A Emblem + Open-Apex Chevron Wordmark -->
+      <a href="index.html#sec-hero" class="logo-lockup" aria-label="Aatulya Technova Home">
+        <svg width="46" height="44" style="width:46px;height:44px;" viewBox="0 0 120 110" fill="none"
+          xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="at-facet-l" x1="25" y1="95" x2="62" y2="12" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#041638" />
+              <stop offset="55%" stop-color="#00529B" />
+              <stop offset="100%" stop-color="#0088D1" />
+            </linearGradient>
+            <linearGradient id="at-facet-r" x1="58" y1="12" x2="92" y2="95" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#00AEEF" />
+              <stop offset="50%" stop-color="#0066B3" />
+              <stop offset="100%" stop-color="#041638" />
+            </linearGradient>
+            <linearGradient id="at-swoosh" x1="16" y1="96" x2="104" y2="34" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#00529B" />
+              <stop offset="55%" stop-color="#008FD5" />
+              <stop offset="100%" stop-color="#00C4FF" />
+            </linearGradient>
+          </defs>
+          <polygon points="58,10 24,95 40,95 63,34" fill="url(#at-facet-l)" />
+          <polygon points="58,10 66,30 94,95 77,95 54,36" fill="url(#at-facet-r)" />
+          <polygon points="58,10 65,28 54,36" fill="#38BDF8" />
+          <path d="M16 96 C36 66, 65 44, 102 35 C72 47, 45 69, 25 96 Z" fill="url(#at-swoosh)" />
+          <path d="M27 76 C45 57, 68 43, 98 36 C73 44, 51 58, 32 76 Z" fill="#009FE3" opacity="0.78" />
+          <path d="M103 24 L105.5 32.5 L114 35 L105.5 37.5 L103 46 L100.5 37.5 L92 35 L100.5 32.5 Z" fill="#00B4F0" />
+        </svg>
+
+        <div class="logo-meta">
+          <svg width="174" height="21" style="width:174px;height:21px;" viewBox="0 0 260 32" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 28 L16 5 L28 28 L22.5 28 L16 15.5 L9.5 28 Z" fill="#041638" />
+            <path d="M35 28 L47 5 L59 28 L53.5 28 L47 15.5 L40.5 28 Z" fill="#041638" />
+            <path d="M64 6 H89 V11 H79.2 V28 H73.8 V11 H64 Z" fill="#041638" />
+            <path
+              d="M96 6 H101.5 V18.5 C101.5 22 103.8 23.8 107.5 23.8 C111.2 23.8 113.5 22 113.5 18.5 V6 H119 V18.8 C119 25.2 114.4 28.5 107.5 28.5 C100.6 28.5 96 25.2 96 18.8 Z"
+              fill="#041638" />
+            <path d="M128 6 H133.5 V23.2 H148 V28 H128 Z" fill="#041638" />
+            <path d="M153 6 H159.2 L166.5 16.5 L173.8 6 H180 L169.2 21 V28 H163.8 V21 Z" fill="#041638" />
+            <path d="M185 28 L197 5 L209 28 L203.5 28 L197 15.5 L190.5 28 Z" fill="#041638" />
+          </svg>
+          <span class="logo-technova">TECHNOVA</span>
+          <span class="logo-tagline">&mdash; ENGINEERING A BRIGHTER TOMORROW &mdash;</span>
+        </div>
+      </a>
+
+      <!-- Section Navigation Links -->
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html#sec-hero">Home</a>
+        <div class="nav-dropdown">
+          <a href="index.html#sec-capabilities">Services &#9662;</a>
+          <div class="nav-dropdown-panel">
+            <a href="index.html#cap-cnc">
+              <strong style="font-size:12px;color:var(--navy);display:block;">CNC Machining</strong>
+              <span style="font-size:11px;color:var(--muted);">Turning, VMC (3000&times;2000&times;700), VTL,
+                Multi-Axis, Gun Drilling</span>
+            </a>
+            <a href="index.html#cap-fab">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Sheet Metal Fabrication</strong>
+              <span style="font-size:11px;color:var(--muted);">Laser Cutting, Waterjet Cutting, CNC Bending (MS &amp;
+                SS)</span>
+            </a>
+            <a href="index.html#cap-forging">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Forging [Partner-Supported]</strong>
+              <span style="font-size:11px;color:var(--muted);">Open Die, Closed Die &amp; Ring Forging</span>
+            </a>
+            <a href="index.html#cap-corner">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Container Corner Blocks
+                [Partner-Supported]</strong>
+              <span style="font-size:11px;color:var(--muted);">Per Customer Specifications</span>
+            </a>
+            <a href="index.html#cap-diecast">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Aluminium Pressure Die Casting
+                [Partner-Supported]</strong>
+              <span style="font-size:11px;color:var(--muted);">Per Customer Drawings &amp; Samples</span>
+            </a>
+            <a href="index.html#sec-materials">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Material Grades &amp; Standards</strong>
+              <span style="font-size:11px;color:var(--muted);">Machining &amp; Fabrication Material Lists</span>
+            </a>
+            <a href="index.html#sec-treatments">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Surface Treatment &amp; Finishing</strong>
+              <span style="font-size:11px;color:var(--muted);">Plating, Anodizing, Coating &amp; Heat Treatment</span>
+            </a>
+          </div>
+        </div>
+        <a href="index.html#sec-timeline">Manufacturing Facilities</a>
+        <a href="index.html#sec-industries">Industries We Serve</a>
+        <a href="quality.html" class="active" aria-current="page">Quality</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+
+      <!-- Quote CTA -->
+      <div class="header-right">
+        <a href="index.html#sec-rfq" class="btn-cobalt">Request a Quote</a>
+        <button type="button" class="mobile-toggle" onclick="toggleMobileNav()" aria-label="Toggle Navigation">
+          <svg width="20" height="20" style="width:20px;height:20px;" fill="none" stroke="currentColor" stroke-width="2"
+            viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-nav" class="mobile-nav">
+      <a href="index.html#sec-hero" onclick="toggleMobileNav()">Home</a>
+      <a href="index.html#sec-capabilities" onclick="toggleMobileNav()">Services</a>
+      <a href="index.html#sec-timeline" onclick="toggleMobileNav()">Manufacturing Facilities</a>
+      <a href="index.html#sec-industries" onclick="toggleMobileNav()">Industries We Serve</a>
+      <a href="quality.html" aria-current="page" onclick="toggleMobileNav()">Quality</a>
+      <a href="contact.html" onclick="toggleMobileNav()" style="color:var(--cobalt);border-bottom:none;">Contact Us</a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 3. BREADCRUMB & ASYMMETRIC SPLIT DRAFTING HERO                        -->
+  <!-- ===================================================================== -->
+  <div class="breadcrumb-strip">
+    <div class="container breadcrumb-inner">
+      <div>
+        <a href="index.html" style="color:var(--cobalt);font-weight:700;">HOME</a>
+        <span style="margin:0 8px;">/</span>
+        <span style="color:var(--navy);font-weight:700;">QUALITY &amp; INSPECTION</span>
+      </div>
+      <div>DIMENSIONAL METROLOGY &bull; CMM &bull; MTC TRACEABILITY &bull; DRAWING COMPLIANCE</div>
+    </div>
+  </div>
+
+  <section id="sec-quality-hero" data-label="QUALITY" class="hero-wrap drafting-grid">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">
+          <span style="width:7px;height:7px;background-color:var(--cyan);display:inline-block;"></span>
+          <span>AATULYA TECHNOVA &bull; QUALITY ASSURANCE &amp; INSPECTION</span>
+        </div>
+
+        <h1 class="hero-h1">
+          Dimensional Metrology &amp; <span>Traceable Quality Assurance</span>
+        </h1>
+
+        <div class="hero-positioning">
+          &ldquo;From Raw Material to Finished Component &mdash; Complete Manufacturing Solutions as per Customer Requirements.&rdquo;
+        </div>
+
+        <p class="hero-sub">
+          Every CNC machined, sheet-metal fabricated, forged, and pressure die-cast component undergoes structured dimensional verification, material test certification review, and customer drawing compliance checks before dispatch.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#sec-sample-report" class="btn-cobalt">Preview Sample QA Report &rarr;</a>
+          <a href="#sec-qa-enquiry" class="btn-outline-navy">Request QA Documentation</a>
+        </div>
+
+        <div class="hero-highlights">
+          <div>
+            <div class="hero-hl-title">DIMENSIONAL GAUGES</div>
+            <div class="hero-hl-sub">Vernier, micrometer, bore, height</div>
+          </div>
+          <div>
+            <div class="hero-hl-title">CMM INSPECTION</div>
+            <div class="hero-hl-sub">Available facilities / partners</div>
+          </div>
+          <div>
+            <div class="hero-hl-title">MTC &amp; TRACEABILITY</div>
+            <div class="hero-hl-sub">Heat / batch test certificates</div>
+          </div>
+          <div>
+            <div class="hero-hl-title">DRAWING COMPLIANCE</div>
+            <div class="hero-hl-sub">2D/3D tolerances &amp; finish spec</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unified 16:10 Main Plate (FIG 00.1) + Two Matching 16:10 Sub-Plates (FIG 00.2 & FIG 00.3) -->
+      <div>
+        <div class="hero-media-stack">
+          <div class="fig-plate">
+            <div class="fig-plate-bar">
+              <span>FIG 00.1 // DIMENSIONAL &amp; CMM VERIFICATION</span>
+              <span>STAGE 01–04</span>
+            </div>
+            <div class="img-16-10">
+              <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1000&q=80" onerror="this.src='https://placehold.co/800x500/F4F7FA/041638?text=FIG+00.1+Metrology+%26+Inspection'" alt="Dimensional and CMM Metrology Inspection" />
+            </div>
+            <div class="hero-caption-strip">
+              <div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--navy);text-transform:uppercase;">
+                Drawing, Tolerance &amp; Material Traceability Control
+              </div>
+              <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--muted);margin-top:2px;">
+                Vernier Calipers &bull; Micrometers &bull; Bore &amp; Height Gauges &bull; CMM &bull; MTC Records
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-sub-plates">
+            <div class="fig-plate">
+              <div class="fig-plate-bar">
+                <span>FIG 00.2</span>
+                <span>GAUGING</span>
+              </div>
+              <div class="img-16-10">
+                <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=640&q=80" onerror="this.src='https://placehold.co/640x400/F4F7FA/041638?text=FIG+00.2+Micrometers+%26+Bore+Gauges'" alt="Micrometers and Bore Gauges" />
+              </div>
+              <div class="hero-sub-caption">Micrometers &amp; Bore Gauges</div>
+            </div>
+
+            <div class="fig-plate">
+              <div class="fig-plate-bar">
+                <span>FIG 00.3</span>
+                <span>CMM / CAD</span>
+              </div>
+              <div class="img-16-10">
+                <img src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=640&q=80" onerror="this.src='https://placehold.co/640x400/F4F7FA/041638?text=FIG+00.3+CMM+%26+Drawing+Compliance'" alt="CMM and Drawing Compliance" />
+              </div>
+              <div class="hero-sub-caption">CMM &amp; Drawing Compliance</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4-Column Quality Pillars Summary Strip -->
+    <div class="metrology-strip">
+      <div class="container">
+        <div class="metrology-strip-grid">
+          <div class="m-strip-box">
+            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);text-transform:uppercase;">01 // Dimensional Inspection</div>
+            <div style="font-family:var(--font-display);font-size:23px;font-weight:700;color:var(--navy);margin-top:4px;">Precision Hand Metrology</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:3px;">Vernier calipers, micrometers, bore gauges &amp; height gauges</div>
+          </div>
+          <div class="m-strip-box">
+            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);text-transform:uppercase;">02 // 3D Coordinate Metrology</div>
+            <div style="font-family:var(--font-display);font-size:23px;font-weight:700;color:var(--navy);margin-top:4px;">CMM Inspection</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:3px;">Through available facilities / partners, where applicable</div>
+          </div>
+          <div class="m-strip-box">
+            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);text-transform:uppercase;">03 // Metallurgical Records</div>
+            <div style="font-family:var(--font-display);font-size:23px;font-weight:700;color:var(--navy);margin-top:4px;">Material Test Certificates</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:3px;">MTC, traceability &amp; inspection reports where available / required</div>
+          </div>
+          <div class="m-strip-box">
+            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);text-transform:uppercase;">04 // Engineering Compliance</div>
+            <div style="font-family:var(--font-display);font-size:23px;font-weight:700;color:var(--navy);margin-top:4px;">Drawing &amp; Spec Verification</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:3px;">Customer drawing, tolerance &amp; surface finish compliance</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. SECTION 01 // METROLOGY & QUALITY LAB VISUALS (16:10 PLATES)       -->
+  <!-- ===================================================================== -->
+  <section id="sec-lab-gallery" data-label="LAB VISUALS" class="sec-pad bg-slate">
+    <div class="container">
+      <div class="sec-head-row">
+        <div>
+          <div class="sec-tag">01 // Metrology &amp; Quality Lab Visuals</div>
+          <h2 class="sec-h2">Inspection Equipment, CMM &amp; Dispatch Verification</h2>
+        </div>
+        <p style="font-size:13px;color:var(--muted);max-width:420px;margin:0;">
+          Uniform 16:10 engineering figure plates. Click any inspection plate below to inspect full metrology details in the zoom modal.
+        </p>
+      </div>
+
+      <div id="lab-gallery-grid" class="grid-4-cols"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. SECTION 02 // INSPECTION CAPABILITIES & METROLOGY SCHEDULE         -->
+  <!-- ===================================================================== -->
+  <section id="sec-metrology" data-label="METROLOGY" class="sec-pad bg-white">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-tag">02 // Inspection Capabilities &amp; Metrology Schedule</div>
+        <h2 class="sec-h2">Calibrated Gauging, CMM &amp; Traceability Standards</h2>
+        <p class="sec-intro">
+          Structured inspection across dimensional tolerances, CMM coordinate probing (through available facilities/partners where applicable), Material Test Certificates (MTC), and customer drawing specifications.
+        </p>
+      </div>
+
+      <!-- 4 Structured Engineering Cards with Unified 16:10 Plates (FIG 02.1 to FIG 02.4) -->
+      <div class="grid-4-cols">
+        <article class="pillar-card">
+          <div>
+            <div class="fig-plate" style="border:none;border-bottom:1px solid var(--border);">
+              <div class="fig-plate-bar">
+                <span>FIG 02.1</span>
+                <span>HAND METROLOGY</span>
+              </div>
+              <div class="img-16-10">
+                <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/640x400/F4F7FA/041638?text=FIG+02.1+Dimensional+Inspection'" alt="Dimensional Inspection Gauges" />
+              </div>
+            </div>
+            <div style="padding:18px;">
+              <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:var(--cobalt);margin-bottom:4px;">01 // DIMENSIONAL INSPECTION</div>
+              <h3 style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:0 0 8px 0;">
+                Vernier, Micrometer, Bore &amp; Height Gauges
+              </h3>
+              <p style="font-size:13px;color:var(--ink);margin:0;line-height:1.6;">
+                Direct dimensional verification of external diameters, internal bores, step heights, depths, and sheet bend dimensions using Vernier calipers, micrometers, bore gauges, and height gauges.
+              </p>
+            </div>
+          </div>
+          <div style="padding:10px 18px;border-top:1px solid var(--border);background:var(--slate-50);font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:var(--navy);">
+            IN-PROCESS &amp; FINAL AUDIT
+          </div>
+        </article>
+
+        <article class="pillar-card">
+          <div>
+            <div class="fig-plate" style="border:none;border-bottom:1px solid var(--border);">
+              <div class="fig-plate-bar">
+                <span>FIG 02.2</span>
+                <span>3D CMM</span>
+              </div>
+              <div class="img-16-10">
+                <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/640x400/F4F7FA/041638?text=FIG+02.2+CMM+Inspection'" alt="CMM Inspection" />
+              </div>
+            </div>
+            <div style="padding:18px;">
+              <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:var(--cobalt);margin-bottom:4px;">02 // CMM INSPECTION</div>
+              <h3 style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:0 0 8px 0;">
+                Available Facilities / Partners
+              </h3>
+              <p style="font-size:13px;color:var(--ink);margin:0;line-height:1.6;">
+                Coordinate Measuring Machine (CMM) inspection coordinated through available facilities / partners where applicable for multi-axis geometries, true position, and tight GD&amp;T callouts.
+              </p>
+            </div>
+          </div>
+          <div style="padding:10px 18px;border-top:1px solid var(--border);background:var(--slate-50);font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:var(--cobalt);">
+            FACILITIES / PARTNERS
+          </div>
+        </article>
+
+        <article class="pillar-card">
+          <div>
+            <div class="fig-plate" style="border:none;border-bottom:1px solid var(--border);">
+              <div class="fig-plate-bar">
+                <span>FIG 02.3</span>
+                <span>MTC RECORDS</span>
+              </div>
+              <div class="img-16-10">
+                <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/640x400/F4F7FA/041638?text=FIG+02.3+MTC+Traceability'" alt="Material Test Certificates and Traceability" />
+              </div>
+            </div>
+            <div style="padding:18px;">
+              <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:var(--cobalt);margin-bottom:4px;">03 // MATERIAL TEST CERTIFICATES</div>
+              <h3 style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:0 0 8px 0;">
+                Heat / Batch Traceability &amp; Reports
+              </h3>
+              <p style="font-size:13px;color:var(--ink);margin:0;line-height:1.6;">
+                Material Test Certificates (MTC), heat/batch lot traceability, and dimensional inspection reports furnished where available / required per customer purchase order.
+              </p>
+            </div>
+          </div>
+          <div style="padding:10px 18px;border-top:1px solid var(--border);background:var(--slate-50);font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:var(--navy);">
+            WHERE AVAILABLE / REQUIRED
+          </div>
+        </article>
+
+        <article class="pillar-card">
+          <div>
+            <div class="fig-plate" style="border:none;border-bottom:1px solid var(--border);">
+              <div class="fig-plate-bar">
+                <span>FIG 02.4</span>
+                <span>DRAWING COMPLIANCE</span>
+              </div>
+              <div class="img-16-10">
+                <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/640x400/F4F7FA/041638?text=FIG+02.4+Drawing+Compliance'" alt="Customer Drawing and Specification Compliance" />
+              </div>
+            </div>
+            <div style="padding:18px;">
+              <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:var(--cobalt);margin-bottom:4px;">04 // DRAWING &amp; SPEC COMPLIANCE</div>
+              <h3 style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:0 0 8px 0;">
+                GD&amp;T, Finish &amp; Scope Verification
+              </h3>
+              <p style="font-size:13px;color:var(--ink);margin:0;line-height:1.6;">
+                Verification of GD&amp;T tolerances, surface finish specifications, substrate-compatible coatings/heat treatments, and complete scope compliance prior to dispatch.
+              </p>
+            </div>
+          </div>
+          <div style="padding:10px 18px;border-top:1px solid var(--border);background:var(--slate-50);font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:var(--navy);">
+            PRE-DISPATCH RELEASE
+          </div>
+        </article>
+      </div>
+
+      <!-- Detailed Metrology & Verification Schedule Table -->
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:24%;">Inspection Category</th>
+              <th style="width:34%;">Instruments &amp; Verification Method</th>
+              <th style="width:24%;">Application &amp; Scope</th>
+              <th style="width:18%;">Execution Basis</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Linear &amp; External Dimensional Inspection</td>
+              <td>Vernier calipers and outside micrometers</td>
+              <td>OD, shaft length, step width, sheet thickness, and linear drawing tolerances</td>
+              <td><span class="scope-badge scope-badge-core">Standard Inspection</span></td>
+            </tr>
+            <tr>
+              <td>Internal Bore &amp; Depth Metrology</td>
+              <td>Bore gauges, internal micrometers &amp; depth gauges</td>
+              <td>Machined bores, bearing seats, gun-drilled holes (up to 2500 mm), and blind pockets</td>
+              <td><span class="scope-badge scope-badge-core">Standard Inspection</span></td>
+            </tr>
+            <tr>
+              <td>Surface Plate &amp; Height Inspection</td>
+              <td>Height gauges on precision granite surface plate</td>
+              <td>Datum step heights, flatness checks, and CNC-bent sheet metal flange dimensions</td>
+              <td><span class="scope-badge scope-badge-core">Standard Inspection</span></td>
+            </tr>
+            <tr>
+              <td>Coordinate Measuring Machine (CMM)</td>
+              <td>3D Coordinate Measuring Machine (CMM) probing &amp; geometric report</td>
+              <td>Multi-axis machined features, hole patterns, true position &amp; tight GD&amp;T callouts</td>
+              <td><span class="scope-badge scope-badge-partner">Facilities / Partners</span></td>
+            </tr>
+            <tr>
+              <td>Material Test Certificates (MTC)</td>
+              <td>Mill / lab Material Test Certificates &amp; heat/batch traceability logs</td>
+              <td>Verification of Carbon/Alloy Steel, SS, Al, Cu, Brass, Nickel Alloys &amp; Tool Steels</td>
+              <td><span class="scope-badge scope-badge-core">Where Available / Req.</span></td>
+            </tr>
+            <tr>
+              <td>Surface Treatment &amp; Heat Treatment Verification</td>
+              <td>Supplier process certificates, visual finish check &amp; hardness verification (as specified)</td>
+              <td>Plating, anodizing, passivation, pickling, coatings, carburizing, induction/through hardening</td>
+              <td><span class="scope-badge scope-badge-partner">Partner / Supplier Certs</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. SECTION 03 // INTERACTIVE 4-STAGE QUALITY GATE WORKFLOW            -->
+  <!-- ===================================================================== -->
+  <section id="sec-quality-gates" data-label="QUALITY GATES" class="sec-pad bg-slate">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-tag">03 // Interactive 4-Stage Quality Gate Workflow</div>
+        <h2 class="sec-h2">End-to-End Quality Control from Receipt to Dispatch</h2>
+        <p class="sec-intro">
+          Select each quality gate to inspect the verification checkpoints, 16:10 inspection plate (FIG 03.1&ndash;03.4), and traceable documentation generated at every stage.
+        </p>
+      </div>
+
+      <div class="gate-layout">
+        <!-- Left Stage Selector -->
+        <div class="gate-tabs">
+          <button type="button" id="gate-btn-0" class="gate-tab-btn active" onclick="selectQualityGate(0)">
+            <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;">
+              <span style="color:var(--cyan);font-weight:700;">GATE 01 // INCOMING</span>
+              <span>FIG 03.1</span>
+            </div>
+            <div style="font-family:var(--font-display);font-size:21px;font-weight:700;text-transform:uppercase;margin-top:3px;">
+              Gate 01: Incoming Raw Material &amp; MTC Review
+            </div>
+            <div style="font-size:12px;opacity:0.85;margin-top:2px;">Alloy grade verification, heat traceability &amp; stock dimension check</div>
+          </button>
+
+          <button type="button" id="gate-btn-1" class="gate-tab-btn" onclick="selectQualityGate(1)">
+            <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;">
+              <span style="color:var(--cobalt);font-weight:700;">GATE 02 // IN-PROCESS</span>
+              <span style="color:var(--muted);">FIG 03.2</span>
+            </div>
+            <div style="font-family:var(--font-display);font-size:21px;font-weight:700;text-transform:uppercase;margin-top:3px;">
+              Gate 02: First-Article &amp; In-Process Dimensional Control
+            </div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">Setup approval &amp; periodic gauge monitoring during machining/bending</div>
+          </button>
+
+          <button type="button" id="gate-btn-2" class="gate-tab-btn" onclick="selectQualityGate(2)">
+            <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;">
+              <span style="color:var(--cobalt);font-weight:700;">GATE 03 // SPECIAL PROCESSES</span>
+              <span style="color:var(--muted);">FIG 03.3</span>
+            </div>
+            <div style="font-family:var(--font-display);font-size:21px;font-weight:700;text-transform:uppercase;margin-top:3px;">
+              Gate 03: Surface Treatment &amp; Partner-Supported Process Verification
+            </div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">Substrate compatibility, plating/coating, heat treatment &amp; partner checks</div>
+          </button>
+
+          <button type="button" id="gate-btn-3" class="gate-tab-btn" onclick="selectQualityGate(3)">
+            <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;">
+              <span style="color:var(--cobalt);font-weight:700;">GATE 04 // FINAL RELEASE</span>
+              <span style="color:var(--muted);">FIG 03.4</span>
+            </div>
+            <div style="font-family:var(--font-display);font-size:21px;font-weight:700;text-transform:uppercase;margin-top:3px;">
+              Gate 04: Final Inspection, Documentation &amp; Dispatch Release
+            </div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">Final dimensional/CMM sign-off, MTC pack &amp; protective packaging</div>
+          </button>
+        </div>
+
+        <!-- Right Stage Datasheet Panel -->
+        <div class="gate-panel">
+          <div id="gate-detail-content"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 7. SECTION 04 // INTERACTIVE SAMPLE DIMENSIONAL INSPECTION & MTC      -->
+  <!-- ===================================================================== -->
+  <section id="sec-sample-report" data-label="SAMPLE REPORT" class="sec-pad bg-white">
+    <div class="container">
+      <div class="sec-head-row">
+        <div>
+          <div class="sec-tag">04 // Interactive Sample Dimensional Inspection &amp; MTC Sheet</div>
+          <h2 class="sec-h2">Live QA Inspection Record Previewer</h2>
+          <p class="sec-intro">
+            Switch between a <strong>CNC Machined Alloy Steel Shaft / Flange</strong> report and an <strong>SS 316L Fabricated Assembly</strong> report to preview ballooned dimensions, measured readings, heat/MTC references, and instrument records.
+          </p>
+        </div>
+
+        <div class="mode-switch" role="tablist">
+          <button type="button" id="rep-btn-cnc" class="mode-btn active" onclick="switchSampleReport('cnc')">
+            CNC Machined Alloy Steel Shaft / Flange
+          </button>
+          <button type="button" id="rep-btn-fab" class="mode-btn" onclick="switchSampleReport('fab')">
+            SS 316L Fabricated Assembly
+          </button>
+        </div>
+      </div>
+
+      <div class="doc-sheet">
+        <div class="doc-header-band">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);">
+              AATULYA TECHNOVA &bull; DIMENSIONAL INSPECTION &amp; MTC TRACEABILITY SHEET (SAMPLE FORMAT)
+            </div>
+            <div id="rep-doc-title" style="font-family:var(--font-display);font-size:26px;font-weight:700;color:var(--navy);text-transform:uppercase;margin-top:2px;">
+              Final Dimensional Inspection Report &mdash; CNC Machined Alloy Steel Shaft / Flange
+            </div>
+          </div>
+          <div>
+            <span style="display:inline-block;padding:6px 12px;background:var(--navy);color:var(--white);font-family:var(--font-mono);font-size:11px;font-weight:700;">
+              DISPOSITION: ALL DIMENSIONS PASS
+            </span>
+          </div>
+        </div>
+
+        <div class="sample-preview-banner">
+          <div class="fig-plate">
+            <div class="fig-plate-bar">
+              <span id="rep-fig-code">FIG 04.1</span>
+              <span id="rep-fig-tag">EN24 / 817M40</span>
+            </div>
+            <div class="img-16-10">
+              <img id="rep-part-img" src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/640x400/F4F7FA/041638?text=FIG+04.1+CNC+Machined+Component'" alt="Sample Inspected Component" />
+            </div>
+          </div>
+          <div>
+            <div id="rep-part-kicker" style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);text-transform:uppercase;">
+              SAMPLE 01 // CNC MACHINED ALLOY STEEL SHAFT &amp; FLANGE (EN24 / 817M40)
+            </div>
+            <div id="rep-part-summary" style="font-size:13.5px;color:var(--ink);margin-top:6px;line-height:1.6;">
+              Representative ballooned dimensional inspection log showing outside micrometer, internal bore gauge, height gauge, and CMM verification records alongside heat/MTC batch reference.
+            </div>
+            <div id="rep-mtc-ref" style="margin-top:10px;display:inline-block;padding:5px 10px;background:var(--slate-50);border:1px solid var(--border);font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--navy);">
+              HEAT / MTC BATCH REF: HT-EN24-88412 &bull; MTC EN 10204 3.1 VERIFIED
+            </div>
+          </div>
+        </div>
+
+        <div id="rep-meta-grid" class="doc-meta-grid"></div>
+
+        <div class="data-table-wrap" style="border:none;margin-top:0;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:9%;">Balloon</th>
+                <th style="width:27%;">Drawing Characteristic</th>
+                <th style="width:13%;">Nominal</th>
+                <th style="width:14%;">Tolerance</th>
+                <th style="width:13%;">Measured</th>
+                <th style="width:15%;">Instrument</th>
+                <th style="width:9%;">Status</th>
+              </tr>
+            </thead>
+            <tbody id="rep-rows-body"></tbody>
+          </table>
+        </div>
+
+        <div class="doc-footer-band">
+          <div style="font-size:12px;color:var(--muted);">
+            <strong>Note:</strong> Actual inspection parameters, CMM reports, and Material Test Certificates (MTC) are tailored to each customer drawing and purchase order requirement.
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button type="button" class="btn-outline-navy" style="padding:8px 16px;font-size:13px;" onclick="window.print()">
+              Print Sample Sheet
+            </button>
+            <a href="#sec-qa-enquiry" id="rep-request-btn" class="btn-cobalt" style="padding:8px 16px;font-size:13px;">
+              Request Similar QA Documentation &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 8. SECTION 05 // QUALITY COMPLIANCE & PARTNER PROCESS TRANSPARENCY    -->
+  <!-- ===================================================================== -->
+  <section id="sec-governance" data-label="TRANSPARENCY" class="sec-pad bg-slate">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-tag">05 // Quality Compliance &amp; Partner Process Transparency</div>
+        <h2 class="sec-h2">Outsourced &amp; Partner-Supported Process Governance</h2>
+        <p class="sec-intro">
+          In strict accordance with our scope transparency standard, processes executed through external manufacturing and finishing partners are clearly identified and verified against customer specifications prior to dispatch.
+        </p>
+      </div>
+
+      <div style="padding:16px 20px;background:var(--white);border:1px solid var(--border);border-left:4px solid var(--cobalt);font-size:13.5px;color:var(--ink);line-height:1.65;">
+        <strong style="color:var(--navy);">Partner-Supported Process Transparency Statement:</strong> CMM inspection (through available facilities / partners where applicable), heat treatment, surface finishing/coating, Forging (Open Die, Closed Die, Ring Forging), Container Corner Blocks, and Aluminium Pressure Die Casting coordinated through qualified partners are transparently documented, batch-tracked, and verified against customer drawings and specifications prior to dispatch.
+      </div>
+
+      <div class="gov-grid">
+        <article class="gov-card">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);margin-bottom:6px;">01 // PARTNER-SUPPORTED MANUFACTURING</div>
+            <h3 style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:0 0 8px 0;">
+              Forging, Corner Blocks &amp; Die Casting
+            </h3>
+            <p style="font-size:13px;color:var(--ink);margin:0;line-height:1.6;">
+              Open Die Forging, Closed Die Forging, Ring Forging, Container Corner Blocks, and Aluminium Pressure Die Casting are executed via qualified manufacturing partners and inspected for dimensional and material compliance.
+            </p>
+          </div>
+          <div style="padding-top:10px;border-top:1px solid var(--border);font-family:var(--font-mono);font-size:11px;color:var(--muted);">
+            CLEARLY IDENTIFIED PARTNER SCOPE
+          </div>
+        </article>
+
+        <article class="gov-card">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);margin-bottom:6px;">02 // SUBSTRATE-SPECIFIC FINISHING</div>
+            <h3 style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:0 0 8px 0;">
+              Surface &amp; Heat Treatment Verification
+            </h3>
+            <p style="font-size:13px;color:var(--ink);margin:0;line-height:1.6;">
+              Plating, anodizing, passivation, pickling, coatings, and heat treatments are matched strictly to the base substrate (e.g., excluding HDG, electro-zinc, black oxide, and phosphating from standard stainless-steel treatments) with batch certificates verified before release.
+            </p>
+          </div>
+          <div style="padding-top:10px;border-top:1px solid var(--border);font-family:var(--font-mono);font-size:11px;color:var(--muted);">
+            ALLOY COMPATIBILITY VERIFIED
+          </div>
+        </article>
+
+        <article class="gov-card">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);margin-bottom:6px;">03 // SECTOR QUALIFICATION GATE</div>
+            <h3 style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:0 0 8px 0;">
+              Aerospace &amp; Defence Approval Policy
+            </h3>
+            <p style="font-size:13px;color:var(--ink);margin:0;line-height:1.6;">
+              Across all 11 core industrial sectors, components are supplied to customer drawing specifications. Aerospace &amp; Defence requirements are served strictly where relevant approvals, qualifications, and customer requirements are met.
+            </p>
+          </div>
+          <div style="padding-top:10px;border-top:1px solid var(--border);font-family:var(--font-mono);font-size:11px;color:var(--muted);">
+            QUALIFICATION-GOVERNED EXECUTION
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 9. SECTION 06 // QUALITY & DOCUMENTATION ENQUIRY DESK                 -->
+  <!-- ===================================================================== -->
+  <section id="sec-qa-enquiry" data-label="QA ENQUIRY" class="sec-pad bg-white drafting-grid">
+    <div class="container">
+      <div class="split-5-7">
+        <div>
+          <div class="sec-tag">06 // Quality &amp; Documentation Enquiry Desk</div>
+          <h2 class="sec-h2">Request Sample MTCs, QA Capabilities or Submit Drawings</h2>
+          <p style="font-size:14.5px;color:var(--muted);margin:12px 0 18px 0;line-height:1.65;">
+            Request sample Material Test Certificates (MTC), calibration and inspection capability details, or upload your engineering drawing for a technical &amp; quality review.
+          </p>
+
+          <!-- Unified 16:10 QA Dispatch Plate (FIG 06.1) -->
+          <div class="fig-plate" style="margin-bottom:18px;">
+            <div class="fig-plate-bar">
+              <span>FIG 06.1 // QA DISPATCH &amp; CERTIFICATION PACK</span>
+              <span>QA DESK</span>
+            </div>
+            <div class="img-16-10">
+              <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/680x425/F4F7FA/041638?text=FIG+06.1+QA+Dispatch+%26+Certification+Pack'" alt="QA Dispatch and Certification Documentation" />
+            </div>
+          </div>
+
+          <div style="padding:16px;background:var(--slate-50);border:1px solid var(--border);border-left:4px solid var(--cobalt);font-size:13px;margin-bottom:18px;">
+            <strong style="color:var(--navy);display:block;margin-bottom:4px;">Direct Engineering &amp; QA Desk</strong>
+            <div>Email: <a href="mailto:sales@aatulyatechnova.com" style="color:var(--cobalt);font-weight:700;">sales@aatulyatechnova.com</a></div>
+            <div style="margin-top:4px;">Website: <strong>aatulyatechnova.com</strong></div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a href="index.html#sec-rfq" class="btn-cobalt">Full CAD RFQ Portal &rarr;</a>
+            <a href="https://wa.me/?text=Hello%20Aatulya%20Technova%2C%20I%20would%20like%20to%20request%20Quality%20%26%20Inspection%20documentation." target="_blank" rel="noopener noreferrer" class="btn-outline-navy" style="border-color:#047857;color:#065F46;">
+              WhatsApp QA Desk &rarr;
+            </a>
+          </div>
+        </div>
+
+        <div class="rfq-card">
+          <form id="qa-enquiry-form" onsubmit="handleQaFormSubmit(event)">
+            <div style="font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--navy);text-transform:uppercase;margin-bottom:16px;">
+              Quality &amp; Documentation Enquiry Form
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label class="field-lbl" for="qa-company">Company Name *</label>
+                <input type="text" id="qa-company" class="input-field" required placeholder="Company name" />
+              </div>
+              <div>
+                <label class="field-lbl" for="qa-contact">Contact Person *</label>
+                <input type="text" id="qa-contact" class="input-field" required placeholder="Full name" />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label class="field-lbl" for="qa-email">Official Email *</label>
+                <input type="email" id="qa-email" class="input-field" required placeholder="name@company.com" />
+              </div>
+              <div>
+                <label class="field-lbl" for="qa-req-type">Documentation / Inspection Request *</label>
+                <select id="qa-req-type" class="input-field" required>
+                  <option value="Sample Dimensional Inspection Report + MTC">Sample Dimensional Inspection Report + MTC</option>
+                  <option value="Calibration & Inspection Capabilities Overview">Calibration &amp; Inspection Capabilities Overview</option>
+                  <option value="CMM Inspection (Facilities / Partners)">CMM Inspection (Facilities / Partners)</option>
+                  <option value="Material Test Certificate (MTC) & Traceability">Material Test Certificate (MTC) &amp; Traceability</option>
+                  <option value="Surface Treatment / Heat Treatment Certificate">Surface Treatment / Heat Treatment Certificate</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="upload-box">
+              <label class="field-lbl" for="qa-drawing-file">Attach Engineering Drawing (PDF, DWG, DXF, STEP, STP, IGES)</label>
+              <input type="file" id="qa-drawing-file" accept=".pdf,.dwg,.dxf,.step,.stp,.iges,.igs" onchange="updateQaFileLabel()" style="font-size:12px;width:100%;" />
+              <div id="qa-file-status" style="font-family:var(--font-mono);font-size:11px;color:var(--cobalt);margin-top:5px;">Supported: PDF, DWG, DXF, STEP, STP, IGES</div>
+            </div>
+
+            <div style="margin-bottom:16px;">
+              <label class="field-lbl" for="qa-notes">Specification Details (Alloy Grade, Tolerance Standard, Component) *</label>
+              <textarea id="qa-notes" class="input-field" rows="3" required placeholder="Specify material grade (e.g., EN24, SS 316L, Al 6061, IS 2062 E250), tolerance standard, or QA documentation requirement..."></textarea>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+              <span style="font-size:12px;color:var(--muted);">Preview your request here, then email the QA desk with any drawings.</span>
+              <button type="submit" class="btn-cobalt">Preview QA Enquiry &rarr;</button>
+            </div>
+
+            <div id="qa-confirm-box" role="status" style="display:none;margin-top:16px;padding:15px;background:var(--slate-100);border-left:4px solid var(--cobalt);font-size:12.5px;color:var(--ink);">
+              <strong style="color:var(--navy);display:block;margin-bottom:4px;">QA Documentation Enquiry Preview</strong>
+              <div id="qa-confirm-text"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 10. CORPORATE FOOTER                                                 -->
+  <!-- ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cols">
+        <div>
+          <div class="logo-lockup">
+            <svg width="40" height="38" style="width:40px;height:38px;" viewBox="0 0 120 110" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <polygon points="58,10 24,95 40,95 63,34" fill="#041638" />
+              <polygon points="58,10 66,30 94,95 77,95 54,36" fill="#0066B3" />
+              <polygon points="58,10 65,28 54,36" fill="#38BDF8" />
+              <path d="M16 96 C36 66, 65 44, 102 35 C72 47, 45 69, 25 96 Z" fill="#009FE3" />
+              <path d="M103 24 L105.5 32.5 L114 35 L105.5 37.5 L103 46 L100.5 37.5 L92 35 L100.5 32.5 Z"
+                fill="#00B4F0" />
+            </svg>
+            <div class="logo-meta">
+              <svg width="148" height="18" style="width:148px;height:18px;" viewBox="0 0 260 32" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 28 L16 5 L28 28 L22.5 28 L16 15.5 L9.5 28 Z" fill="#041638" />
+                <path d="M35 28 L47 5 L59 28 L53.5 28 L47 15.5 L40.5 28 Z" fill="#041638" />
+                <path d="M64 6 H89 V11 H79.2 V28 H73.8 V11 H64 Z" fill="#041638" />
+                <path
+                  d="M96 6 H101.5 V18.5 C101.5 22 103.8 23.8 107.5 23.8 C111.2 23.8 113.5 22 113.5 18.5 V6 H119 V18.8 C119 25.2 114.4 28.5 107.5 28.5 C100.6 28.5 96 25.2 96 18.8 Z"
+                  fill="#041638" />
+                <path d="M128 6 H133.5 V23.2 H148 V28 H128 Z" fill="#041638" />
+                <path d="M153 6 H159.2 L166.5 16.5 L173.8 6 H180 L169.2 21 V28 H163.8 V21 Z" fill="#041638" />
+                <path d="M185 28 L197 5 L209 28 L203.5 28 L197 15.5 L190.5 28 Z" fill="#041638" />
+              </svg>
+              <span class="logo-technova" style="font-size:9.5px;">TECHNOVA</span>
+              <span class="logo-tagline" style="font-size:7px;">&mdash; ENGINEERING A BRIGHTER TOMORROW &mdash;</span>
+            </div>
+          </div>
+          <p style="font-size:12.5px;color:var(--muted);margin:12px 0 0 0;line-height:1.6;">
+            From Raw Material to Finished Component &mdash; Complete Manufacturing Solutions as per Customer
+            Requirements.
+          </p>
+        </div>
+
+        <div>
+          <div
+            style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">
+            Capabilities</div>
+          <ul class="footer-links">
+            <li><a href="index.html#cap-cnc">CNC Machining</a></li>
+            <li><a href="index.html#cap-fab">Sheet Metal Fabrication</a></li>
+            <li><a href="index.html#cap-forging">Forging (Partner-Supported)</a></li>
+            <li><a href="index.html#cap-corner">Container Corner Blocks</a></li>
+            <li><a href="index.html#cap-diecast">Aluminium Pressure Die Casting</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div
+            style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">
+            Sections</div>
+          <ul class="footer-links">
+            <li><a href="index.html#sec-timeline">Execution Timeline</a></li>
+            <li><a href="index.html#sec-materials">Material Grades</a></li>
+            <li><a href="index.html#sec-treatments">Surface Treatment</a></li>
+            <li><a href="index.html#sec-gallery">Component Gallery</a></li>
+            <li><a href="index.html#sec-industries">Industries We Serve</a></li>
+            <li><a href="quality.html">Quality &amp; Inspection</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div
+            style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">
+            Contact &amp; RFQ</div>
+          <p style="font-size:12.5px;color:var(--muted);margin:10px 0 6px 0;">Email: <a
+              href="mailto:sales@aatulyatechnova.com"
+              style="color:var(--cobalt);font-weight:600;">sales@aatulyatechnova.com</a></p>
+          <p style="font-size:12.5px;color:var(--muted);margin:0 0 14px 0;">Domain: aatulyatechnova.com</p>
+          <a href="index.html#sec-rfq" class="btn-cobalt" style="padding:8px 16px;font-size:13px;">Request a Quote</a>
+        </div>
+      </div>
+
+      <div
+        style="margin-top:32px;padding-top:20px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:11.5px;color:var(--muted);">
+        <div>&copy; 2026 Aatulya Technova. All rights reserved.</div>
+        <div>All grades, capacities, treatments, certifications and outsourced capabilities are subject to customer
+          specification, supplier capability and order confirmation.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 11. LIGHTBOX ZOOM MODAL FOR 16:10 METROLOGY PLATES                    -->
+  <!-- ===================================================================== -->
+  <div id="lab-lightbox" class="lightbox-overlay" onclick="if(event.target===this) closeLabLightbox()">
+    <div class="lightbox-dialog">
+      <div style="background:var(--navy);color:var(--white);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;">
+        <span id="lb-fig-header" style="font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--cyan);">FIG 01.1 // METROLOGY PLATE</span>
+        <button type="button" onclick="closeLabLightbox()" style="background:none;border:none;color:var(--white);font-family:var(--font-mono);font-size:12px;cursor:pointer;">CLOSE [X]</button>
+      </div>
+      <div style="padding:22px;">
+        <div class="img-16-10" style="border:1px solid var(--border);margin-bottom:16px;">
+          <img id="lb-fig-img" src="" alt="Metrology Zoom View" />
+        </div>
+        <h3 id="lb-fig-title" style="font-family:var(--font-display);font-size:26px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:0 0 6px 0;"></h3>
+        <p id="lb-fig-desc" style="font-size:13.5px;color:var(--muted);margin:0 0 14px 0;line-height:1.6;"></p>
+        <div style="padding:11px 14px;background:var(--slate-50);border:1px solid var(--border);font-family:var(--font-mono);font-size:11.5px;color:var(--navy);margin-bottom:16px;">
+          <strong>VERIFICATION BASIS:</strong> <span id="lb-fig-basis" style="color:var(--cobalt);"></span>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" onclick="closeLabLightbox()" class="btn-outline-navy" style="padding:8px 16px;font-size:13px;">Close</button>
+          <a href="#sec-qa-enquiry" onclick="closeLabLightbox()" class="btn-cobalt" style="padding:8px 18px;font-size:13px;">Request QA Info &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 12. VANILLA JAVASCRIPT INTERACTIVITY                                  -->
+  <!-- ===================================================================== -->
+  <script>
+    // Mobile navigation drawer
+    function toggleMobileNav() {
+      var el = document.getElementById('mobile-nav');
+      if (el) el.classList.toggle('open');
+    }
+
+    // Section 01: Metrology & Quality Lab Visuals (16:10 plates + Lightbox Zoom)
+    var labPlates = [
+      {
+        fig: 'FIG 01.1',
+        tag: 'HAND METROLOGY',
+        title: 'Conventional Precision Gauges',
+        basis: 'Vernier calipers, micrometers, bore gauges & height gauges',
+        img: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80',
+        desc: 'Shop-floor dimensional verification of shafts, bores, steps, and fabricated profiles using Vernier calipers, outside/inside micrometers, bore gauges, and height gauges.'
+      },
+      {
+        fig: 'FIG 01.2',
+        tag: '3D CMM',
+        title: 'Coordinate Measuring Machine (CMM)',
+        basis: 'Coordinated through available facilities / partners, where applicable',
+        img: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=80',
+        desc: '3D coordinate measurement for complex multi-axis geometries, hole patterns, true position, and tight GD&T tolerances through available facilities / partners where applicable.'
+      },
+      {
+        fig: 'FIG 01.3',
+        tag: 'MTC & TRACEABILITY',
+        title: 'Material Test Certificates (MTC)',
+        basis: 'Heat/batch traceability & inspection reports where available / required',
+        img: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80',
+        desc: 'Verification of chemical and mechanical properties with heat-lot traceability and Material Test Certificates (MTC) where available / required.'
+      },
+      {
+        fig: 'FIG 01.4',
+        tag: 'FINAL DISPATCH',
+        title: 'Surface Finish & Final Dispatch Verification',
+        basis: 'Customer drawing, surface finish & protective packaging compliance',
+        img: 'https://images.unsplash.com/photo-1533106497176-45ae19e68ba2?auto=format&fit=crop&w=800&q=80',
+        desc: 'Pre-dispatch verification of plating, anodizing, passivation, heat-treatment certificates, visual finish, and corrosion-protected transit packaging.'
+      }
+    ];
+
+    function buildLabGallery() {
+      var grid = document.getElementById('lab-gallery-grid');
+      if (!grid) return;
+      grid.innerHTML = labPlates.map(function (p, idx) {
+        return '<article class="lab-card" onclick="openLabLightbox(' + idx + ')">' +
+          '<div>' +
+            '<div class="fig-plate" style="border:none;border-bottom:1px solid var(--border);">' +
+              '<div class="fig-plate-bar">' +
+                '<span>' + p.fig + '</span>' +
+                '<span>' + p.tag + '</span>' +
+              '</div>' +
+              '<div class="img-16-10">' +
+                '<img src="' + p.img + '" onerror="this.src=\'https://placehold.co/640x400/F4F7FA/041638?text=' + encodeURIComponent(p.fig) + '\'" alt="' + p.title + '" />' +
+              '</div>' +
+            '</div>' +
+            '<div style="padding:16px;">' +
+              '<h3 style="font-family:var(--font-display);font-size:21px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:0 0 6px 0;">' + p.title + '</h3>' +
+              '<p style="font-size:12.5px;color:var(--muted);margin:0;line-height:1.55;">' + p.desc + '</p>' +
+            '</div>' +
+          '</div>' +
+          '<div style="padding:10px 16px;border-top:1px solid var(--border);background:var(--slate-50);font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:var(--navy);display:flex;justify-content:space-between;">' +
+            '<span>INSPECT PLATE</span><span>ZOOM [+]</span>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+    }
+    buildLabGallery();
+
+    function openLabLightbox(idx) {
+      var p = labPlates[idx];
+      if (!p) return;
+      document.getElementById('lb-fig-header').textContent = p.fig + ' // ' + p.tag;
+      document.getElementById('lb-fig-img').src = p.img;
+      document.getElementById('lb-fig-title').textContent = p.title;
+      document.getElementById('lb-fig-desc').textContent = p.desc;
+      document.getElementById('lb-fig-basis').textContent = p.basis;
+      document.getElementById('lab-lightbox').classList.add('open');
+    }
+
+    function closeLabLightbox() {
+      document.getElementById('lab-lightbox').classList.remove('open');
+    }
+
+    // Section 03: Interactive 4-Stage Quality Gate Workflow
+    var qualityGatesData = [
+      {
+        fig: 'FIG 03.1',
+        code: 'GATE 01 // INCOMING MATERIAL & MTC REVIEW',
+        title: 'Gate 01: Incoming Raw Material & MTC Review',
+        img: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80',
+        imgCaption: 'Raw Alloy Bar, Plate & Sheet Verification',
+        summary: 'Before CNC machining or sheet metal cutting commences, incoming raw materials, forgings, and castings are verified against purchase order specifications and customer drawing requirements.',
+        checks: [
+          ['Alloy Standard Verification', 'Confirming grade compliance (IS, ASTM, EN, DIN, UNS) across carbon/alloy steels, SS, aluminium, copper, brass, nickel alloys, and tool steels.'],
+          ['Material Test Certificates (MTC)', 'Reviewing chemical and mechanical test certificates where available / required.'],
+          ['Heat / Batch Traceability', 'Logging mill heat numbers and batch identifiers on shop-floor job travelers.'],
+          ['Incoming Size & Surface Check', 'Verifying raw stock dimensions, straightness, and surface condition prior to setup.']
+        ],
+        record: 'OUTPUT RECORD: Incoming Material Verification Log & MTC Traceability File'
+      },
+      {
+        fig: 'FIG 03.2',
+        code: 'GATE 02 // FIRST-ARTICLE & IN-PROCESS CONTROL',
+        title: 'Gate 02: First-Article & In-Process Dimensional Control',
+        img: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80',
+        imgCaption: 'First-Article & In-Process Metrology Audit',
+        summary: 'During CNC Turning, VMC, VTL, Multi-Axis, Gun Drilling, Laser/Waterjet Cutting, and CNC Bending, operators and QA inspectors verify first-article parts and critical tolerances.',
+        checks: [
+          ['First-Article Setup Approval', 'Verifying initial machined or bent part dimensions against drawing tolerances before batch production.'],
+          ['Calibrated Hand Metrology', 'In-process checks using Vernier calipers, micrometers, bore gauges, and height gauges.'],
+          ['Sheet Metal Profile & Bend Check', 'Verifying laser/waterjet cut profiles, bend angles, and flange heights per customer drawings.'],
+          ['Deep-Hole & Multi-Axis Checks', 'Monitoring bore concentricity, depth, and datum alignment on gun-drilled and multi-axis parts.']
+        ],
+        record: 'OUTPUT RECORD: First-Article & In-Process Dimensional Inspection Sheet'
+      },
+      {
+        fig: 'FIG 03.3',
+        code: 'GATE 03 // SURFACE TREATMENT & PARTNER VERIFICATION',
+        title: 'Gate 03: Surface Treatment & Partner-Supported Process Verification',
+        img: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=800&q=80',
+        imgCaption: 'Coating, Heat Treatment & Partner Process Verification',
+        summary: 'For partner-supported operations (Forging, Container Corner Blocks, Aluminium Pressure Die Casting, Surface Treatments, and Heat Treatments), strict substrate and specification checks are enforced.',
+        checks: [
+          ['Substrate Compatibility Check', 'Ensuring plating, anodizing, passivation, pickling, or coating matches the base alloy (excluding HDG/zinc/black oxide/phosphating from standard SS finishes).'],
+          ['Heat Treatment Verification', 'Confirming induction hardening, carburizing, nitriding, stress relieving, or through hardening specifications.'],
+          ['Partner Process Certificates', 'Reviewing supplier batch certificates and finish uniformity upon receipt from finishing partners.'],
+          ['Pre- & Post-Treatment Allowance', 'Accounting for coating/plating buildup allowances on precision machined tolerances.']
+        ],
+        record: 'OUTPUT RECORD: Supplier Treatment / Heat-Treatment Certificate & Receiving Audit'
+      },
+      {
+        fig: 'FIG 03.4',
+        code: 'GATE 04 // FINAL INSPECTION & DISPATCH RELEASE',
+        title: 'Gate 04: Final Inspection, Documentation & Dispatch Release',
+        img: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=80',
+        imgCaption: 'Final CMM / Dimensional Audit & Dispatch Pack',
+        summary: 'Prior to dispatch, completed components undergo final dimensional inspection—including CMM inspection through available facilities / partners where applicable—and documentation sign-off.',
+        checks: [
+          ['Final Dimensional Verification', '100% or AQL sampling dimensional inspection against all customer drawing balloons.'],
+          ['CMM Inspection (Where Applicable)', '3D CMM geometric report coordinated through available facilities / partners when required.'],
+          ['Complete QA Documentation Pack', 'Compiling Final Dimensional Inspection Report, MTC copies, and finish/heat-treatment certificates.'],
+          ['Corrosion Protection & Packing', 'Applying rust-preventive oil/wrapping and secure transit packaging before dispatch release.']
+        ],
+        record: 'OUTPUT RECORD: Final Inspection Report (FIR), MTC Pack & Dispatch Release Note'
+      }
+    ];
+
+    function selectQualityGate(idx) {
+      for (var i = 0; i < 4; i++) {
+        var btn = document.getElementById('gate-btn-' + i);
+        if (btn) btn.classList.toggle('active', i === idx);
+      }
+      var g = qualityGatesData[idx];
+      var panel = document.getElementById('gate-detail-content');
+      if (!g || !panel) return;
+
+      var checksHtml = g.checks.map(function (c) {
+        return '<div class="check-item">' +
+          '<span style="color:var(--cobalt);font-family:var(--font-mono);font-weight:700;">[&#10003;]</span>' +
+          '<div><strong style="color:var(--navy);display:block;margin-bottom:2px;">' + c[0] + '</strong><span style="color:var(--muted);">' + c[1] + '</span></div>' +
+        '</div>';
+      }).join('');
+
+      panel.innerHTML =
+        '<div class="gate-stage-header">' +
+          '<div class="fig-plate">' +
+            '<div class="fig-plate-bar"><span>' + g.fig + '</span><span>QUALITY GATE</span></div>' +
+            '<div class="img-16-10">' +
+              '<img src="' + g.img + '" onerror="this.src=\'https://placehold.co/640x400/F4F7FA/041638?text=' + encodeURIComponent(g.fig) + '\'" alt="' + g.title + '" />' +
+            '</div>' +
+          '</div>' +
+          '<div>' +
+            '<div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);">' + g.code + '</div>' +
+            '<div style="font-family:var(--font-display);font-size:21px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:4px 0;">' + g.imgCaption + '</div>' +
+            '<div style="font-size:12.5px;color:var(--muted);line-height:1.55;">Verified against customer 2D/3D drawings, material standards &amp; tolerance specifications.</div>' +
+          '</div>' +
+        '</div>' +
+        '<h3 style="font-family:var(--font-display);font-size:27px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:4px 0 8px 0;">' + g.title + '</h3>' +
+        '<p style="font-size:14px;color:var(--ink);margin:0;line-height:1.65;">' + g.summary + '</p>' +
+        '<div class="checklist-grid">' + checksHtml + '</div>' +
+        '<div style="margin-top:20px;padding:12px 14px;background:var(--slate-100);border-left:4px solid var(--cobalt);font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--navy);">' +
+          g.record +
+        '</div>';
+    }
+    selectQualityGate(0);
+
+    // Section 04: Interactive Sample Dimensional Inspection & MTC Sheet Previewer
+    var sampleReports = {
+      cnc: {
+        title: 'Final Dimensional Inspection Report — CNC Machined Alloy Steel Shaft / Flange',
+        figCode: 'FIG 04.1',
+        figTag: 'EN24 / 817M40',
+        img: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=700&q=80',
+        kicker: 'SAMPLE 01 // CNC MACHINED ALLOY STEEL SHAFT & FLANGE (EN24 / 817M40)',
+        summary: 'Representative ballooned dimensional inspection log showing outside micrometer, internal bore gauge, height gauge, and CMM verification records alongside heat/MTC batch reference.',
+        mtcRef: 'HEAT / MTC BATCH REF: HT-EN24-88412 • MTC VERIFIED WHERE AVAILABLE / REQUIRED',
+        reqPreset: 'Sample Dimensional Inspection Report + MTC (CNC Machined Alloy Steel Shaft / Flange)',
+        meta: [
+          ['Component', 'Precision Stepped Drive Shaft & Flange'],
+          ['Material Grade', 'EN24 / 817M40 (Alloy Steel)'],
+          ['Process & Finish', 'CNC Turning + VMC + Through Hardening'],
+          ['Inspection Method', 'Micrometer, Bore Gauge, Height Gauge & CMM']
+        ],
+        rows: [
+          ['01', 'Main Bearing Journal OD', 'Ø 65.00 mm', '± 0.015 mm', 'Ø 65.004 mm', 'Outside Micrometer', 'PASS'],
+          ['02', 'Overall Shaft Length', '420.00 mm', '± 0.10 mm', '420.02 mm', 'Vernier / Height Gauge', 'PASS'],
+          ['03', 'Internal Axial Bore ID', 'Ø 28.00 mm', '+0.021 / 0.000', 'Ø 28.011 mm', 'Internal Bore Gauge', 'PASS'],
+          ['04', 'Flange Step Height', '32.50 mm', '± 0.03 mm', '32.51 mm', 'Height Gauge', 'PASS'],
+          ['05', 'Journal Concentricity (GD&T)', '0.020 mm', 'Max 0.020 mm', '0.012 mm', 'CMM (Facilities / Partners)', 'PASS']
+        ]
+      },
+      fab: {
+        title: 'Final Dimensional Inspection Report — SS 316L Fabricated Assembly',
+        figCode: 'FIG 04.2',
+        figTag: 'SS 316L',
+        img: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=700&q=80',
+        kicker: 'SAMPLE 02 // SS 316L SHEET METAL FABRICATED ENCLOSURE & BRACKET ASSEMBLY',
+        summary: 'Representative fabrication dimensional report covering CNC laser-cut profile tolerances, CNC bend angles, height gauge datum verification, and post-weld pickling & passivation certification.',
+        mtcRef: 'HEAT / MTC BATCH REF: HT-316L-50918 • PICKLING & PASSIVATION VERIFIED',
+        reqPreset: 'Sample Dimensional Inspection Report + MTC (SS 316L Fabricated Assembly)',
+        meta: [
+          ['Component', 'SS 316L Industrial Control Assembly'],
+          ['Material Grade', 'SS 316L (Stainless Steel Sheet)'],
+          ['Process & Finish', 'Laser Cutting + CNC Bending + Pickling & Passivation'],
+          ['Inspection Method', 'Vernier Caliper, Height Gauge & Finish Check']
+        ],
+        rows: [
+          ['01', 'Overall Assembly Width', '600.00 mm', '± 0.50 mm', '600.15 mm', 'Vernier Caliper', 'PASS'],
+          ['02', 'Mounting Flange Height', '185.00 mm', '± 0.25 mm', '184.92 mm', 'Height Gauge', 'PASS'],
+          ['03', 'Laser-Cut Mounting Hole Dia', 'Ø 12.50 mm', '± 0.10 mm', 'Ø 12.52 mm', 'Vernier Caliper', 'PASS'],
+          ['04', '90° CNC Bend Angle', '90.0°', '± 0.5°', '90.1°', 'Digital Protractor', 'PASS'],
+          ['05', 'Post-Weld Surface Condition', 'Pickled & Passivated', 'Uniform, Iron-Free', 'Verified', 'Visual & Process Cert', 'PASS']
+        ]
+      }
+    };
+
+    function switchSampleReport(type) {
+      document.getElementById('rep-btn-cnc').classList.toggle('active', type === 'cnc');
+      document.getElementById('rep-btn-fab').classList.toggle('active', type === 'fab');
+      var r = sampleReports[type];
+      if (!r) return;
+
+      document.getElementById('rep-doc-title').textContent = r.title;
+      document.getElementById('rep-fig-code').textContent = r.figCode;
+      document.getElementById('rep-fig-tag').textContent = r.figTag;
+      document.getElementById('rep-part-img').src = r.img;
+      document.getElementById('rep-part-kicker').textContent = r.kicker;
+      document.getElementById('rep-part-summary').textContent = r.summary;
+      document.getElementById('rep-mtc-ref').textContent = r.mtcRef;
+
+      document.getElementById('rep-request-btn').onclick = function () {
+        var notesEl = document.getElementById('qa-notes');
+        if (notesEl) notesEl.value = 'Requesting sample QA documentation format similar to: ' + r.reqPreset;
+      };
+
+      document.getElementById('rep-meta-grid').innerHTML = r.meta.map(function (m) {
+        return '<div class="doc-meta-cell">' +
+          '<span style="font-family:var(--font-mono);font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;display:block;margin-bottom:3px;">' + m[0] + '</span>' +
+          '<strong style="color:var(--navy);">' + m[1] + '</strong>' +
+        '</div>';
+      }).join('');
+
+      document.getElementById('rep-rows-body').innerHTML = r.rows.map(function (row) {
+        return '<tr>' +
+          '<td style="font-family:var(--font-mono);">' + row[0] + '</td>' +
+          '<td><strong>' + row[1] + '</strong></td>' +
+          '<td style="font-family:var(--font-mono);">' + row[2] + '</td>' +
+          '<td style="font-family:var(--font-mono);">' + row[3] + '</td>' +
+          '<td style="font-family:var(--font-mono);font-weight:600;color:var(--navy);">' + row[4] + '</td>' +
+          '<td>' + row[5] + '</td>' +
+          '<td style="font-family:var(--font-mono);font-weight:700;color:var(--emerald);">' + row[6] + '</td>' +
+        '</tr>';
+      }).join('');
+    }
+    switchSampleReport('cnc');
+
+    // Drawing attachment status label & QA Enquiry Form submission
+    function updateQaFileLabel() {
+      var inp = document.getElementById('qa-drawing-file');
+      var lbl = document.getElementById('qa-file-status');
+      var file = inp.files[0];
+      lbl.textContent = file ? 'Selected drawing: ' + file.name : 'Supported: PDF, DWG, DXF, STEP, STP, IGES';
+    }
+
+    function handleQaFormSubmit(ev) {
+      ev.preventDefault();
+      var comp = document.getElementById('qa-company').value.trim();
+      var person = document.getElementById('qa-contact').value.trim();
+      var email = document.getElementById('qa-email').value.trim();
+      var reqType = document.getElementById('qa-req-type').value;
+      var fileInp = document.getElementById('qa-drawing-file');
+      var fileName = (fileInp && fileInp.files && fileInp.files[0]) ? fileInp.files[0].name : 'No drawing file attached';
+      var box = document.getElementById('qa-confirm-box');
+      var txt = document.getElementById('qa-confirm-text');
+      var notes = document.getElementById('qa-notes').value.trim();
+      txt.textContent = comp + ' (' + person + ', ' + email + ') | Request: ' + reqType +
+        ' | Drawing: ' + fileName + ' | Details: ' + notes;
+      box.style.display = 'block';
+    }
+
+    // Scroll progress bar
+    (function initScrollBar() {
+      var fillEl = document.getElementById('scroll-progress-fill');
+
+      function onScroll() {
+        var top = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var maxScroll = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        var ratio = maxScroll > 0 ? Math.min(1, Math.max(0.03, top / maxScroll)) : 0.04;
+        if (fillEl) fillEl.style.transform = 'scaleX(' + ratio + ')';
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+</body>
+</html>

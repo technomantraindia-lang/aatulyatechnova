@@ -762,94 +762,101 @@
     }
 
     /* =====================================================================
-       6. SECTION 02: INTERACTIVE CAPABILITIES EXPLORER
+       6. SECTION 02: MANUFACTURING CAPABILITIES
        ===================================================================== */
-    .cap-layout {
+    #sec-capabilities,
+    #sec-materials,
+    #sec-industries {
+      padding-block: 48px;
+    }
+
+    #sec-capabilities .sec-h2 {
+      margin: 0 0 20px;
+    }
+
+    .cap-card-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
-      align-items: start;
-    }
-
-    @media (min-width: 1024px) {
-      .cap-layout {
-        grid-template-columns: 4fr 8fr;
-      }
-    }
-
-    .cap-menu {
-      background-color: var(--white);
-      border: 1px solid var(--border);
-    }
-
-    .cap-btn {
-      width: 100%;
-      text-align: left;
-      padding: 18px 20px;
-      background-color: var(--white);
-      color: var(--navy);
-      border: none;
-      border-bottom: 1px solid var(--border);
-      cursor: pointer;
-      display: block;
-      transition: background-color 0.15s ease;
-    }
-
-    .cap-btn:last-child {
-      border-bottom: none;
-    }
-
-    .cap-btn:hover {
-      background-color: var(--slate-100);
-    }
-
-    .cap-btn.active {
-      background-color: var(--navy);
-      color: var(--white);
-    }
-
-    .cap-sheet {
-      background-color: var(--white);
-      border: 1px solid var(--border);
-      padding: 24px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
     }
 
     @media (min-width: 640px) {
-      .cap-sheet {
-        padding: 32px;
+      .cap-card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .cap-card-cnc {
+        grid-column: span 2;
       }
     }
 
-    .data-table {
-      width: 100%;
-      border-collapse: collapse;
+    @media (min-width: 1024px) {
+      .cap-card-grid {
+        grid-template-columns: minmax(0, 1.25fr) repeat(2, minmax(0, 1fr));
+      }
+
+      .cap-card-cnc {
+        grid-column: auto;
+        grid-row: span 2;
+      }
+    }
+
+    .catalog-card {
+      background-color: var(--white);
       border: 1px solid var(--border);
-      font-size: 13.5px;
-      margin-top: 18px;
+      border-top: 3px solid var(--navy);
+      padding: 18px 20px;
     }
 
-    .data-table th {
-      background-color: var(--navy);
-      color: var(--white);
+    .cap-card {
+      scroll-margin-top: 120px;
+    }
+
+    .cap-card:target {
+      border-color: var(--cobalt);
+    }
+
+    .catalog-card h3 {
       font-family: var(--font-display);
+      font-size: 24px;
+      line-height: 1.2;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    .catalog-card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 8px 0 0;
+    }
+
+    .cap-card .cap-partner {
+      color: var(--cobalt);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .cap-limits {
+      margin: 8px 0 0;
       font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      text-align: left;
-      padding: 10px 14px;
     }
 
-    .data-table td {
-      padding: 11px 14px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
+    .cap-limits div {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+      gap: 12px;
+      padding: 6px 0;
+      border-top: 1px solid var(--border);
     }
 
-    .data-table td:first-child {
+    .cap-limits dt {
       font-weight: 700;
       color: var(--navy);
-      background-color: var(--slate-50);
-      width: 36%;
+    }
+
+    .cap-limits dd {
+      margin: 0;
+      color: var(--muted);
     }
 
     /* =====================================================================
@@ -922,102 +929,70 @@
       margin-bottom: 4px;
     }
 
-    .mat-board {
-      display: grid;
-      grid-template-columns: 1fr;
-      border: 1px solid var(--border);
-      background-color: var(--white);
-    }
-
-    @media (min-width: 1024px) {
-      .mat-board {
-        grid-template-columns: 3fr 5fr 4fr;
-      }
-    }
-
-    .mat-rail {
-      border-bottom: 1px solid var(--border);
-      background-color: var(--slate-50);
-    }
-
-    @media (min-width: 1024px) {
-      .mat-rail {
-        border-bottom: none;
-        border-right: 1px solid var(--border);
-      }
-    }
-
-    .fam-item-btn {
-      width: 100%;
-      text-align: left;
-      padding: 14px 16px;
-      background: transparent;
+    #sec-materials .sec-head-row {
+      padding: 0;
       border: none;
-      border-bottom: 1px solid var(--border);
-      color: var(--navy);
-      cursor: pointer;
+      margin-bottom: 20px;
     }
 
-    .fam-item-btn:last-child {
-      border-bottom: none;
+    #sec-materials .sec-h2 {
+      margin: 0;
     }
 
-    .fam-item-btn:hover {
-      background-color: var(--slate-100);
+    .mat-tools p,
+    .mat-message {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
     }
 
-    .fam-item-btn.active {
-      background-color: var(--navy);
-      color: var(--white);
+    .mat-tools input {
+      max-width: 420px;
     }
 
-    .mat-grades-pane {
-      padding: 22px;
-      border-bottom: 1px solid var(--border);
+    .mat-message {
+      margin-bottom: 16px;
     }
 
-    @media (min-width: 1024px) {
-      .mat-grades-pane {
-        border-bottom: none;
-        border-right: 1px solid var(--border);
+    .mat-message:empty {
+      margin-bottom: 0;
+    }
+
+    .mat-card-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .mat-card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
-    .grade-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
+    @media (min-width: 1024px) {
+      .mat-card-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
     }
 
-    .g-pill {
-      padding: 7px 11px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      background-color: var(--slate-50);
-      color: var(--navy);
-      border: 1px solid var(--border);
-      cursor: pointer;
-    }
-
-    .g-pill:hover {
-      border-color: var(--cobalt);
-    }
-
-    .g-pill.selected {
-      background-color: var(--cobalt);
-      border-color: var(--cobalt);
-      color: var(--white);
-      font-weight: 700;
-    }
-
-    .mat-detail-pane {
-      padding: 22px;
-      background-color: var(--slate-50);
+    .mat-card {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
+      gap: 12px;
+    }
+
+    .mat-card p {
+      margin: 0;
+    }
+
+    .mat-card label {
+      display: block;
+      margin-top: auto;
+    }
+
+    .mat-card .btn-outline-navy {
+      align-self: flex-start;
     }
 
     /* =====================================================================
@@ -1184,27 +1159,70 @@
       }
     }
 
+    #sec-industries {
+      scroll-margin-top: 120px;
+    }
+
+    .ind-heading {
+      margin-bottom: 24px;
+    }
+
+    .ind-heading .sec-h2 {
+      margin: 0;
+    }
+
     .ind-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      background-color: var(--white);
-      border-top: 1px solid var(--border);
-      border-left: 1px solid var(--border);
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
     }
 
     @media (min-width: 640px) {
       .ind-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
-    .ind-cell {
-      padding: 15px 18px;
-      border-right: 1px solid var(--border);
+    @media (min-width: 960px) {
+      .ind-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1180px) {
+      .ind-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .ind-card {
+      padding: 0;
+    }
+
+    .ind-img-wrap {
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, var(--slate-50), var(--slate-100));
+      overflow: hidden;
       border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 14px;
+    }
+
+    .ind-img-wrap img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .ind-body {
+      padding: 16px 18px;
+    }
+
+    .ind-body h3 {
+      font-size: 22px;
+    }
+
+    .ind-body p {
+      font-size: 13px;
     }
 
     .split-7-5 {
@@ -1400,49 +1418,51 @@
       <!-- Section Navigation Links -->
       <nav class="nav-links" aria-label="Main Navigation">
         <a href="#sec-hero" class="active">Home</a>
-        <a href="#sec-timeline">Execution</a>
         <div class="nav-dropdown">
-          <a href="#sec-capabilities">Capabilities &#9662;</a>
+          <a href="#sec-capabilities">Services &#9662;</a>
           <div class="nav-dropdown-panel">
-            <a href="#sec-capabilities" onclick="selectCapTab('cnc')">
+            <a href="#cap-cnc">
               <strong style="font-size:12px;color:var(--navy);display:block;">CNC Machining</strong>
               <span style="font-size:11px;color:var(--muted);">Turning, VMC (3000&times;2000&times;700), VTL,
                 Multi-Axis, Gun Drilling</span>
             </a>
-            <a href="#sec-capabilities" onclick="selectCapTab('fab')">
+            <a href="#cap-fab">
               <strong style="font-size:12px;color:var(--navy);display:block;">Sheet Metal Fabrication</strong>
               <span style="font-size:11px;color:var(--muted);">Laser Cutting, Waterjet Cutting, CNC Bending (MS &amp;
                 SS)</span>
             </a>
-            <a href="#sec-capabilities" onclick="selectCapTab('forging')">
+            <a href="#cap-forging">
               <strong style="font-size:12px;color:var(--navy);display:block;">Forging [Partner-Supported]</strong>
               <span style="font-size:11px;color:var(--muted);">Open Die, Closed Die &amp; Ring Forging</span>
             </a>
-            <a href="#sec-capabilities" onclick="selectCapTab('corner')">
+            <a href="#cap-corner">
               <strong style="font-size:12px;color:var(--navy);display:block;">Container Corner Blocks
                 [Partner-Supported]</strong>
               <span style="font-size:11px;color:var(--muted);">Per Customer Specifications</span>
             </a>
-            <a href="#sec-capabilities" onclick="selectCapTab('diecast')">
+            <a href="#cap-diecast">
               <strong style="font-size:12px;color:var(--navy);display:block;">Aluminium Pressure Die Casting
                 [Partner-Supported]</strong>
               <span style="font-size:11px;color:var(--muted);">Per Customer Drawings &amp; Samples</span>
             </a>
+            <a href="#sec-materials">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Material Grades &amp; Standards</strong>
+              <span style="font-size:11px;color:var(--muted);">Machining &amp; Fabrication Material Lists</span>
+            </a>
+            <a href="#sec-treatments">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Surface Treatment &amp; Finishing</strong>
+              <span style="font-size:11px;color:var(--muted);">Plating, Anodizing, Coating &amp; Heat Treatment</span>
+            </a>
           </div>
         </div>
-        <a href="#sec-materials">Materials</a>
-        <a href="#sec-treatments">Surface Treatment</a>
-        <a href="#sec-gallery">Gallery</a>
-        <a href="#sec-industries">Industries</a>
-        <a href="#sec-quality">Quality</a>
+        <a href="#sec-timeline">Manufacturing Facilities</a>
+        <a href="#sec-industries">Industries We Serve</a>
+        <a href="quality.html">Quality</a>
+        <a href="contact.html">Contact Us</a>
       </nav>
 
-      <!-- Scroll Progress Indicator & Quote CTA -->
+      <!-- Quote CTA -->
       <div class="header-right">
-        <div class="scroll-indicator-box">
-          <span style="width:7px;height:7px;background-color:var(--cyan);display:inline-block;"></span>
-          <span id="scroll-pct-label">00% // HERO</span>
-        </div>
         <a href="#sec-rfq" class="btn-cobalt">Request a Quote</a>
         <button type="button" class="mobile-toggle" onclick="toggleMobileNav()" aria-label="Toggle Navigation">
           <svg width="20" height="20" style="width:20px;height:20px;" fill="none" stroke="currentColor" stroke-width="2"
@@ -1456,15 +1476,11 @@
     <!-- Mobile Menu -->
     <div id="mobile-nav" class="mobile-nav">
       <a href="#sec-hero" onclick="toggleMobileNav()">Home</a>
-      <a href="#sec-timeline" onclick="toggleMobileNav()">01. Execution Timeline</a>
-      <a href="#sec-capabilities" onclick="toggleMobileNav()">02. Manufacturing Capabilities</a>
-      <a href="#sec-materials" onclick="toggleMobileNav()">03. Material Grades &amp; Standards</a>
-      <a href="#sec-treatments" onclick="toggleMobileNav()">04. Surface Treatment &amp; Finishing</a>
-      <a href="#sec-gallery" onclick="toggleMobileNav()">05. Component Gallery</a>
-      <a href="#sec-industries" onclick="toggleMobileNav()">06. Industries We Serve</a>
-      <a href="#sec-quality" onclick="toggleMobileNav()">07. Quality &amp; Inspection</a>
-      <a href="#sec-rfq" onclick="toggleMobileNav()" style="color:var(--cobalt);border-bottom:none;">08. Request a Quote
-        (RFQ)</a>
+      <a href="#sec-capabilities" onclick="toggleMobileNav()">Services</a>
+      <a href="#sec-timeline" onclick="toggleMobileNav()">Manufacturing Facilities</a>
+      <a href="#sec-industries" onclick="toggleMobileNav()">Industries We Serve</a>
+      <a href="quality.html" onclick="toggleMobileNav()">Quality</a>
+      <a href="contact.html" onclick="toggleMobileNav()" style="color:var(--cobalt);border-bottom:none;">Contact Us</a>
     </div>
   </header>
 
@@ -1490,7 +1506,9 @@
           </h1>
 
           <p class="hero-sub">
-            Complete Manufacturing Solutions as per Customer Requirements &mdash; precision CNC Machining, Sheet Metal Fabrication, Forgings, Container Corner Blocks &amp; Aluminium Pressure Die Castings with full dimensional and material traceability.
+            Complete Manufacturing Solutions as per Customer Requirements &mdash; precision CNC Machining, Sheet Metal
+            Fabrication, Forgings, Container Corner Blocks &amp; Aluminium Pressure Die Castings with full dimensional
+            and material traceability.
           </p>
 
           <div class="hero-actions">
@@ -1563,12 +1581,12 @@
     <div class="container">
       <div class="sec-head-row">
         <div>
-          <div class="sec-tag">01 // Scroll-Driven Execution Timeline</div>
+          <div class="sec-tag">Execution Timeline</div>
           <h2 class="sec-h2">From Raw Material to Finished Component</h2>
         </div>
         <div id="active-step-badge"
           style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--navy);background:var(--slate-50);border:1px solid var(--border);padding:8px 14px;">
-          STAGE 01 // RAW MATERIAL &amp; MTC VERIFICATION
+          RAW MATERIAL &amp; MTC VERIFICATION
         </div>
       </div>
 
@@ -1607,13 +1625,12 @@
         <article id="step-card-0" class="step-card anim-card active" onclick="activateTimelineStep(0)">
           <div>
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-              <span class="step-pill">01</span>
               <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);">MATERIAL
                 &amp; MTC</span>
             </div>
             <h3
               style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:0 0 8px 0;">
-              01 Raw Material &amp; MTC Verification
+              Raw Material &amp; MTC Verification
             </h3>
             <p style="font-size:13px;color:var(--ink);margin:0;">
               Sourcing and verifying carbon/alloy steels, stainless steels, aluminium, copper, brass, nickel alloys, and
@@ -1622,20 +1639,19 @@
           </div>
           <div
             style="padding-top:10px;border-top:1px solid var(--border);font-family:var(--font-mono);font-size:11px;color:var(--muted);">
-            PHASE 01 // STOCK &amp; GRADE CHECK
+            STOCK &amp; GRADE CHECK
           </div>
         </article>
 
         <article id="step-card-1" class="step-card anim-card" onclick="activateTimelineStep(1)">
           <div>
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-              <span class="step-pill">02</span>
               <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--muted);">MACHINING
                 &amp; FAB</span>
             </div>
             <h3
               style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:0 0 8px 0;">
-              02 Precision CNC &amp; Fabrication
+              Precision CNC &amp; Fabrication
             </h3>
             <p style="font-size:13px;color:var(--ink);margin:0;">
               Executing CNC Turning, VMC (up to 3000&times;2000&times;700 mm), VTL (&Oslash;1500 mm), Multi-Axis (400
@@ -1645,20 +1661,19 @@
           </div>
           <div
             style="padding-top:10px;border-top:1px solid var(--border);font-family:var(--font-mono);font-size:11px;color:var(--muted);">
-            PHASE 02 // DRAWING GEOMETRY
+            DRAWING GEOMETRY
           </div>
         </article>
 
         <article id="step-card-2" class="step-card anim-card" onclick="activateTimelineStep(2)">
           <div>
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-              <span class="step-pill">03</span>
               <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--muted);">FINISHING
                 &amp; HT</span>
             </div>
             <h3
               style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:0 0 8px 0;">
-              03 Surface Treatment &amp; Finishing
+              Surface Treatment &amp; Finishing
             </h3>
             <p style="font-size:13px;color:var(--ink);margin:0;">
               Applying substrate-compatible plating, anodizing, passivation, pickling, electropolishing, blasting,
@@ -1667,20 +1682,19 @@
           </div>
           <div
             style="padding-top:10px;border-top:1px solid var(--border);font-family:var(--font-mono);font-size:11px;color:var(--muted);">
-            PHASE 03 // SUBSTRATE COMPATIBILITY
+            SUBSTRATE COMPATIBILITY
           </div>
         </article>
 
         <article id="step-card-3" class="step-card anim-card" onclick="activateTimelineStep(3)">
           <div>
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-              <span class="step-pill">04</span>
               <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--muted);">QA &amp;
                 DISPATCH</span>
             </div>
             <h3
               style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:0 0 8px 0;">
-              04 Metrology QA &amp; Dispatch
+              Metrology QA &amp; Dispatch
             </h3>
             <p style="font-size:13px;color:var(--ink);margin:0;">
               Dimensional inspection using Vernier calipers, micrometers, bore gauges, height gauges, and CMM inspection
@@ -1689,7 +1703,7 @@
           </div>
           <div
             style="padding-top:10px;border-top:1px solid var(--border);font-family:var(--font-mono);font-size:11px;color:var(--muted);">
-            PHASE 04 // FINAL INSPECTION
+            FINAL INSPECTION
           </div>
         </article>
       </div>
@@ -1697,86 +1711,42 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 5. SECTION 02: INTERACTIVE CAPABILITIES EXPLORER                    -->
+  <!-- 5. SECTION 02: MANUFACTURING CAPABILITIES                             -->
   <!-- ===================================================================== -->
   <section id="sec-capabilities" data-label="CAPABILITIES" class="sec-pad bg-slate">
     <div class="container">
-      <div class="sec-head">
-        <div class="sec-tag">02 // Manufacturing Capabilities</div>
-        <h2 class="sec-h2">Machining, Fabrication &amp; Partner-Supported Processes</h2>
-        <p class="sec-intro">
-          Explore our CNC Machining capacities, Sheet Metal Fabrication processes, and clearly identified
-          partner-supported Forging, Container Corner Blocks, and Aluminium Pressure Die Casting capabilities.
-        </p>
-      </div>
+      <h2 class="sec-h2">Manufacturing Capabilities</h2>
 
-      <div class="cap-layout">
-        <div class="cap-menu">
-          <button type="button" id="cap-tab-cnc" class="cap-btn active" onclick="selectCapTab('cnc')">
-            <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;">
-              <span style="color:var(--cyan);font-weight:700;">01 // CNC MACHINING</span>
-              <span>ENVELOPES</span>
-            </div>
-            <div
-              style="font-family:var(--font-display);font-size:22px;font-weight:700;text-transform:uppercase;margin-top:3px;">
-              CNC Machining</div>
-            <div style="font-size:12px;opacity:0.85;margin-top:2px;">Turning, VMC, VTL, Multi-Axis &amp; Gun Drilling
-            </div>
-          </button>
-
-          <button type="button" id="cap-tab-fab" class="cap-btn" onclick="selectCapTab('fab')">
-            <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;">
-              <span style="color:var(--cobalt);font-weight:700;">02 // SHEET METAL</span>
-              <span style="color:var(--muted);">MS &amp; SS</span>
-            </div>
-            <div
-              style="font-family:var(--font-display);font-size:22px;font-weight:700;text-transform:uppercase;margin-top:3px;">
-              Sheet Metal Fabrication</div>
-            <div style="font-size:12px;color:var(--muted);margin-top:2px;">Laser Cutting, Waterjet Cutting &amp; CNC
-              Bending</div>
-          </button>
-
-          <button type="button" id="cap-tab-forging" class="cap-btn" onclick="selectCapTab('forging')">
-            <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;">
-              <span style="color:var(--cobalt);font-weight:700;">03 // FORGING</span>
-              <span
-                style="background:var(--slate-100);color:var(--cobalt);padding:1px 6px;font-weight:700;">PARTNER-SUPPORTED</span>
-            </div>
-            <div
-              style="font-family:var(--font-display);font-size:22px;font-weight:700;text-transform:uppercase;margin-top:3px;">
-              Forging</div>
-            <div style="font-size:12px;color:var(--muted);margin-top:2px;">Open Die, Closed Die &amp; Ring Forging</div>
-          </button>
-
-          <button type="button" id="cap-tab-corner" class="cap-btn" onclick="selectCapTab('corner')">
-            <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;">
-              <span style="color:var(--cobalt);font-weight:700;">04 // LOGISTICS</span>
-              <span
-                style="background:var(--slate-100);color:var(--cobalt);padding:1px 6px;font-weight:700;">PARTNER-SUPPORTED</span>
-            </div>
-            <div
-              style="font-family:var(--font-display);font-size:22px;font-weight:700;text-transform:uppercase;margin-top:3px;">
-              Container Corner Blocks</div>
-            <div style="font-size:12px;color:var(--muted);margin-top:2px;">Per Customer Specifications</div>
-          </button>
-
-          <button type="button" id="cap-tab-diecast" class="cap-btn" onclick="selectCapTab('diecast')">
-            <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;">
-              <span style="color:var(--cobalt);font-weight:700;">05 // DIE CASTING</span>
-              <span
-                style="background:var(--slate-100);color:var(--cobalt);padding:1px 6px;font-weight:700;">PARTNER-SUPPORTED</span>
-            </div>
-            <div
-              style="font-family:var(--font-display);font-size:22px;font-weight:700;text-transform:uppercase;margin-top:3px;">
-              Aluminium Pressure Die Casting</div>
-            <div style="font-size:12px;color:var(--muted);margin-top:2px;">Per Drawings, Samples &amp; Specifications
-            </div>
-          </button>
-        </div>
-
-        <div class="cap-sheet">
-          <div id="cap-detail-view"></div>
-        </div>
+      <div class="cap-card-grid">
+        <article id="cap-cnc" class="catalog-card cap-card cap-card-cnc">
+          <h3>CNC Machining</h3>
+          <dl class="cap-limits">
+            <div><dt>CNC Turning</dt><dd>&Oslash;5&ndash;600 mm, up to 1,200 mm long</dd></div>
+            <div><dt>CNC Milling (VMC)</dt><dd>10 &times; 10 &times; 10 to 3,000 &times; 2,000 &times; 700 mm</dd></div>
+            <div><dt>Vertical Turning (VTL)</dt><dd>Up to &Oslash;1,500 mm, 1,000 mm long</dd></div>
+            <div><dt>Multi-Axis Machining</dt><dd>Up to 400 &times; 400 &times; 400 mm</dd></div>
+            <div><dt>Gun Drilling</dt><dd>Up to 2,500 mm long</dd></div>
+          </dl>
+        </article>
+        <article id="cap-fab" class="catalog-card cap-card">
+          <h3>Sheet Metal Fabrication</h3>
+          <p>Laser and waterjet cutting, CNC bending, and custom assemblies in mild or stainless steel.</p>
+        </article>
+        <article id="cap-forging" class="catalog-card cap-card">
+          <h3>Forging</h3>
+          <p class="cap-partner">Partner-supported</p>
+          <p>Open-die, closed-die, and ring forging.</p>
+        </article>
+        <article id="cap-corner" class="catalog-card cap-card">
+          <h3>Container Corner Blocks</h3>
+          <p class="cap-partner">Partner-supported</p>
+          <p>Top and bottom corner blocks and related fittings to customer specifications.</p>
+        </article>
+        <article id="cap-diecast" class="catalog-card cap-card">
+          <h3>Aluminium Pressure Die Casting</h3>
+          <p class="cap-partner">Partner-supported</p>
+          <p>Custom die-cast parts based on customer drawings or samples.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -1787,69 +1757,38 @@
   <section id="sec-materials" data-label="MATERIALS" class="sec-pad bg-white">
     <div class="container">
       <div class="sec-head-row">
-        <div>
-          <div class="sec-tag">03 // Material Grades &amp; Standards</div>
-          <h2 class="sec-h2">Machining vs. Fabrication Material Grades</h2>
-          <p class="sec-intro">
-            Material lists are strictly separated by manufacturing scope: view all <strong>7 CNC Machining alloy
-              families</strong> or switch to <strong>Sheet Metal Fabrication (Carbon Steel / Mild Steel &amp; Stainless
-              Steel grades only)</strong>.
-          </p>
-        </div>
-
-        <div class="mode-switch" role="tablist">
-          <button type="button" id="mode-machining" class="mode-btn active" onclick="switchMatScope('machining')">
-            CNC Machining Materials (7 Families)
+        <h2 class="sec-h2">Material Grades</h2>
+        <div class="mode-switch" role="group" aria-label="Manufacturing process">
+          <button type="button" id="mode-machining" class="mode-btn active" aria-pressed="true"
+            onclick="switchMatScope('machining')">
+            CNC Machining
           </button>
-          <button type="button" id="mode-fabrication" class="mode-btn" onclick="switchMatScope('fabrication')">
-            Sheet Metal Fabrication (MS &amp; SS Only)
+          <button type="button" id="mode-fabrication" class="mode-btn" aria-pressed="false"
+            onclick="switchMatScope('fabrication')">
+            Sheet Metal Fabrication
           </button>
         </div>
       </div>
 
-      <div class="filter-strip">
-        <div style="flex:1;max-width:420px;">
-          <input type="text" id="mat-filter-input" class="input-field"
-            placeholder="Search grade or standard (e.g., EN24, 316L, Inconel 718, 6061, IS 2062)..."
-            oninput="renderMatBoard()" />
-        </div>
-        <div style="font-size:12px;color:var(--muted);">
-          <strong style="color:var(--navy);">Availability Notice:</strong> Grades can be processed / sourced subject to
-          drawing, specification, stock availability and order confirmation.
-        </div>
+      <div class="filter-strip mat-tools">
+        <input type="search" id="mat-filter-input" class="input-field" aria-label="Search material families or grades"
+          placeholder="Search materials or grades (e.g. EN24, 316L, 6061)" oninput="renderMatCards()" />
+        <p>Grades are subject to drawing, specification, stock availability, and order confirmation.</p>
       </div>
 
-      <div id="fab-exclusion-banner"
-        style="display:none;margin-bottom:18px;padding:12px 16px;background:var(--slate-100);border-left:4px solid var(--cobalt);font-size:12.5px;color:var(--ink);">
-        <strong>Sheet Metal Fabrication Material Scope:</strong> Shows only applicable Carbon Steel / Mild Steel,
-        Engineering Carbon/Alloy Steel (where fabrication is offered), and Stainless Steel grades. Aluminium, copper,
-        brass, and nickel-alloy machining materials are excluded from the fabrication material list.
-      </div>
-
-      <div class="mat-board">
-        <div id="mat-fam-rail" class="mat-rail"></div>
-
-        <div class="mat-grades-pane">
-          <div
-            style="display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--border);">
-            <span id="mat-active-fam-title"
-              style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--navy);text-transform:uppercase;">Carbon
-              &amp; Alloy Steel</span>
-            <span id="mat-active-fam-count"
-              style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);">10 GRADES</span>
-          </div>
-          <div id="mat-grade-pills" class="grade-pills"></div>
-        </div>
-
-        <div class="mat-detail-pane">
-          <div id="mat-inspector-box"></div>
-          <div style="padding-top:14px;border-top:1px solid var(--border);">
-            <a href="#sec-rfq" class="btn-cobalt" style="width:100%;" onclick="sendSelectedGradeToRfq()">
-              Use Grade in RFQ Form &rarr;
-            </a>
-          </div>
-        </div>
-      </div>
+      <p id="mat-no-results" class="mat-message" role="status"></p>
+      <div id="mat-card-grid" class="mat-card-grid"></div>
+      <template id="mat-card-template">
+        <article class="catalog-card mat-card">
+          <h3></h3>
+          <p></p>
+          <label>
+            <span class="field-lbl">Grade or standard</span>
+            <select class="input-field"></select>
+          </label>
+          <a href="#sec-rfq" class="btn-outline-navy">Use grade in RFQ &rarr;</a>
+        </article>
+      </template>
     </div>
   </section>
 
@@ -1860,7 +1799,7 @@
     <div class="container">
       <div class="sec-head-row">
         <div>
-          <div class="sec-tag">04 // Surface Treatment &amp; Finishing Solutions</div>
+          <div class="sec-tag">Surface Treatment &amp; Finishing Solutions</div>
           <h2 class="sec-h2">Surface Treatment, Coating &amp; Heat-Treatment</h2>
           <p class="sec-intro">
             Switch between the complete <strong>8-Category CNC Machining Finishing Menu</strong> and the <strong>Sheet
@@ -1890,58 +1829,58 @@
 
         <div class="treat-grid-8">
           <div class="treat-cell">
-            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);">01 //
-              CORROSION PROTECTION &amp; PLATING</div>
+            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);">CORROSION
+              PROTECTION &amp; PLATING</div>
             <p style="font-size:13.5px;color:var(--ink);margin:8px 0 0 0;">
               Black Oxide; Electro Zinc Plating; Hot Dip Galvanizing (HDG); Electroless Nickel Plating (ENP); Hard
               Chrome Plating; Copper Plating; Silver Plating; Tin Plating; Nickel-Chrome Plating.
             </p>
           </div>
           <div class="treat-cell">
-            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);">02 //
-              STAINLESS STEEL TREATMENT</div>
+            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);">STAINLESS
+              STEEL TREATMENT</div>
             <p style="font-size:13.5px;color:var(--ink);margin:8px 0 0 0;">
               Pickling; Passivation; Electropolishing (EP); Glass Bead Blasting.
             </p>
           </div>
           <div class="treat-cell">
-            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);">03 //
-              ALUMINIUM TREATMENT</div>
+            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);">ALUMINIUM
+              TREATMENT</div>
             <p style="font-size:13.5px;color:var(--ink);margin:8px 0 0 0;">
               Natural Anodizing; Colour Anodizing; Hard Anodizing (Type III); Chromate Conversion Coating (Alodine /
               Iridite).
             </p>
           </div>
           <div class="treat-cell">
-            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);">04 // PAINTING
+            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);">PAINTING
               &amp; INDUSTRIAL COATING</div>
             <p style="font-size:13.5px;color:var(--ink);margin:8px 0 0 0;">
               Powder Coating; Epoxy Painting; PU Painting.
             </p>
           </div>
           <div class="treat-cell">
-            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);">05 // SURFACE
+            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);">SURFACE
               PREPARATION</div>
             <p style="font-size:13.5px;color:var(--ink);margin:8px 0 0 0;">
               Sand Blasting; Shot Blasting.
             </p>
           </div>
           <div class="treat-cell">
-            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);">06 //
-              PHOSPHATE COATINGS</div>
+            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);">PHOSPHATE
+              COATINGS</div>
             <p style="font-size:13.5px;color:var(--ink);margin:8px 0 0 0;">
               Zinc Phosphating; Manganese Phosphating; Phosphating.
             </p>
           </div>
           <div class="treat-cell">
-            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);">07 // THERMAL
+            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);">THERMAL
               SPRAY / ADVANCED COATINGS</div>
             <p style="font-size:13.5px;color:var(--ink);margin:8px 0 0 0;">
               Thermal Spray Coating; HVOF Coating; Laser Cladding.
             </p>
           </div>
           <div class="treat-cell">
-            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);">08 // HEAT
+            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);">HEAT
               TREATMENT &amp; SURFACE HARDENING</div>
             <p style="font-size:13.5px;color:var(--ink);margin:8px 0 0 0;">
               Induction Hardening; Case Hardening / Carburizing; Nitriding; Stress Relieving; Through Hardening.
@@ -2031,7 +1970,7 @@
     <div class="container">
       <div class="sec-head-row">
         <div>
-          <div class="sec-tag">05 // Component Gallery</div>
+          <div class="sec-tag">Component Gallery</div>
           <h2 class="sec-h2">Machined, Fabricated, Forged &amp; Cast Parts</h2>
         </div>
         <p style="font-size:13px;color:var(--muted);max-width:400px;margin:0;">
@@ -2046,72 +1985,125 @@
 
   <!-- ===================================================================== -->
   <!-- 9. SECTION 06: 12 INDUSTRIES SERVED                                   -->
+  <!-- 9. INDUSTRIES SERVED (WITH SECTOR PHOTOGRAPHY)                        -->
   <!-- ===================================================================== -->
-  <section id="sec-industries" data-label="INDUSTRIES" class="sec-pad bg-slate">
+  <section id="sec-industries" data-label="INDUSTRIES" class="sec-pad bg-slate" aria-labelledby="industries-heading">
     <div class="container">
-      <div class="split-4-8">
-        <div>
-          <div class="sec-tag">06 // Industries Served</div>
-          <h2 class="sec-h2">Sectors &amp; Application Scope</h2>
-          <p style="font-size:14px;color:var(--muted);margin:14px 0 20px 0;line-height:1.65;">
-            Supporting OEMs and industrial buyers across heavy equipment, energy, transport, marine, agriculture, and
-            container logistics.
-          </p>
-          <div
-            style="padding:16px;background:var(--white);border:1px solid var(--border);border-left:4px solid var(--cobalt);font-size:12.5px;color:var(--ink);">
-            <strong style="font-family:var(--font-mono);color:var(--navy);display:block;margin-bottom:4px;">12.
-              AEROSPACE &amp; DEFENCE*</strong>
-            *Aerospace &amp; Defence served only where relevant approvals, qualifications and customer requirements are
-            met.
-          </div>
-        </div>
+      <div class="ind-heading">
+        <h2 id="industries-heading" class="sec-h2">Industries We Serve</h2>
+        <p class="sec-intro">Precision machining and fabrication for OEMs and industrial buyers.</p>
+      </div>
 
-        <div class="ind-grid">
-          <div class="ind-cell"><span
-              style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--cobalt);">01</span><span
-              style="font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--navy);text-transform:uppercase;">Automotive
-              &amp; Auto Components</span></div>
-          <div class="ind-cell"><span
-              style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--cobalt);">02</span><span
-              style="font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--navy);text-transform:uppercase;">Industrial
-              Machinery &amp; Equipment</span></div>
-          <div class="ind-cell"><span
-              style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--cobalt);">03</span><span
-              style="font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--navy);text-transform:uppercase;">Oil
-              &amp; Gas</span></div>
-          <div class="ind-cell"><span
-              style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--cobalt);">04</span><span
-              style="font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--navy);text-transform:uppercase;">Heavy
-              Engineering</span></div>
-          <div class="ind-cell"><span
-              style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--cobalt);">05</span><span
-              style="font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--navy);text-transform:uppercase;">Construction
-              Equipment</span></div>
-          <div class="ind-cell"><span
-              style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--cobalt);">06</span><span
-              style="font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--navy);text-transform:uppercase;">Agricultural
-              Equipment</span></div>
-          <div class="ind-cell"><span
-              style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--cobalt);">07</span><span
-              style="font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--navy);text-transform:uppercase;">Marine
-              &amp; Shipbuilding</span></div>
-          <div class="ind-cell"><span
-              style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--cobalt);">08</span><span
-              style="font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--navy);text-transform:uppercase;">Power
-              &amp; Energy</span></div>
-          <div class="ind-cell"><span
-              style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--cobalt);">09</span><span
-              style="font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--navy);text-transform:uppercase;">Railway
-              &amp; Transportation</span></div>
-          <div class="ind-cell"><span
-              style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--cobalt);">10</span><span
-              style="font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--navy);text-transform:uppercase;">Container
-              &amp; Logistics</span></div>
-          <div class="ind-cell" style="grid-column: 1 / -1;"><span
-              style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--cobalt);">11</span><span
-              style="font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--navy);text-transform:uppercase;">General
-              Engineering</span></div>
-        </div>
+      <div class="ind-grid">
+        <article class="catalog-card ind-card">
+          <div class="ind-img-wrap">
+            <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=700&q=80" alt="" loading="lazy" decoding="async"
+              onerror="this.remove()" />
+          </div>
+          <div class="ind-body">
+            <h3>Automotive &amp; Auto Components</h3>
+          </div>
+        </article>
+        <article class="catalog-card ind-card">
+          <div class="ind-img-wrap">
+            <img src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=700&q=80" alt="" loading="lazy" decoding="async"
+              onerror="this.remove()" />
+          </div>
+          <div class="ind-body">
+            <h3>Industrial Machinery &amp; Equipment</h3>
+          </div>
+        </article>
+        <article class="catalog-card ind-card">
+          <div class="ind-img-wrap">
+            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80" alt="" loading="lazy" decoding="async"
+              onerror="this.remove()" />
+          </div>
+          <div class="ind-body">
+            <h3>Oil &amp; Gas</h3>
+          </div>
+        </article>
+        <article class="catalog-card ind-card">
+          <div class="ind-img-wrap">
+            <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=700&q=80" alt="" loading="lazy" decoding="async"
+              onerror="this.remove()" />
+          </div>
+          <div class="ind-body">
+            <h3>Heavy Engineering</h3>
+          </div>
+        </article>
+        <article class="catalog-card ind-card">
+          <div class="ind-img-wrap">
+            <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=700&q=80" alt="" loading="lazy" decoding="async"
+              onerror="this.remove()" />
+          </div>
+          <div class="ind-body">
+            <h3>Construction Equipment</h3>
+          </div>
+        </article>
+        <article class="catalog-card ind-card">
+          <div class="ind-img-wrap">
+            <img src="https://images.unsplash.com/photo-1533106497176-45ae19e68ba2?auto=format&fit=crop&w=700&q=80" alt="" loading="lazy" decoding="async"
+              onerror="this.remove()" />
+          </div>
+          <div class="ind-body">
+            <h3>Agricultural Equipment</h3>
+          </div>
+        </article>
+        <article class="catalog-card ind-card">
+          <div class="ind-img-wrap">
+            <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=700&q=80" alt="" loading="lazy" decoding="async"
+              onerror="this.remove()" />
+          </div>
+          <div class="ind-body">
+            <h3>Marine &amp; Shipbuilding</h3>
+          </div>
+        </article>
+        <article class="catalog-card ind-card">
+          <div class="ind-img-wrap">
+            <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=700&q=80" alt="" loading="lazy" decoding="async"
+              onerror="this.remove()" />
+          </div>
+          <div class="ind-body">
+            <h3>Power &amp; Energy</h3>
+          </div>
+        </article>
+        <article class="catalog-card ind-card">
+          <div class="ind-img-wrap">
+            <img src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=700&q=80" alt="" loading="lazy" decoding="async"
+              onerror="this.remove()" />
+          </div>
+          <div class="ind-body">
+            <h3>Railway &amp; Transportation</h3>
+          </div>
+        </article>
+        <article class="catalog-card ind-card">
+          <div class="ind-img-wrap">
+            <img src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=700&q=80" alt="" loading="lazy" decoding="async"
+              onerror="this.remove()" />
+          </div>
+          <div class="ind-body">
+            <h3>Container &amp; Logistics</h3>
+          </div>
+        </article>
+        <article class="catalog-card ind-card">
+          <div class="ind-img-wrap">
+            <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=700&q=80" alt="" loading="lazy" decoding="async"
+              onerror="this.remove()" />
+          </div>
+          <div class="ind-body">
+            <h3>General Engineering</h3>
+          </div>
+        </article>
+        <article class="catalog-card ind-card">
+          <div class="ind-img-wrap">
+            <img src="https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=700&q=80" alt="" loading="lazy" decoding="async"
+              onerror="this.remove()" />
+          </div>
+          <div class="ind-body">
+            <h3>Aerospace &amp; Defence</h3>
+            <p>Work is subject to relevant approvals, qualifications, and customer requirements.</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -2123,7 +2115,7 @@
     <div class="container">
       <div class="split-7-5">
         <div>
-          <div class="sec-tag">07 // Quality &amp; Inspection</div>
+          <div class="sec-tag">Quality &amp; Inspection</div>
           <h2 class="sec-h2">Dimensional Metrology, CMM &amp; MTC Traceability</h2>
           <p style="font-size:14.5px;color:var(--muted);margin:12px 0 22px 0;">
             Verification against customer drawings and specifications using precision measuring instruments,
@@ -2156,6 +2148,7 @@
                 verification</span>
             </div>
           </div>
+          <a href="quality.html" class="btn-outline-navy" style="margin-top:18px;">Explore Quality &amp; Inspection &rarr;</a>
         </div>
 
         <div>
@@ -2180,7 +2173,7 @@
   <section id="sec-rfq" data-label="RFQ" class="sec-pad bg-slate drafting-grid">
     <div class="container">
       <div class="sec-head">
-        <div class="sec-tag">08 // Request a Quote (RFQ)</div>
+        <div class="sec-tag">Request a Quote (RFQ)</div>
         <h2 class="sec-h2">Submit Drawings &amp; Component Enquiry</h2>
         <p class="sec-intro">
           Upload CAD / drawing files (<strong>PDF, DWG, DXF, STEP, STP, IGES</strong>) and reference images along with
@@ -2382,11 +2375,11 @@
             style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">
             Capabilities</div>
           <ul class="footer-links">
-            <li><a href="#sec-capabilities" onclick="selectCapTab('cnc')">CNC Machining</a></li>
-            <li><a href="#sec-capabilities" onclick="selectCapTab('fab')">Sheet Metal Fabrication</a></li>
-            <li><a href="#sec-capabilities" onclick="selectCapTab('forging')">Forging (Partner-Supported)</a></li>
-            <li><a href="#sec-capabilities" onclick="selectCapTab('corner')">Container Corner Blocks</a></li>
-            <li><a href="#sec-capabilities" onclick="selectCapTab('diecast')">Aluminium Pressure Die Casting</a></li>
+            <li><a href="#cap-cnc">CNC Machining</a></li>
+            <li><a href="#cap-fab">Sheet Metal Fabrication</a></li>
+            <li><a href="#cap-forging">Forging (Partner-Supported)</a></li>
+            <li><a href="#cap-corner">Container Corner Blocks</a></li>
+            <li><a href="#cap-diecast">Aluminium Pressure Die Casting</a></li>
           </ul>
         </div>
 
@@ -2399,7 +2392,8 @@
             <li><a href="#sec-materials">Material Grades</a></li>
             <li><a href="#sec-treatments">Surface Treatment</a></li>
             <li><a href="#sec-gallery">Component Gallery</a></li>
-            <li><a href="#sec-industries">Industries &amp; Quality</a></li>
+            <li><a href="#sec-industries">Industries We Serve</a></li>
+            <li><a href="quality.html">Quality &amp; Inspection</a></li>
           </ul>
         </div>
 
@@ -2477,10 +2471,10 @@
 
     // Execution timeline stage selection
     var stepNames = [
-      'STAGE 01 // RAW MATERIAL & MTC VERIFICATION',
-      'STAGE 02 // PRECISION CNC & FABRICATION',
-      'STAGE 03 // SURFACE TREATMENT & FINISHING',
-      'STAGE 04 // METROLOGY QA & DISPATCH'
+      'RAW MATERIAL & MTC VERIFICATION',
+      'PRECISION CNC & FABRICATION',
+      'SURFACE TREATMENT & FINISHING',
+      'METROLOGY QA & DISPATCH'
     ];
 
     function activateTimelineStep(stepIndex) {
@@ -2493,98 +2487,6 @@
         if (card) card.classList.toggle('active', i === stepIndex);
       }
     }
-
-    // Capabilities explorer data & renderer
-    var capSpecs = {
-      cnc: {
-        title: 'CNC Machining Capabilities & Capacities',
-        isPartner: false,
-        tag: 'CNC MACHINING',
-        summary: 'Precision CNC machining across carbon/alloy steels, stainless steels, aluminium, copper, brass, special nickel alloys, and engineering/tool steels.',
-        rows: [
-          ['CNC Turning', 'Diameter: 5 mm minimum to 600 mm maximum; length up to 1200 mm.'],
-          ['CNC VMC Machining', 'Minimum component size: 10 × 10 × 10 mm; maximum: 3000 × 2000 × 700 mm.'],
-          ['CNC Vertical Turning (CNC VTL)', 'Maximum diameter: 1500 mm; length up to 1000 mm.'],
-          ['CNC Multi-Axis Machining', 'Maximum component size: 400 × 400 × 400 mm.'],
-          ['Gun Drilling', 'Drilling length up to 2500 mm.']
-        ]
-      },
-      fab: {
-        title: 'Sheet Metal Fabrication (MS & SS)',
-        isPartner: false,
-        tag: 'SHEET METAL FABRICATION',
-        summary: 'CNC laser and waterjet cutting, precision CNC bending per customer drawings, and custom Mild Steel (MS) and Stainless Steel (SS) parts, structures, and assemblies.',
-        rows: [
-          ['CNC Laser Cutting & Waterjet Cutting', 'Precision sheet metal cutting to customer profiles and tolerances.'],
-          ['CNC Bending', 'Precision bending as per customer drawings.'],
-          ['Sheet Metal Fabrication (MS & SS)', 'Mild Steel (MS) and Stainless Steel (SS) fabrication.'],
-          ['Custom Assemblies', 'Custom fabricated parts, structures and assemblies.']
-        ]
-      },
-      forging: {
-        title: 'Forging (Partner-Supported)',
-        isPartner: true,
-        tag: 'PARTNER-SUPPORTED PROCESS',
-        summary: 'Forged components supplied via qualified manufacturing partners with drawing compliance and inspection oversight.',
-        rows: [
-          ['Open Die Forging', 'Stepped shafts, blocks, and custom open-die forged blanks.'],
-          ['Closed Die Forging', 'Closed-die forged components per customer drawings.'],
-          ['Ring Forging', 'Rolled ring forgings for flanges, bearings, and industrial rings.']
-        ]
-      },
-      corner: {
-        title: 'Container Corner Blocks (Partner-Supported)',
-        isPartner: true,
-        tag: 'PARTNER-SUPPORTED PROCESS',
-        summary: 'Manufacturing / sourcing of container corner blocks and related components as per customer specifications.',
-        rows: [
-          ['Container Corner Blocks', 'Top and bottom container corner blocks as per customer specifications.'],
-          ['Related Components', 'Associated container structural hardware and fittings.'],
-          ['Execution Basis', 'Partner-supported sourcing / manufacturing subject to customer specifications and order confirmation.']
-        ]
-      },
-      diecast: {
-        title: 'Aluminium Pressure Die Casting (Partner-Supported)',
-        isPartner: true,
-        tag: 'PARTNER-SUPPORTED PROCESS',
-        summary: 'Custom aluminium pressure die-cast components produced via manufacturing partners as per customer drawings, samples, and specifications.',
-        rows: [
-          ['Aluminium Pressure Die Casting', 'Custom aluminium pressure die-cast components.'],
-          ['Specification Basis', 'Manufactured as per customer drawings, samples and specifications.'],
-          ['Execution Basis', 'Partner-supported process; subject to tooling, alloy and order confirmation.']
-        ]
-      }
-    };
-
-    function selectCapTab(key) {
-      var list = ['cnc', 'fab', 'forging', 'corner', 'diecast'];
-      for (var i = 0; i < list.length; i++) {
-        var btn = document.getElementById('cap-tab-' + list[i]);
-        if (btn) btn.classList.toggle('active', list[i] === key);
-      }
-
-      var item = capSpecs[key];
-      var view = document.getElementById('cap-detail-view');
-      if (!item || !view) return;
-
-      var partnerBanner = item.isPartner
-        ? '<div style="margin:12px 0;padding:11px 14px;background:var(--slate-100);border-left:4px solid var(--cobalt);font-size:12.5px;color:var(--ink);"><strong>Partner-Supported Process:</strong> Clearly identified as an outsourced / partner-supported capability coordinated by Aatulya Technova per customer specifications.</div>'
-        : '';
-
-      var rowsHtml = item.rows.map(function (r) {
-        return '<tr><td>' + r[0] + '</td><td style="font-family:var(--font-mono);font-size:12.5px;">' + r[1] + '</td></tr>';
-      }).join('');
-
-      view.innerHTML =
-        '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">' +
-        '<h3 style="font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:0;">' + item.title + '</h3>' +
-        '<span style="font-family:var(--font-mono);font-size:11px;font-weight:700;padding:4px 10px;' + (item.isPartner ? 'background:var(--slate-100);color:var(--cobalt);' : 'background:var(--navy);color:var(--white);') + '">' + item.tag + '</span>' +
-        '</div>' +
-        '<p style="font-size:14px;color:var(--muted);margin:10px 0 0 0;line-height:1.6;">' + item.summary + '</p>' +
-        partnerBanner +
-        '<table class="data-table"><thead><tr><th>Process / Item</th><th>Scope &amp; Capacity</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>';
-    }
-    selectCapTab('cnc');
 
     // Strictly separated Material Grades & Standards
     var matCatalog = {
@@ -2655,83 +2557,63 @@
     };
 
     var curMatScope = 'machining';
-    var curFamIdx = 0;
-    var curGradeVal = 'IS 2062 E250/E350/E410';
+    var matSelections = new Map();
 
     function switchMatScope(scope) {
       curMatScope = scope;
-      curFamIdx = 0;
-      curGradeVal = matCatalog[scope][0].grades[0];
-      document.getElementById('mode-machining').classList.toggle('active', scope === 'machining');
-      document.getElementById('mode-fabrication').classList.toggle('active', scope === 'fabrication');
-      document.getElementById('fab-exclusion-banner').style.display = scope === 'fabrication' ? 'block' : 'none';
-      renderMatBoard();
+      ['machining', 'fabrication'].forEach(function (mode) {
+        var button = document.getElementById('mode-' + mode);
+        var active = mode === scope;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+      renderMatCards();
     }
 
-    function pickMatFamily(idx) {
-      curFamIdx = idx;
-      var fam = matCatalog[curMatScope][idx];
-      if (fam && fam.grades.length > 0) curGradeVal = fam.grades[0];
-      renderMatBoard();
-    }
+    function renderMatCards() {
+      var query = document.getElementById('mat-filter-input').value.trim().toLowerCase();
+      var grid = document.getElementById('mat-card-grid');
+      var template = document.getElementById('mat-card-template');
+      var cards = document.createDocumentFragment();
+      var scope = curMatScope;
+      var process = scope === 'machining' ? 'CNC Machining' : 'Sheet Metal Fabrication';
 
-    function pickGradeVal(g) {
-      curGradeVal = g;
-      renderMatBoard();
-    }
+      matCatalog[scope].forEach(function (family) {
+        var familyMatches = family.name.toLowerCase().includes(query);
+        var grades = familyMatches ? family.grades : family.grades.filter(function (grade) {
+          return grade.toLowerCase().includes(query);
+        });
+        if (!grades.length) return;
 
-    function sendSelectedGradeToRfq() {
-      document.getElementById('rfq-material').value = curGradeVal;
-      document.getElementById('rfq-process').value = curMatScope === 'machining' ? 'CNC Machining' : 'Sheet Metal Fabrication';
-    }
+        var card = template.content.cloneNode(true);
+        card.querySelector('h3').textContent = family.name;
+        card.querySelector('p').textContent = family.note;
 
-    function renderMatBoard() {
-      var q = (document.getElementById('mat-filter-input').value || '').toLowerCase().trim();
-      var list = matCatalog[curMatScope];
-      var rail = document.getElementById('mat-fam-rail');
+        var select = card.querySelector('select');
+        var selectionKey = scope + '-' + family.code;
+        var selectedGrade = matSelections.get(selectionKey);
+        select.setAttribute('aria-label', family.name + ' grade or standard');
+        grades.forEach(function (grade) {
+          select.add(new Option(grade, grade));
+        });
+        if (grades.includes(selectedGrade)) select.value = selectedGrade;
+        select.addEventListener('change', function () {
+          matSelections.set(selectionKey, select.value);
+        });
 
-      rail.innerHTML = list.map(function (f, i) {
-        var cnt = f.grades.filter(function (g) {
-          return !q || g.toLowerCase().indexOf(q) !== -1 || f.name.toLowerCase().indexOf(q) !== -1;
-        }).length;
-        var active = i === curFamIdx;
-        return '<button type="button" class="fam-item-btn ' + (active ? 'active' : '') + '" onclick="pickMatFamily(' + i + ')">' +
-          '<div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10px;">' +
-          '<span style="font-weight:700;color:' + (active ? 'var(--cyan)' : 'var(--cobalt)') + ';">FAMILY ' + f.code + '</span>' +
-          '<span style="opacity:0.8;">' + cnt + ' GRADES</span>' +
-          '</div>' +
-          '<div style="font-family:var(--font-display);font-size:19px;font-weight:700;text-transform:uppercase;margin-top:2px;line-height:1.15;">' + f.name + '</div>' +
-          '</button>';
-      }).join('');
-
-      var fam = list[curFamIdx] || list[0];
-      var filtered = fam.grades.filter(function (g) {
-        return !q || g.toLowerCase().indexOf(q) !== -1 || fam.name.toLowerCase().indexOf(q) !== -1;
+        card.querySelector('a').addEventListener('click', function () {
+          document.getElementById('rfq-material').value = select.value;
+          document.getElementById('rfq-process').value = process;
+        });
+        cards.appendChild(card);
       });
 
-      document.getElementById('mat-active-fam-title').textContent = fam.name;
-      document.getElementById('mat-active-fam-count').textContent = filtered.length + ' GRADES';
-
-      var pillsEl = document.getElementById('mat-grade-pills');
-      if (filtered.length === 0) {
-        pillsEl.innerHTML = '<div style="font-size:12.5px;color:var(--muted);">No matching grades in <strong>' + fam.name + '</strong> for &ldquo;' + q + '&rdquo;.</div>';
-      } else {
-        pillsEl.innerHTML = filtered.map(function (g) {
-          var sel = g === curGradeVal;
-          var esc = g.replace(/'/g, "\\'");
-          return '<button type="button" class="g-pill ' + (sel ? 'selected' : '') + '" onclick="pickGradeVal(\'' + esc + '\')">' + g + '</button>';
-        }).join('');
-      }
-
-      document.getElementById('mat-inspector-box').innerHTML =
-        '<div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);text-transform:uppercase;">Selected Grade / Standard</div>' +
-        '<div style="font-family:var(--font-display);font-size:26px;font-weight:700;color:var(--navy);margin:4px 0;">' + curGradeVal + '</div>' +
-        '<div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Scope: <strong style="color:var(--navy);">' + fam.name + '</strong></div>' +
-        '<div style="padding:12px;background:var(--white);border:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.55;">' +
-        fam.note + ' Subject to drawing, specification, stock availability and order confirmation.' +
-        '</div>';
+      document.getElementById('mat-no-results').textContent = cards.childElementCount
+        ? ''
+        : 'No matching material families or grades.';
+      grid.replaceChildren(cards);
     }
-    renderMatBoard();
+    renderMatCards();
 
     // Surface treatment switcher
     function switchTreatView(mode) {
@@ -2824,8 +2706,7 @@
         return '<article class="part-card anim-card" onclick="openLightbox(' + i + ')">' +
           '<div>' +
           '<div class="part-img-wrap">' +
-          '<img src="' + p.img + '" onerror="this.src=\'https://placehold.co/600x400/F4F7FA/041638?text=' + encodeURIComponent(p.code) + '\'" alt="' + p.title + '" />' +
-          '<span class="part-code-badge">' + p.code + '</span>' +
+          '<img src="' + p.img + '" onerror="this.src=\'https://placehold.co/600x400/F4F7FA/041638?text=' + encodeURIComponent(p.title) + '\'" alt="' + p.title + '" />' +
           '</div>' +
           '<div style="padding:16px;">' +
           '<div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:var(--cobalt);">' + p.proc + '</div>' +
@@ -2844,7 +2725,7 @@
     function openLightbox(idx) {
       var p = galleryParts[idx];
       if (!p) return;
-      document.getElementById('lb-code').textContent = 'SPEC // ' + p.code;
+      document.getElementById('lb-code').textContent = 'PART SPECIFICATION';
       document.getElementById('lb-img').src = p.img;
       document.getElementById('lb-title').textContent = p.title;
       document.getElementById('lb-desc').textContent = p.desc;
@@ -2891,29 +2772,17 @@
       box.style.display = 'block';
     }
 
-    // Smooth scroll progress indicator, scroll-driven timeline & counter animation
+    // Smooth scroll progress bar, scroll-driven timeline & counter animation
     (function initScrollMotion() {
       var fillEl = document.getElementById('scroll-progress-fill');
-      var pctLabel = document.getElementById('scroll-pct-label');
-      var sections = document.querySelectorAll('section[data-label]');
       var countersRun = false;
 
       function onScrollUpdate() {
         var top = window.pageYOffset || document.documentElement.scrollTop || 0;
         var maxScroll = document.documentElement.scrollHeight - document.documentElement.clientHeight;
         var ratio = maxScroll > 0 ? Math.min(1, Math.max(0.03, top / maxScroll)) : 0.04;
-        var pct = Math.round(ratio * 100);
 
         if (fillEl) fillEl.style.transform = 'scaleX(' + ratio + ')';
-
-        var activeSecName = 'HERO';
-        for (var i = 0; i < sections.length; i++) {
-          var rect = sections[i].getBoundingClientRect();
-          if (rect.top <= 220 && rect.bottom >= 140) {
-            activeSecName = sections[i].getAttribute('data-label');
-          }
-        }
-        if (pctLabel) pctLabel.textContent = (pct < 10 ? '0' + pct : pct) + '% // ' + activeSecName;
 
         // Scroll-driven 4-stage timeline progression when in viewport
         var tlSec = document.getElementById('sec-timeline');
