@@ -8,7 +8,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -25,7 +25,7 @@
       --muted: #475569;
       --font-display: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --font-mono: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --max-w: 1360px;
     }
 
@@ -745,7 +745,7 @@
             Connect With Our <span>Manufacturing Team</span>
           </h1>
           <p style="font-size:15.5px;color:var(--muted);max-width:680px;margin:0;line-height:1.65;">
-            Send your 2D/3D CAD drawings, material grades, and batch quantities directly to Aatulya Technova. Our engineering desk evaluates machinability, fabrication routes, surface treatments, and partner-supported forging or die-casting requirements.
+            Send your 2D/3D CAD drawings, material grades, and batch quantities directly to Aatulya Technova. Our engineering desk evaluates machinability, fabrication routes, forging, die casting, and surface/heat treatment requirements.
           </p>
         </div>
 
@@ -825,8 +825,8 @@
                 <strong style="display:block;font-family:var(--font-display);font-size:17px;text-transform:uppercase;">Sheet Metal Fabrication</strong>
                 <span style="font-size:11.5px;color:#CBD5E1;">Laser/Waterjet Cutting &amp; CNC Bending (MS &amp; SS)</span>
               </button>
-              <button type="button" class="dept-btn" onclick="selectDept(this, 'Forging (Partner-Supported)')">
-                <strong style="display:block;font-family:var(--font-display);font-size:17px;text-transform:uppercase;">Forging &amp; Rings [Partner]</strong>
+              <button type="button" class="dept-btn" onclick="selectDept(this, 'Forging')">
+                <strong style="display:block;font-family:var(--font-display);font-size:17px;text-transform:uppercase;">Forging &amp; Rings</strong>
                 <span style="font-size:11.5px;color:#CBD5E1;">Open Die, Closed Die &amp; Seamless Ring Forging</span>
               </button>
               <button type="button" class="dept-btn" onclick="selectDept(this, 'Container Corner Blocks')">
@@ -834,7 +834,7 @@
                 <span style="font-size:11.5px;color:#CBD5E1;">ISO Corner Blocks &amp; Container Hardware</span>
               </button>
               <button type="button" class="dept-btn" onclick="selectDept(this, 'Aluminium Pressure Die Casting')">
-                <strong style="display:block;font-family:var(--font-display);font-size:17px;text-transform:uppercase;">Aluminium Die Casting [Partner]</strong>
+                <strong style="display:block;font-family:var(--font-display);font-size:17px;text-transform:uppercase;">Aluminium Die Casting</strong>
                 <span style="font-size:11.5px;color:#CBD5E1;">High-Pressure Die Castings per Drawings/Samples</span>
               </button>
             </div>
@@ -842,9 +842,9 @@
 
           <div style="border-top:1px solid rgba(255,255,255,0.16);padding-top:18px;font-size:12px;color:#CBD5E1;line-height:1.6;">
             <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:var(--cyan);margin-bottom:6px;">
-              QUALITY &amp; TRACEABILITY ASSURANCE
+              QUALITY CONTROL &amp; TRACEABILITY
             </div>
-            MTC 3.1 traceability, calibrated gauge inspection, and partner CMM verification available as per customer drawing and order requirements.
+            MTC 3.1 traceability, calibrated gauge inspection, and in-house CMM verification available as per customer drawing and order requirements.
           </div>
         </aside>
 
@@ -897,7 +897,7 @@
                 <select id="c-process" class="input-field" required onchange="syncDeptFromSelect(this.value)">
                   <option value="CNC Machining">CNC Machining (Turning / VMC / VTL / Multi-Axis / Gun Drilling)</option>
                   <option value="Sheet Metal Fabrication">Sheet Metal Fabrication (MS &amp; SS)</option>
-                  <option value="Forging (Partner-Supported)">Forging (Open Die / Closed Die / Ring Forging)</option>
+                  <option value="Forging">Forging (Open Die / Closed Die / Ring Forging)</option>
                   <option value="Container Corner Blocks">Container Corner Blocks</option>
                   <option value="Aluminium Pressure Die Casting">Aluminium Pressure Die Casting</option>
                 </select>
@@ -994,17 +994,17 @@
               <span>+</span>
             </button>
             <div class="faq-a">
-              Yes. Raw material traceability, Material Test Certificates (MTC), dimensional inspection reports (calibrated gauges), and partner CMM inspection reports are provided where required and specified in your enquiry.
+              Yes. Raw material traceability, Material Test Certificates (MTC), dimensional inspection reports (calibrated gauges), and in-house CMM inspection reports are provided where required and specified in your enquiry.
             </div>
           </div>
 
           <div class="faq-item">
             <button type="button" class="faq-q" onclick="toggleFaq(this)">
-              <span>How are partner-supported processes coordinated?</span>
+              <span>What surface treatment &amp; heat treatment options are available?</span>
               <span>+</span>
             </button>
             <div class="faq-a">
-              Forging (open die, closed die, ring), Container Corner Blocks, Aluminium Pressure Die Casting, and specialized surface treatments are executed through vetted manufacturing partners under Aatulya Technova technical coordination and final quality inspection.
+              We provide plating, anodizing, passivation, pickling, electropolishing, blasting, powder/epoxy/PU coating, thermal spray, and heat treatment / hardening under Aatulya Technova technical coordination and final quality control inspection.
             </div>
           </div>
 
@@ -1091,7 +1091,7 @@
           <ul class="footer-links">
             <li><a href="index.html#sec-capabilities">CNC Machining</a></li>
             <li><a href="index.html#sec-capabilities">Sheet Metal Fabrication</a></li>
-            <li><a href="index.html#sec-capabilities">Forging (Partner-Supported)</a></li>
+            <li><a href="index.html#sec-capabilities">Forging</a></li>
             <li><a href="index.html#sec-capabilities">Container Corner Blocks</a></li>
             <li><a href="index.html#sec-capabilities">Aluminium Pressure Die Casting</a></li>
           </ul>
@@ -1118,7 +1118,7 @@
 
       <div style="margin-top:32px;padding-top:20px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:11.5px;color:var(--muted);">
         <div>&copy; 2026 Aatulya Technova. All rights reserved.</div>
-        <div>All grades, capacities, treatments, certifications and outsourced capabilities are subject to customer specification, supplier capability and order confirmation.</div>
+        <div>All grades, capacities, treatments and certifications are subject to customer specification and order confirmation.</div>
       </div>
     </div>
   </footer>
