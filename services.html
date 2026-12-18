@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services | Aatulya Technova — Precision Manufacturing Solutions</title>
+  <meta name="description" content="Explore all 7 Aatulya Technova services: CNC Machining, Sheet Metal Fabrication, Forging, Container Corner Blocks, Aluminium Pressure Die Casting, Material Grades & Standards, and Surface Treatment & Finishing." />
+
+  <!-- Industrial Typography with Clean System Fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       1. DESIGN SYSTEM & STRICT LIGHT-THEME INDUSTRIAL PALETTE
+       ===================================================================== */
+    :root {
+      --navy: #041638;
+      --cobalt: #0066B3;
+      --cyan: #009FE3;
+      --emerald: #047857;
+      --white: #FFFFFF;
+      --slate-50: #F4F7FA;
+      --slate-100: #E9EEF4;
+      --border: #D8DEE6;
+      --ink: #1E293B;
+      --muted: #475569;
+      --font-display: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --max-w: 1360px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background-color: var(--white); color: var(--ink); }
+    body {
+      margin: 0; padding: 0;
+      background-color: var(--white); color: var(--ink);
+      font-family: var(--font-sans); line-height: 1.55;
+      overflow-x: hidden; -webkit-font-smoothing: antialiased;
+    }
+
+    section, header, footer, article, aside, div, img, svg { opacity: 1; }
+    svg { max-width: 100%; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+
+    .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 20px; }
+    @media (min-width: 768px) { .container { padding: 0 32px; } }
+
+    .drafting-grid {
+      background-image:
+        linear-gradient(to right, rgba(4, 22, 56, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(4, 22, 56, 0.032) 1px, transparent 1px);
+      background-size: 42px 42px;
+    }
+
+    /* Unified 16:10 Engineering Figure Plates */
+    .fig-plate { background-color: var(--white); border: 1px solid var(--border); display: flex; flex-direction: column; }
+    .img-16-10 { position: relative; width: 100%; aspect-ratio: 16 / 10; background-color: var(--slate-100); overflow: hidden; }
+    .img-16-10 img { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.03) saturate(0.95); transition: transform 0.35s ease; }
+    .svc-card:hover .img-16-10 img { transform: scale(1.03); }
+
+    /* Top Utility Bar & Sticky Header */
+    .top-utility { background-color: var(--slate-50); border-bottom: 1px solid var(--border); font-size: 12px; color: var(--ink); }
+    .top-utility-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 0; }
+    .utility-group { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+    .site-header { position: sticky; top: 0; z-index: 60; background-color: rgba(255, 255, 255, 0.98); border-bottom: 1px solid var(--border); }
+    .scroll-progress-bar { width: 100%; height: 3px; background-color: var(--slate-100); overflow: hidden; }
+    #scroll-progress-fill {
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--cobalt) 55%, var(--cyan) 100%);
+      transform-origin: left center; transform: scaleX(0.04); transition: transform 0.08s linear;
+    }
+    .header-main { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 8px 0; }
+    .logo-lockup { display: inline-flex; flex-direction: column; line-height: 1; flex-shrink: 0; }
+    .logo-brand-text { font-family: var(--font-display); font-size: 26px; font-weight: 800; letter-spacing: 0.05em; color: var(--navy); text-transform: uppercase; line-height: 0.96; }
+    .logo-technova { font-family: var(--font-sans); font-size: 10.5px; font-weight: 700; letter-spacing: 0.36em; color: var(--cobalt); text-transform: uppercase; margin-top: 3px; }
+    .logo-tagline { font-family: var(--font-mono); font-size: 8px; font-weight: 700; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; margin-top: 4px; }
+
+    .nav-links { display: none; align-items: center; gap: 16px; font-size: 13px; font-weight: 600; color: var(--navy); }
+    @media (min-width: 1180px) { .nav-links { display: flex; } }
+    .nav-links a { padding: 6px 0; border-bottom: 2px solid transparent; transition: color 0.15s ease, border-color 0.15s ease; }
+    .nav-links a:hover, .nav-links a.active { color: var(--cobalt); border-bottom-color: var(--cobalt); }
+
+    .header-right { display: flex; align-items: center; gap: 10px; }
+
+    .btn-cobalt {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background-color: var(--cobalt); color: var(--white);
+      font-family: var(--font-display); font-size: 15px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em; padding: 11px 22px;
+      border: 1px solid var(--cobalt); cursor: pointer; transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-cobalt:hover { background-color: var(--navy); border-color: var(--navy); }
+
+    .btn-outline-navy {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background-color: var(--white); color: var(--navy);
+      font-family: var(--font-display); font-size: 15px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em; padding: 11px 22px;
+      border: 1px solid var(--navy); cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-outline-navy:hover { background-color: var(--navy); color: var(--white); }
+
+    .mobile-toggle { display: inline-flex; align-items: center; justify-content: center; padding: 8px 10px; background-color: var(--white); border: 1px solid var(--border); color: var(--navy); cursor: pointer; }
+    @media (min-width: 1180px) { .mobile-toggle { display: none; } }
+    .mobile-nav { display: none; background-color: var(--white); border-top: 1px solid var(--border); padding: 10px 20px 18px; }
+    .mobile-nav.open { display: block; }
+    .mobile-nav a { display: block; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 14px; font-weight: 600; color: var(--navy); }
+
+    /* Breadcrumb & Compact Hero */
+    .breadcrumb-strip { background-color: var(--slate-50); border-bottom: 1px solid var(--border); padding: 10px 0; font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); }
+    .breadcrumb-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+
+    .hero-compact {
+      background-color: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 48px 0 44px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 9px; padding: 6px 12px;
+      background-color: var(--slate-100); border: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      color: var(--cobalt); text-transform: uppercase; letter-spacing: 0.09em;
+    }
+    .hero-h1 { font-family: var(--font-display); font-size: clamp(36px, 4.8vw, 58px); font-weight: 800; color: var(--navy); text-transform: uppercase; line-height: 1.02; margin: 14px 0 12px; }
+    .hero-h1 span { color: var(--cobalt); }
+    .hero-sub { font-size: 15px; color: var(--ink); font-weight: 500; line-height: 1.65; border-left: 4px solid var(--cobalt); padding-left: 16px; max-width: 740px; margin: 0; }
+
+    /* Sections */
+    .sec-pad { padding: 64px 0; border-bottom: 1px solid var(--border); }
+    @media (min-width: 1024px) { .sec-pad { padding: 76px 0; } }
+    .bg-white { background-color: var(--white); }
+    .bg-slate { background-color: var(--slate-50); }
+    .sec-head { padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+    .sec-tag { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--cobalt); text-transform: uppercase; letter-spacing: 0.1em; }
+    .sec-h2 { font-family: var(--font-display); font-size: clamp(30px, 4vw, 44px); font-weight: 700; color: var(--navy); text-transform: uppercase; line-height: 1.04; margin: 6px 0 0 0; }
+    .sec-intro { font-size: 14.5px; color: var(--muted); max-width: 720px; margin: 8px 0 0 0; }
+
+    /* Clean Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media (min-width: 768px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1120px) { .services-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .svc-card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .svc-card:hover {
+      border-color: var(--cobalt);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(4, 22, 56, 0.06);
+    }
+    .svc-card-body { padding: 20px; flex: 1; }
+    .svc-card-meta {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 8px;
+    }
+    .svc-cat { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--cobalt); text-transform: uppercase; }
+    .core-badge {
+      display: inline-block; padding: 3px 8px;
+      background-color: var(--slate-100); border: 1px solid var(--border); color: var(--navy);
+      font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; text-transform: uppercase;
+    }
+    .svc-card-title {
+      font-family: var(--font-display); font-size: 24px; font-weight: 700;
+      color: var(--navy); text-transform: uppercase; line-height: 1.08; margin: 0 0 8px 0;
+    }
+    .svc-card-desc { font-size: 13px; color: var(--muted); margin: 0 0 14px 0; line-height: 1.55; }
+    .svc-card-list {
+      margin: 0; padding-left: 16px;
+      font-size: 12.5px; color: var(--ink); line-height: 1.6;
+    }
+    .svc-card-list li { margin-bottom: 3px; }
+    .svc-card-footer {
+      padding: 12px 20px;
+      background-color: var(--slate-50);
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      color: var(--cobalt); text-transform: uppercase;
+      transition: background-color 0.15s ease;
+    }
+    .svc-card-footer:hover { background-color: var(--slate-100); }
+
+    /* Architectural CTA & Footer */
+    .cta-architectural {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--cobalt);
+      padding: 40px 28px;
+    }
+    @media (min-width: 768px) { .cta-architectural { padding: 52px 44px; } }
+    .cta-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; }
+    @media (min-width: 1024px) { .cta-grid { grid-template-columns: 7.5fr 4.5fr; gap: 44px; } }
+
+    .site-footer { background-color: var(--white); border-top: 1px solid var(--border); padding: 48px 0 36px; }
+    .footer-cols { display: grid; grid-template-columns: 1fr; gap: 32px; }
+    @media (min-width: 768px) { .footer-cols { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .footer-cols { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }
+    .footer-links { list-style: none; margin: 10px 0 0 0; padding: 0; font-size: 12.5px; color: var(--muted); }
+    .footer-links li { margin-bottom: 7px; }
+    .footer-links a:hover { color: var(--cobalt); }
+  </style>
+</head>
+<body>
+
+  <!-- 1. TOP UTILITY BAR -->
+  <div class="top-utility">
+    <div class="container top-utility-inner">
+      <div class="utility-group">
+        <a href="mailto:sales@aatulyatechnova.com" style="font-weight:600;color:var(--navy);">sales@aatulyatechnova.com</a>
+        <span style="color:var(--border);">|</span>
+        <span style="font-family:var(--font-mono);font-size:11px;color:var(--muted);">aatulyatechnova.com</span>
+      </div>
+      <div class="utility-group">
+        <span style="color:var(--muted);font-size:11.5px;">From Raw Material to Finished Component &bull; Complete Manufacturing Solutions</span>
+        <span style="color:var(--border);">|</span>
+        <a href="contact.html" style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);text-transform:uppercase;">Request a Quote &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. STICKY HEADER -->
+  <header class="site-header">
+    <div class="scroll-progress-bar">
+      <div id="scroll-progress-fill"></div>
+    </div>
+    <div class="container header-main">
+      <a href="index.html" class="logo-lockup" aria-label="Aatulya Technova Home">
+        <span class="logo-brand-text">AATULYA</span>
+        <span class="logo-technova">TECHNOVA</span>
+        <span class="logo-tagline">&mdash; ENGINEERING A BRIGHTER TOMORROW &mdash;</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="services.html" class="active">Services</a>
+        <a href="facilities.html">Manufacturing Facilities</a>
+        <a href="industries.html">Industries We Serve</a>
+        <a href="quality.html">Quality</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+      <div class="header-right">
+        <a href="contact.html" class="btn-cobalt">Request a Quote</a>
+        <button type="button" class="mobile-toggle" onclick="toggleMobileNav()" aria-label="Toggle Navigation">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-nav" class="mobile-nav">
+      <a href="index.html" onclick="toggleMobileNav()">Home</a>
+      <a href="services.html" onclick="toggleMobileNav()" style="color:var(--cobalt);">Services</a>
+      <a href="facilities.html" onclick="toggleMobileNav()">Manufacturing Facilities</a>
+      <a href="industries.html" onclick="toggleMobileNav()">Industries We Serve</a>
+      <a href="quality.html" onclick="toggleMobileNav()">Quality</a>
+      <a href="contact.html" onclick="toggleMobileNav()" style="color:var(--cobalt);border-bottom:none;">Contact Us</a>
+    </div>
+  </header>
+
+  <!-- 3. BREADCRUMB & COMPACT HERO -->
+  <div class="breadcrumb-strip">
+    <div class="container breadcrumb-inner">
+      <div>
+        <a href="index.html" style="color:var(--cobalt);font-weight:700;">HOME</a>
+        <span style="margin:0 8px;">/</span>
+        <span style="color:var(--navy);font-weight:700;">SERVICES</span>
+      </div>
+      <div>MACHINING &bull; FABRICATION &bull; FORMING &bull; MATERIALS &bull; FINISHING</div>
+    </div>
+  </div>
+
+  <section id="sec-hero" data-label="SERVICES" class="hero-compact drafting-grid">
+    <div class="container">
+      <div class="hero-badge">
+        <span style="width:7px;height:7px;background-color:var(--cyan);display:inline-block;"></span>
+        <span>AATULYA TECHNOVA &bull; SERVICES OVERVIEW</span>
+      </div>
+      <h1 class="hero-h1">
+        Our Manufacturing <span>Services</span>
+      </h1>
+      <p class="hero-sub">
+        From Raw Material to Finished Component &mdash; concise overview of our manufacturing, material, and surface finishing service lines under ISO 9001:2015 quality control.
+      </p>
+    </div>
+  </section>
+
+  <!-- 4. CLEAN SERVICES GRID -->
+  <section id="sec-services-grid" data-label="ALL SERVICES" class="sec-pad bg-slate">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-tag">Complete Services Portfolio</div>
+        <h2 class="sec-h2">Manufacturing &amp; Finishing Service Lines</h2>
+        <p class="sec-intro">
+          Select any card to request a quote or inspect full technical specifications.
+        </p>
+      </div>
+
+      <div class="services-grid">
+
+        <!-- CNC Machining -->
+        <article id="svc-cnc" class="svc-card">
+          <div>
+            <div class="fig-plate" style="border:none;border-bottom:1px solid var(--border);">
+              <div class="img-16-10">
+                <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x500/F4F7FA/041638?text=CNC+Machining'" alt="CNC Machining" />
+              </div>
+            </div>
+            <div class="svc-card-body">
+              <div class="svc-card-meta">
+                <span class="svc-cat">PRECISION MACHINING</span>
+                <span class="core-badge">Core Capability</span>
+              </div>
+              <h3 class="svc-card-title">CNC Machining</h3>
+              <p class="svc-card-desc">Precision machining for steel, SS, aluminium, copper, brass, nickel alloys &amp; tool steels.</p>
+              <ul class="svc-card-list">
+                <li><strong>Turning:</strong> &Oslash;5–600 mm &times; 1200 mm</li>
+                <li><strong>VMC:</strong> Up to 3000 &times; 2000 &times; 700 mm</li>
+                <li><strong>VTL &amp; Multi-Axis:</strong> &Oslash;1500 mm / 400 mm&sup3;</li>
+                <li><strong>Gun Drilling:</strong> Up to 2500 mm length</li>
+              </ul>
+            </div>
+          </div>
+          <a href="cnc-machining.html" class="svc-card-footer">
+            <span>View CNC Machining Details</span><span>&rarr;</span>
+          </a>
+        </article>
+
+        <!-- Sheet Metal Fabrication -->
+        <article id="svc-fab" class="svc-card">
+          <div>
+            <div class="fig-plate" style="border:none;border-bottom:1px solid var(--border);">
+              <div class="img-16-10">
+                <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x500/F4F7FA/041638?text=Sheet+Metal+Fabrication'" alt="Sheet Metal Fabrication" />
+              </div>
+            </div>
+            <div class="svc-card-body">
+              <div class="svc-card-meta">
+                <span class="svc-cat">FABRICATION</span>
+                <span class="core-badge">MS &amp; SS Only</span>
+              </div>
+              <h3 class="svc-card-title">Sheet Metal Fabrication</h3>
+              <p class="svc-card-desc">Custom sheet metal cutting, bending, and fabricated assemblies to customer CAD drawings.</p>
+              <ul class="svc-card-list">
+                <li>CNC Laser &amp; Waterjet Cutting</li>
+                <li>Precision CNC Press-Brake Bending</li>
+                <li>Mild Steel (MS) &amp; Stainless Steel (SS)</li>
+              </ul>
+            </div>
+          </div>
+          <a href="sheet-metal.html" class="svc-card-footer">
+            <span>View Sheet Metal Details</span><span>&rarr;</span>
+          </a>
+        </article>
+
+        <!-- Forging -->
+        <article id="svc-forging" class="svc-card">
+          <div>
+            <div class="fig-plate" style="border:none;border-bottom:1px solid var(--border);">
+              <div class="img-16-10">
+                <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x500/F4F7FA/041638?text=Forging'" alt="Forging" />
+              </div>
+            </div>
+            <div class="svc-card-body">
+              <div class="svc-card-meta">
+                <span class="svc-cat">METAL FORMING</span>
+                <span class="core-badge">Open / Closed / Ring</span>
+              </div>
+              <h3 class="svc-card-title">Forging</h3>
+              <p class="svc-card-desc">Forged blanks and components manufactured per customer drawings and specifications.</p>
+              <ul class="svc-card-list">
+                <li>Open Die Forging</li>
+                <li>Closed Die Forging</li>
+                <li>Seamless Ring Forging</li>
+              </ul>
+            </div>
+          </div>
+          <a href="forging.html" class="svc-card-footer">
+            <span>View Forging Details</span><span>&rarr;</span>
+          </a>
+        </article>
+
+        <!-- Container Corner Blocks -->
+        <article id="svc-corner" class="svc-card">
+          <div>
+            <div class="fig-plate" style="border:none;border-bottom:1px solid var(--border);">
+              <div class="img-16-10">
+                <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x500/F4F7FA/041638?text=Container+Corner+Blocks'" alt="Container Corner Blocks" />
+              </div>
+            </div>
+            <div class="svc-card-body">
+              <div class="svc-card-meta">
+                <span class="svc-cat">CONTAINER HARDWARE</span>
+                <span class="core-badge">ISO Specifications</span>
+              </div>
+              <h3 class="svc-card-title">Container Corner Blocks</h3>
+              <p class="svc-card-desc">Manufacturing and sourcing of structural container hardware per customer specifications.</p>
+              <ul class="svc-card-list">
+                <li>Top &amp; Bottom Container Corner Blocks</li>
+                <li>Associated Logistics Fittings</li>
+                <li>Subject to drawing &amp; order confirmation</li>
+              </ul>
+            </div>
+          </div>
+          <a href="container-corner-block.html" class="svc-card-footer">
+            <span>View Corner Block Details</span><span>&rarr;</span>
+          </a>
+        </article>
+
+        <!-- Aluminium Pressure Die Casting -->
+        <article id="svc-diecast" class="svc-card">
+          <div>
+            <div class="fig-plate" style="border:none;border-bottom:1px solid var(--border);">
+              <div class="img-16-10">
+                <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x500/F4F7FA/041638?text=Al+Pressure+Die+Casting'" alt="Aluminium Pressure Die Casting" />
+              </div>
+            </div>
+            <div class="svc-card-body">
+              <div class="svc-card-meta">
+                <span class="svc-cat">DIE CASTING</span>
+                <span class="core-badge">Custom Castings</span>
+              </div>
+              <h3 class="svc-card-title">Al Pressure Die Casting</h3>
+              <p class="svc-card-desc">Custom aluminium die-cast housings, covers &amp; parts as per drawings and samples.</p>
+              <ul class="svc-card-list">
+                <li>Alloys such as ADC12 &amp; LM6</li>
+                <li>Optional post-casting CNC machining</li>
+                <li>Anodizing or conversion coating</li>
+              </ul>
+            </div>
+          </div>
+          <a href="al-pressure-die-casting.html" class="svc-card-footer">
+            <span>View Die Casting Details</span><span>&rarr;</span>
+          </a>
+        </article>
+
+        <!-- Material Grades & Standards -->
+        <article id="svc-materials" class="svc-card">
+          <div>
+            <div class="fig-plate" style="border:none;border-bottom:1px solid var(--border);">
+              <div class="img-16-10">
+                <img src="https://images.unsplash.com/photo-1533106497176-45ae19e68ba2?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x500/F4F7FA/041638?text=Material+Grades+%26+Standards'" alt="Material Grades and Standards" />
+              </div>
+            </div>
+            <div class="svc-card-body">
+              <div class="svc-card-meta">
+                <span class="svc-cat">METALLURGY</span>
+                <span class="core-badge">MTC Available</span>
+              </div>
+              <h3 class="svc-card-title">Material Grades &amp; Standards</h3>
+              <p class="svc-card-desc">Strictly separated material lists for CNC Machining vs. Sheet Metal Fabrication.</p>
+              <ul class="svc-card-list">
+                <li><strong>Machining:</strong> Carbon/Alloy, SS, Al, Cu, Brass, Ni Alloys &amp; Tool Steels</li>
+                <li><strong>Fabrication:</strong> MS &amp; SS Grades Only</li>
+              </ul>
+            </div>
+          </div>
+          <a href="material-grades.html" class="svc-card-footer">
+            <span>View Material Grades &amp; Standards</span><span>&rarr;</span>
+          </a>
+        </article>
+
+        <!-- Surface Treatment & Finishing -->
+        <article id="svc-surface" class="svc-card">
+          <div>
+            <div class="fig-plate" style="border:none;border-bottom:1px solid var(--border);">
+              <div class="img-16-10">
+                <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x500/F4F7FA/041638?text=Surface+Treatment+%26+Finishing'" alt="Surface Treatment and Finishing" />
+              </div>
+            </div>
+            <div class="svc-card-body">
+              <div class="svc-card-meta">
+                <span class="svc-cat">FINISHING &amp; HT</span>
+                <span class="core-badge">Surface &amp; Heat Treat</span>
+              </div>
+              <h3 class="svc-card-title">Surface Treatment &amp; Finishing</h3>
+              <p class="svc-card-desc">Substrate-compatible plating, coating, blasting, and heat treatment solutions.</p>
+              <ul class="svc-card-list">
+                <li>Plating, Anodizing &amp; Passivation</li>
+                <li>Powder, Epoxy &amp; PU Coatings</li>
+                <li>Induction, Case &amp; Through Hardening</li>
+              </ul>
+            </div>
+          </div>
+          <a href="surface-treatment.html" class="svc-card-footer">
+            <span>View Surface Treatment Details</span><span>&rarr;</span>
+          </a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CTA SECTION -->
+  <section id="sec-cta" data-label="GET QUOTE" class="sec-pad bg-white drafting-grid">
+    <div class="container">
+      <div class="cta-architectural">
+        <div class="cta-grid">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--cobalt);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;">
+              START YOUR ENQUIRY
+            </div>
+            <h2 style="font-family:var(--font-display);font-size:clamp(32px, 4.2vw, 48px);font-weight:800;color:var(--navy);text-transform:uppercase;line-height:1.02;margin:0 0 12px 0;">
+              Need a Custom Manufacturing Quote?
+            </h2>
+            <p style="font-size:15px;color:var(--ink);margin:0;line-height:1.65;border-left:4px solid var(--cobalt);padding-left:16px;max-width:640px;">
+              Send your CAD drawings (<strong>PDF, DWG, DXF, STEP, STP, IGES</strong>), material grade, and quantity for a fast technical &amp; commercial quotation.
+            </p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <a href="contact.html" class="btn-cobalt" style="width:100%;padding:14px 24px;font-size:16px;">Request a Quote (RFQ) &rarr;</a>
+            <a href="facilities.html" class="btn-outline-navy" style="width:100%;padding:13px 24px;">View Manufacturing Facilities</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cols">
+        <div>
+          <a href="index.html" class="logo-lockup">
+            <span class="logo-brand-text" style="font-size:23px;">AATULYA</span>
+            <span class="logo-technova" style="font-size:9.5px;">TECHNOVA</span>
+            <span class="logo-tagline" style="font-size:7.5px;">&mdash; ENGINEERING A BRIGHTER TOMORROW &mdash;</span>
+          </a>
+          <p style="font-size:12.5px;color:var(--muted);margin:12px 0 0 0;line-height:1.6;">
+            From Raw Material to Finished Component &mdash; Complete Manufacturing Solutions as per Customer Requirements.
+          </p>
+          <div style="margin-top:14px;display:inline-flex;align-items:center;gap:10px;padding:8px 12px;background:var(--slate-50);border:1px solid var(--border);border-left:3px solid var(--cobalt);">
+            <svg width="34" height="34" style="width:34px;height:34px;" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ISO 9001:2015 Certified">
+              <circle cx="20" cy="20" r="18" fill="#041638" stroke="#009FE3" stroke-width="1.5"/>
+              <circle cx="20" cy="20" r="14" fill="none" stroke="#0066B3" stroke-width="1" stroke-dasharray="2 2"/>
+              <text x="20" y="17" text-anchor="middle" fill="#00B4F0" font-family="Plus Jakarta Sans, sans-serif" font-size="8" font-weight="800">ISO</text>
+              <text x="20" y="25" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="6.2" font-weight="700">9001:2015</text>
+              <path d="M14 29 L18 32 L26 26" stroke="#00B4F0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+            <div style="line-height:1.25;">
+              <div style="font-size:11.5px;font-weight:700;color:var(--navy);letter-spacing:0.04em;">ISO 9001:2015 CERTIFIED</div>
+              <div style="font-size:10px;color:var(--muted);">Quality Management System</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Services</div>
+          <ul class="footer-links">
+            <li><a href="cnc-machining.html">CNC Machining</a></li>
+            <li><a href="sheet-metal.html">Sheet Metal Fabrication</a></li>
+            <li><a href="forging.html">Forging</a></li>
+            <li><a href="container-corner-block.html">Container Corner Blocks</a></li>
+            <li><a href="al-pressure-die-casting.html">Al Pressure Die Casting</a></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Navigation</div>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html" style="color:var(--cobalt);font-weight:700;">Services</a></li>
+            <li><a href="facilities.html">Manufacturing Facilities</a></li>
+            <li><a href="industries.html">Industries We Serve</a></li>
+            <li><a href="quality.html">Quality &amp; Inspection</a></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Contact &amp; RFQ</div>
+          <p style="font-size:12.5px;color:var(--muted);margin:10px 0 6px 0;">Email: <a href="mailto:sales@aatulyatechnova.com" style="color:var(--cobalt);font-weight:600;">sales@aatulyatechnova.com</a></p>
+          <p style="font-size:12.5px;color:var(--muted);margin:0 0 14px 0;">Domain: aatulyatechnova.com</p>
+          <a href="contact.html" class="btn-cobalt" style="padding:8px 16px;font-size:13px;">Request a Quote</a>
+        </div>
+      </div>
+      <div style="margin-top:32px;padding-top:20px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:11.5px;color:var(--muted);">
+        <div>&copy; 2026 Aatulya Technova. All rights reserved.</div>
+        <div>All grades, capacities, treatments and certifications are subject to customer specification and order confirmation.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMobileNav() {
+      var el = document.getElementById('mobile-nav');
+      if (el) el.classList.toggle('open');
+    }
+
+    (function initScroll() {
+      var fillEl = document.getElementById('scroll-progress-fill');
+
+      function onScroll() {
+        var top = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var maxScroll = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        var ratio = maxScroll > 0 ? Math.min(1, Math.max(0.03, top / maxScroll)) : 0.04;
+        if (fillEl) fillEl.style.transform = 'scaleX(' + ratio + ')';
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+</body>
+</html>

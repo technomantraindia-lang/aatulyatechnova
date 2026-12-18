@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Al Pressure Die Casting | Aatulya Technova — Pressure, Gravity Die Cast &amp; Die Mould</title>
+  <meta name="description" content="Aluminium Pressure Die Casting, Gravity Die Casting & Die Mould solutions at Aatulya Technova (aatulyatechnova.com): 63/71/80 frame motor bodies, flanges, endseal covers, terminal boxes, FLP junction boxes, fan housings, LED housings & CNC-machined die-cast parts." />
+
+  <!-- Industrial Typography with Clean System Fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       1. DESIGN SYSTEM & STRICT LIGHT-THEME INDUSTRIAL PALETTE
+       ===================================================================== */
+    :root {
+      --navy: #041638;
+      --cobalt: #0066B3;
+      --cyan: #009FE3;
+      --emerald: #047857;
+      --amber: #B45309;
+      --white: #FFFFFF;
+      --slate-50: #F4F7FA;
+      --slate-100: #E9EEF4;
+      --border: #D8DEE6;
+      --ink: #1E293B;
+      --muted: #475569;
+      --font-display: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --max-w: 1360px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background-color: var(--white); color: var(--ink); }
+    body {
+      margin: 0; padding: 0;
+      background-color: var(--white); color: var(--ink);
+      font-family: var(--font-sans); line-height: 1.55;
+      overflow-x: hidden; -webkit-font-smoothing: antialiased;
+    }
+
+    section, header, footer, article, aside, div, img, svg { opacity: 1; }
+    svg { max-width: 100%; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font-family: inherit; }
+
+    .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 20px; }
+    @media (min-width: 768px) { .container { padding: 0 32px; } }
+
+    .drafting-grid {
+      background-image:
+        linear-gradient(to right, rgba(4, 22, 56, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(4, 22, 56, 0.032) 1px, transparent 1px);
+      background-size: 42px 42px;
+    }
+
+    /* Unified 16:10 Engineering Figure Plates */
+    .fig-plate { background-color: var(--white); border: 1px solid var(--border); display: flex; flex-direction: column; }
+    .fig-plate-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 11px; background-color: var(--slate-50); border-bottom: 1px solid var(--border);
+      font-size: 10.5px; font-weight: 700;
+      letter-spacing: 0.05em; color: var(--navy); text-transform: uppercase;
+    }
+    .fig-plate-bar span:last-child { color: var(--cobalt); }
+    .img-16-10 { position: relative; width: 100%; aspect-ratio: 16 / 10; background-color: var(--slate-100); overflow: hidden; }
+    .img-16-10 img { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.03) saturate(0.95); transition: transform 0.35s ease; }
+    .fig-plate:hover .img-16-10 img { transform: scale(1.025); }
+
+    /* Top Utility Bar & Sticky Header */
+    .top-utility { background-color: var(--slate-50); border-bottom: 1px solid var(--border); font-size: 12px; color: var(--ink); }
+    .top-utility-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 0; }
+    .utility-group { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+    .site-header { position: sticky; top: 0; z-index: 60; background-color: rgba(255, 255, 255, 0.98); border-bottom: 1px solid var(--border); }
+    .scroll-progress-bar { width: 100%; height: 3px; background-color: var(--slate-100); overflow: hidden; }
+    #scroll-progress-fill {
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--cobalt) 55%, var(--cyan) 100%);
+      transform-origin: left center; transform: scaleX(0.04); transition: transform 0.08s linear;
+    }
+    .header-main { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 8px 0; }
+    .logo-lockup { display: inline-flex; flex-direction: column; line-height: 1; flex-shrink: 0; }
+    .logo-brand-text { font-family: var(--font-display); font-size: 26px; font-weight: 800; letter-spacing: 0.05em; color: var(--navy); text-transform: uppercase; line-height: 0.96; }
+    .logo-technova { font-family: var(--font-sans); font-size: 10.5px; font-weight: 700; letter-spacing: 0.36em; color: var(--cobalt); text-transform: uppercase; margin-top: 3px; }
+    .logo-tagline { font-size: 8.5px; font-weight: 700; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; margin-top: 4px; }
+
+    .nav-links { display: none; align-items: center; gap: 18px; font-size: 13px; font-weight: 600; color: var(--navy); }
+    @media (min-width: 1180px) { .nav-links { display: flex; } }
+    .nav-links a { padding: 6px 0; border-bottom: 2px solid transparent; transition: color 0.15s ease, border-color 0.15s ease; }
+    .nav-links a:hover, .nav-links a.active { color: var(--cobalt); border-bottom-color: var(--cobalt); }
+
+    .header-right { display: flex; align-items: center; gap: 10px; }
+
+    .btn-cobalt {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background-color: var(--cobalt); color: var(--white);
+      font-family: var(--font-display); font-size: 15px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em; padding: 11px 22px;
+      border: 1px solid var(--cobalt); cursor: pointer; transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-cobalt:hover { background-color: var(--navy); border-color: var(--navy); }
+
+    .btn-outline-navy {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background-color: var(--white); color: var(--navy);
+      font-family: var(--font-display); font-size: 15px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em; padding: 11px 22px;
+      border: 1px solid var(--navy); cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-outline-navy:hover { background-color: var(--navy); color: var(--white); }
+
+    .mobile-toggle { display: inline-flex; align-items: center; justify-content: center; padding: 8px 10px; background-color: var(--white); border: 1px solid var(--border); color: var(--navy); cursor: pointer; }
+    @media (min-width: 1180px) { .mobile-toggle { display: none; } }
+    .mobile-nav { display: none; background-color: var(--white); border-top: 1px solid var(--border); padding: 10px 20px 18px; }
+    .mobile-nav.open { display: block; }
+    .mobile-nav a { display: block; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 14px; font-weight: 600; color: var(--navy); }
+
+    /* Breadcrumb, Hero & 4-Column Ticker */
+    .breadcrumb-strip { background-color: var(--slate-50); border-bottom: 1px solid var(--border); padding: 10px 0; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+    .breadcrumb-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+
+    .hero-wrap { background-color: var(--white); border-bottom: 1px solid var(--border); }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 36px; padding: 42px 0 48px; align-items: center; }
+    @media (min-width: 1024px) { .hero-grid { grid-template-columns: 6.5fr 5.5fr; gap: 44px; padding: 56px 0 60px; } }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 9px; padding: 6px 12px;
+      background-color: #E0F2FE; border: 1px solid #BAE6FD;
+      font-size: 11px; font-weight: 700;
+      color: var(--cobalt); text-transform: uppercase; letter-spacing: 0.09em;
+    }
+    .hero-h1 { font-family: var(--font-display); font-size: clamp(36px, 4.8vw, 60px); font-weight: 800; color: var(--navy); text-transform: uppercase; line-height: 1.02; margin: 16px 0; }
+    .hero-h1 span { color: var(--cobalt); }
+    .hero-sub { font-size: 15px; color: var(--ink); font-weight: 500; line-height: 1.65; border-left: 4px solid var(--cobalt); padding-left: 16px; margin: 0 0 24px 0; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+    .summary-strip { background-color: var(--slate-50); border-top: 1px solid var(--border); }
+    .summary-grid { display: grid; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .summary-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .summary-grid { grid-template-columns: repeat(4, 1fr); } }
+    .sum-box { padding: 18px 16px; border-bottom: 1px solid var(--border); }
+    @media (min-width: 1024px) {
+      .sum-box { border-bottom: none; border-right: 1px solid var(--border); }
+      .sum-box:first-child { padding-left: 0; }
+      .sum-box:last-child { border-right: none; padding-right: 0; }
+    }
+    .sum-kicker { font-size: 10.5px; font-weight: 700; color: var(--cobalt); text-transform: uppercase; letter-spacing: 0.04em; }
+    .sum-val { font-family: var(--font-display); font-size: 24px; font-weight: 700; color: var(--navy); line-height: 1.15; margin-top: 4px; }
+
+    /* Sections */
+    .sec-pad { padding: 64px 0; border-bottom: 1px solid var(--border); }
+    @media (min-width: 1024px) { .sec-pad { padding: 80px 0; } }
+    .bg-white { background-color: var(--white); }
+    .bg-slate { background-color: var(--slate-50); }
+    .sec-head { padding-bottom: 22px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+    .sec-head-row { display: flex; flex-direction: column; gap: 16px; padding-bottom: 22px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+    @media (min-width: 1024px) { .sec-head-row { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
+    .sec-tag { font-size: 12px; font-weight: 700; color: var(--cobalt); text-transform: uppercase; letter-spacing: 0.1em; }
+    .sec-h2 { font-family: var(--font-display); font-size: clamp(30px, 4vw, 46px); font-weight: 700; color: var(--navy); text-transform: uppercase; line-height: 1.04; margin: 6px 0 0 0; }
+    .sec-intro { font-size: 14.5px; color: var(--muted); max-width: 780px; margin: 10px 0 0 0; }
+
+    /* Interactive 3-Pillar Explorer */
+    .proc-layout { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
+    @media (min-width: 1024px) { .proc-layout { grid-template-columns: 4fr 8fr; } }
+    .proc-rail { background-color: var(--white); border: 1px solid var(--border); }
+    .proc-btn {
+      width: 100%; text-align: left; padding: 17px 18px; background-color: var(--white);
+      color: var(--navy); border: none; border-bottom: 1px solid var(--border); cursor: pointer; display: block;
+      transition: background-color 0.15s ease;
+    }
+    .proc-btn:last-child { border-bottom: none; }
+    .proc-btn:hover { background-color: var(--slate-100); }
+    .proc-btn.active { background-color: var(--navy); color: var(--white); }
+    .proc-panel { background-color: var(--white); border: 1px solid var(--border); padding: 24px; }
+    @media (min-width: 640px) { .proc-panel { padding: 30px; } }
+    .spec-grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 16px; }
+    @media (min-width: 640px) { .spec-grid-2 { grid-template-columns: repeat(2, 1fr); } }
+    .spec-box { padding: 14px; background-color: var(--slate-50); border: 1px solid var(--border); }
+    .spec-box-lbl { font-size: 10.5px; font-weight: 700; color: var(--cobalt); text-transform: uppercase; margin-bottom: 4px; letter-spacing: 0.04em; }
+
+    /* Searchable Die-Cast Product Range */
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .f-pill {
+      padding: 8px 14px; font-size: 11.5px; font-weight: 700;
+      text-transform: uppercase; background: var(--white); color: var(--navy);
+      border: 1px solid var(--border); cursor: pointer;
+    }
+    .f-pill.active { background: var(--navy); border-color: var(--navy); color: var(--white); }
+    .prod-grid { display: grid; grid-template-columns: repeat(1, 1fr); gap: 12px; }
+    @media (min-width: 640px) { .prod-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .prod-grid { grid-template-columns: repeat(4, 1fr); } }
+    .prod-item {
+      padding: 13px 15px; background: var(--white); border: 1px solid var(--border);
+      font-size: 13px; color: var(--navy); font-weight: 600;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .prod-item span { font-size: 10px; font-weight: 700; color: var(--cobalt); text-transform: uppercase; }
+
+    /* Scroll-Scrubbed 4-Stage Workflow */
+    .wf-track { width: 100%; height: 5px; background-color: var(--slate-100); border: 1px solid var(--border); margin-bottom: 22px; overflow: hidden; }
+    #wf-progress-fill { width: 25%; height: 100%; background: linear-gradient(90deg, var(--navy), var(--cobalt), var(--cyan)); transition: width 0.25s ease-out; }
+    .wf-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 640px) { .wf-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .wf-grid { grid-template-columns: repeat(4, 1fr); } }
+    .wf-card { background-color: var(--white); border: 1px solid var(--border); padding: 22px; cursor: pointer; transition: border-color 0.2s ease, transform 0.2s ease; }
+    .wf-card.active { border-color: var(--cobalt); border-top: 3px solid var(--cobalt); transform: translateY(-2px); }
+
+    /* Gallery */
+    .gallery-grid-4 { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 640px) { .gallery-grid-4 { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .gallery-grid-4 { grid-template-columns: repeat(4, 1fr); } }
+    .gal-card { background-color: var(--white); border: 1px solid var(--border); cursor: pointer; transition: border-color 0.2s ease, transform 0.2s ease; }
+    .gal-card:hover { border-color: var(--cobalt); transform: translateY(-2px); }
+
+    /* CTA & Footer */
+    .cta-architectural { background-color: var(--white); border: 1px solid var(--border); border-top: 4px solid var(--cobalt); padding: 40px 28px; }
+    @media (min-width: 768px) { .cta-architectural { padding: 52px 44px; } }
+    .cta-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; }
+    @media (min-width: 1024px) { .cta-grid { grid-template-columns: 7.5fr 4.5fr; gap: 44px; } }
+
+    .site-footer { background-color: var(--white); border-top: 1px solid var(--border); padding: 48px 0 36px; }
+    .footer-cols { display: grid; grid-template-columns: 1fr; gap: 32px; }
+    @media (min-width: 768px) { .footer-cols { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .footer-cols { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }
+    .footer-links { list-style: none; margin: 10px 0 0 0; padding: 0; font-size: 12.5px; color: var(--muted); }
+    .footer-links li { margin-bottom: 7px; }
+    .footer-links a:hover { color: var(--cobalt); }
+
+    /* Lightbox */
+    .lightbox-overlay { display: none; position: fixed; inset: 0; z-index: 100; background-color: rgba(4, 22, 56, 0.65); align-items: center; justify-content: center; padding: 16px; }
+    .lightbox-overlay.open { display: flex; }
+    .lightbox-dialog { background-color: var(--white); border: 1px solid var(--border); max-width: 560px; width: 100%; box-shadow: 0 20px 44px rgba(4, 22, 56, 0.22); }
+  </style>
+</head>
+<body>
+
+  <!-- 1. TOP UTILITY BAR -->
+  <div class="top-utility">
+    <div class="container top-utility-inner">
+      <div class="utility-group">
+        <a href="mailto:sales@aatulyatechnova.com" style="font-weight:600;color:var(--navy);">sales@aatulyatechnova.com</a>
+        <span style="color:var(--border);">|</span>
+        <span style="font-size:11.5px;font-weight:600;color:var(--muted);">aatulyatechnova.com</span>
+      </div>
+      <div class="utility-group">
+        <span style="color:var(--muted);font-size:11.5px;">From Raw Material to Finished Component &bull; Complete Manufacturing Solutions</span>
+        <span style="color:var(--border);">|</span>
+        <a href="contact.html" style="font-size:11.5px;font-weight:700;color:var(--cobalt);text-transform:uppercase;">Request a Quote &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. STICKY HEADER -->
+  <header class="site-header">
+    <div class="scroll-progress-bar">
+      <div id="scroll-progress-fill"></div>
+    </div>
+    <div class="container header-main">
+      <a href="index.html" class="logo-lockup" aria-label="Aatulya Technova Home">
+        <span class="logo-brand-text">AATULYA</span>
+        <span class="logo-technova">TECHNOVA</span>
+        <span class="logo-tagline">&mdash; ENGINEERING A BRIGHTER TOMORROW &mdash;</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="services.html" class="active">Services</a>
+        <a href="facilities.html">Manufacturing Facilities</a>
+        <a href="industries.html">Industries We Serve</a>
+        <a href="quality.html">Quality</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+      <div class="header-right">
+        <a href="contact.html" class="btn-cobalt">Request a Quote</a>
+        <button type="button" class="mobile-toggle" onclick="toggleMobileNav()" aria-label="Toggle Navigation">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-nav" class="mobile-nav">
+      <a href="index.html" onclick="toggleMobileNav()">Home</a>
+      <a href="services.html" onclick="toggleMobileNav()" style="color:var(--cobalt);">Services</a>
+      <a href="facilities.html" onclick="toggleMobileNav()">Manufacturing Facilities</a>
+      <a href="industries.html" onclick="toggleMobileNav()">Industries We Serve</a>
+      <a href="quality.html" onclick="toggleMobileNav()">Quality</a>
+      <a href="contact.html" onclick="toggleMobileNav()" style="color:var(--cobalt);border-bottom:none;">Contact Us</a>
+    </div>
+  </header>
+
+  <!-- 3. BREADCRUMB, HERO & 4-COLUMN SUMMARY STRIP -->
+  <div class="breadcrumb-strip">
+    <div class="container breadcrumb-inner">
+      <div>
+        <a href="index.html" style="color:var(--cobalt);font-weight:700;">HOME</a>
+        <span style="margin:0 8px;">/</span>
+        <a href="services.html" style="color:var(--cobalt);font-weight:700;">SERVICES</a>
+        <span style="margin:0 8px;">/</span>
+        <span style="color:var(--navy);font-weight:700;">AL PRESSURE DIE CASTING</span>
+      </div>
+      <div>PRESSURE &amp; GRAVITY DIE CASTING &bull; DIE MOULD &bull; FINISH CNC</div>
+    </div>
+  </div>
+
+  <section id="sec-hero" class="hero-wrap drafting-grid">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">
+          <span style="width:7px;height:7px;background-color:var(--cyan);display:inline-block;"></span>
+          <span>SERVICE DETAIL &bull; AL PRESSURE DIE CASTING</span>
+        </div>
+        <h1 class="hero-h1">
+          Aluminium <span>Pressure Die Casting</span>, Gravity &amp; Die Mould
+        </h1>
+        <p class="hero-sub">
+          Custom aluminium die-cast components produced as per customer drawings, samples, and specifications &mdash; uniting <strong>Aluminium Pressure Die Casting</strong>, <strong>Gravity Die Casting</strong>, <strong>Die Mould Tooling</strong>, and integrated <strong>CNC Machining of die-cast parts</strong>.
+        </p>
+        <div class="hero-actions">
+          <a href="#sec-products" class="btn-cobalt">Browse Cast Product Range &rarr;</a>
+          <a href="#sec-explorer" class="btn-outline-navy">Explore Casting Routes</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="fig-plate">
+          <div class="fig-plate-bar">
+            <span>ALUMINIUM DIE-CAST HOUSINGS</span>
+            <span>ADC12 / LM6</span>
+          </div>
+          <div class="img-16-10">
+            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80" onerror="this.src='https://placehold.co/800x500/F4F7FA/041638?text=Al+Pressure+Die+Casting'" alt="Aluminium Pressure Die Casting" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="cap-strip" class="summary-strip">
+      <div class="container">
+        <div class="summary-grid">
+          <div class="sum-box">
+            <div class="sum-kicker">Casting Routes</div>
+            <div class="sum-val">Pressure &amp; Gravity</div>
+          </div>
+          <div class="sum-box">
+            <div class="sum-kicker">Tooling Capability</div>
+            <div class="sum-val">Al Die Moulds</div>
+          </div>
+          <div class="sum-box">
+            <div class="sum-kicker">Post-Cast Machining</div>
+            <div class="sum-val">CNC Turning &amp; VMC</div>
+          </div>
+          <div class="sum-box">
+            <div class="sum-kicker">Quality Control</div>
+            <div class="sum-val">CMM &amp; Drawing Compliant</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. INTERACTIVE 3-PILLAR EXPLORER -->
+  <section id="sec-explorer" class="sec-pad bg-slate">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-tag">Casting Capabilities &amp; Tooling</div>
+        <h2 class="sec-h2">Pressure Die Casting, Gravity Die Cast &amp; Die Mould</h2>
+        <p class="sec-intro">
+          Comprehensive aluminium die-casting production, tooling, and post-casting CNC machining. Alloys (e.g., ADC12, LM6), tooling requirements, and dimensional tolerances are confirmed per customer drawings and samples.
+        </p>
+      </div>
+
+      <div class="proc-layout">
+        <div id="dc-rail" class="proc-rail"></div>
+        <div id="dc-panel" class="proc-panel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FILTERABLE PRODUCT RANGE -->
+  <section id="sec-products" class="sec-pad bg-white">
+    <div class="container">
+      <div class="sec-head-row">
+        <div>
+          <div class="sec-tag">Representative Die-Cast Component Portfolio</div>
+          <h2 class="sec-h2">Aluminium Die-Cast Product Range</h2>
+          <p class="sec-intro">
+            Filter representative motor bodies, flanges, covers, FLP enclosures, fan housings, pulleys, and industrial die-cast components.
+          </p>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <button type="button" class="f-pill active" id="fp-all" onclick="filterProducts('all')">All Products</button>
+        <button type="button" class="f-pill" id="fp-motor" onclick="filterProducts('motor')">Motor Bodies &amp; Covers</button>
+        <button type="button" class="f-pill" id="fp-flp" onclick="filterProducts('flp')">Terminal &amp; FLP Boxes</button>
+        <button type="button" class="f-pill" id="fp-fan" onclick="filterProducts('fan')">Fan, Pump &amp; LED</button>
+        <button type="button" class="f-pill" id="fp-ind" onclick="filterProducts('ind')">Pulleys, Clamps &amp; Misc</button>
+      </div>
+
+      <div id="prod-grid" class="prod-grid"></div>
+    </div>
+  </section>
+
+  <!-- 6. SCROLL-SCRUBBED 4-STAGE DIE-TO-PART WORKFLOW -->
+  <section id="sec-workflow" class="sec-pad bg-slate">
+    <div class="container">
+      <div class="sec-head-row">
+        <div>
+          <div class="sec-tag">Scroll-Scrubbed Production Workflow</div>
+          <h2 class="sec-h2">From Die Mould to CNC-Machined Component</h2>
+        </div>
+        <div id="wf-badge" style="font-size:11.5px;font-weight:700;color:var(--cobalt);background:var(--white);border:1px solid var(--border);padding:8px 14px;">
+          DRAWING &amp; DIE MOULD
+        </div>
+      </div>
+
+      <div class="wf-track">
+        <div id="wf-progress-fill"></div>
+      </div>
+
+      <div class="wf-grid">
+        <div id="wf-card-0" class="wf-card active" onclick="activateWf(0)">
+          <div style="font-size:11px;font-weight:700;color:var(--cobalt);margin-bottom:6px;text-transform:uppercase;">STAGE</div>
+          <h3 style="font-family:var(--font-display);font-size:21px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:0 0 6px 0;">Drawing &amp; Die Mould</h3>
+          <p style="font-size:12.5px;color:var(--muted);margin:0;">CAD/sample review, alloy selection (ADC12 / LM6) &amp; custom aluminium die mould tooling.</p>
+        </div>
+        <div id="wf-card-1" class="wf-card" onclick="activateWf(1)">
+          <div style="font-size:11px;font-weight:700;color:var(--cobalt);margin-bottom:6px;text-transform:uppercase;">STAGE</div>
+          <h3 style="font-family:var(--font-display);font-size:21px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:0 0 6px 0;">Die Casting</h3>
+          <p style="font-size:12.5px;color:var(--muted);margin:0;">High-pressure or gravity aluminium die casting for dense, repeatable near-net-shape parts.</p>
+        </div>
+        <div id="wf-card-2" class="wf-card" onclick="activateWf(2)">
+          <div style="font-size:11px;font-weight:700;color:var(--cobalt);margin-bottom:6px;text-transform:uppercase;">STAGE</div>
+          <h3 style="font-family:var(--font-display);font-size:21px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:0 0 6px 0;">Trimming &amp; CNC Machining</h3>
+          <p style="font-size:12.5px;color:var(--muted);margin:0;">Fettling, deburring &amp; precision CNC Turning/VMC machining on critical bores and mounting faces.</p>
+        </div>
+        <div id="wf-card-3" class="wf-card" onclick="activateWf(3)">
+          <div style="font-size:11px;font-weight:700;color:var(--cobalt);margin-bottom:6px;text-transform:uppercase;">STAGE</div>
+          <h3 style="font-family:var(--font-display);font-size:21px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:0 0 6px 0;">Finish &amp; QC Dispatch</h3>
+          <p style="font-size:12.5px;color:var(--muted);margin:0;">Outsourced anodizing / powder coating / chromate conversion &amp; in-house dimensional inspection prior to dispatch.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. GALLERY -->
+  <section id="sec-gallery" class="sec-pad bg-white">
+    <div class="container">
+      <div class="sec-head-row">
+        <div>
+          <div class="sec-tag">Component Plates</div>
+          <h2 class="sec-h2">Die-Cast &amp; Machined Aluminium Gallery</h2>
+        </div>
+        <p style="font-size:13px;color:var(--muted);max-width:380px;margin:0;">Click any plate to inspect component details in the lightbox modal.</p>
+      </div>
+      <div id="dc-gallery" class="gallery-grid-4"></div>
+    </div>
+  </section>
+
+  <!-- 8. CTA & FOOTER -->
+  <section id="sec-cta" class="sec-pad bg-slate drafting-grid">
+    <div class="container">
+      <div class="cta-architectural">
+        <div class="cta-grid">
+          <div>
+            <div style="font-size:11.5px;font-weight:700;color:var(--cobalt);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;">
+              START YOUR DIE CASTING ENQUIRY
+            </div>
+            <h2 style="font-family:var(--font-display);font-size:clamp(32px, 4.2vw, 48px);font-weight:800;color:var(--navy);text-transform:uppercase;line-height:1.02;margin:0 0 12px 0;">
+              Request an Aluminium Die Casting Quote
+            </h2>
+            <p style="font-size:15px;color:var(--ink);margin:0;line-height:1.65;border-left:4px solid var(--cobalt);padding-left:16px;max-width:640px;">
+              Share your CAD drawings (<strong>PDF, DWG, DXF, STEP, STP, IGES</strong>) or physical sample details, alloy grade, required volume, and post-casting CNC machining scope.
+            </p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <a href="contact.html" class="btn-cobalt" style="width:100%;padding:14px 24px;font-size:16px;">Request a Quote (RFQ) &rarr;</a>
+            <a href="services.html" class="btn-outline-navy" style="width:100%;padding:13px 24px;">&larr; Back to All Services</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cols">
+        <div>
+          <a href="index.html" class="logo-lockup">
+            <span class="logo-brand-text" style="font-size:23px;">AATULYA</span>
+            <span class="logo-technova" style="font-size:9.5px;">TECHNOVA</span>
+            <span class="logo-tagline" style="font-size:7.5px;">&mdash; ENGINEERING A BRIGHTER TOMORROW &mdash;</span>
+          </a>
+          <p style="font-size:12.5px;color:var(--muted);margin:12px 0 0 0;line-height:1.6;">
+            From Raw Material to Finished Component &mdash; Complete Manufacturing Solutions as per Customer Requirements.
+          </p>
+          <div style="margin-top:14px;display:inline-flex;align-items:center;gap:10px;padding:8px 12px;background:var(--slate-50);border:1px solid var(--border);border-left:3px solid var(--cobalt);">
+            <svg width="34" height="34" style="width:34px;height:34px;" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ISO 9001:2015 Certified">
+              <circle cx="20" cy="20" r="18" fill="#041638" stroke="#009FE3" stroke-width="1.5"/>
+              <circle cx="20" cy="20" r="14" fill="none" stroke="#0066B3" stroke-width="1" stroke-dasharray="2 2"/>
+              <text x="20" y="17" text-anchor="middle" fill="#00B4F0" font-family="Plus Jakarta Sans, sans-serif" font-size="8" font-weight="800">ISO</text>
+              <text x="20" y="25" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="6.2" font-weight="700">9001:2015</text>
+              <path d="M14 29 L18 32 L26 26" stroke="#00B4F0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+            <div style="line-height:1.25;">
+              <div style="font-size:11.5px;font-weight:700;color:var(--navy);letter-spacing:0.04em;">ISO 9001:2015 CERTIFIED</div>
+              <div style="font-size:10px;color:var(--muted);">Quality Management System</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Die Casting</div>
+          <ul class="footer-links">
+            <li><a href="#sec-explorer" onclick="pickDcProc(0)">Aluminium Pressure Die Casting</a></li>
+            <li><a href="#sec-explorer" onclick="pickDcProc(1)">Gravity Die Casting</a></li>
+            <li><a href="#sec-explorer" onclick="pickDcProc(2)">Aluminium Die Mould Tooling</a></li>
+            <li><a href="#sec-products">Motor Bodies &amp; Enclosures</a></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Navigation</div>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="cnc-machining.html">CNC Machining</a></li>
+            <li><a href="forging.html">Forging</a></li>
+            <li><a href="al-pressure-die-casting.html" style="color:var(--cobalt);font-weight:700;">Al Pressure Die Casting</a></li>
+            <li><a href="quality.html">Quality &amp; Inspection</a></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Contact &amp; RFQ</div>
+          <p style="font-size:12.5px;color:var(--muted);margin:10px 0 6px 0;">Email: <a href="mailto:sales@aatulyatechnova.com" style="color:var(--cobalt);font-weight:600;">sales@aatulyatechnova.com</a></p>
+          <p style="font-size:12.5px;color:var(--muted);margin:0 0 14px 0;">Domain: aatulyatechnova.com</p>
+          <a href="contact.html" class="btn-cobalt" style="padding:8px 16px;font-size:13px;">Request a Quote</a>
+        </div>
+      </div>
+      <div style="margin-top:32px;padding-top:20px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:11.5px;color:var(--muted);">
+        <div>&copy; 2026 Aatulya Technova. All rights reserved.</div>
+        <div>All grades, capacities, treatments, and certifications are subject to customer specification and order confirmation. Only surface treatment and heat treatment are outsourced.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="dc-modal" class="lightbox-overlay" onclick="if(event.target===this) closeDcModal()">
+    <div class="lightbox-dialog">
+      <div style="background:var(--navy);color:var(--white);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;">
+        <span id="dcm-code" style="font-size:11.5px;font-weight:700;color:var(--cyan);">AL DIE CASTING</span>
+        <button type="button" onclick="closeDcModal()" style="background:none;border:none;color:var(--white);font-size:12px;font-weight:700;cursor:pointer;">CLOSE [X]</button>
+      </div>
+      <div style="padding:22px;">
+        <div class="img-16-10" style="border:1px solid var(--border);margin-bottom:16px;">
+          <img id="dcm-img" src="" alt="Aluminium Die Casting" />
+        </div>
+        <h3 id="dcm-title" style="font-family:var(--font-display);font-size:26px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:0 0 6px 0;"></h3>
+        <p id="dcm-desc" style="font-size:13.5px;color:var(--muted);margin:0 0 18px 0;line-height:1.6;"></p>
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" onclick="closeDcModal()" class="btn-outline-navy" style="padding:8px 16px;font-size:13px;">Close</button>
+          <a href="contact.html" onclick="closeDcModal()" class="btn-cobalt" style="padding:8px 18px;font-size:13px;">Request Quote &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleMobileNav() {
+      var el = document.getElementById('mobile-nav');
+      if (el) el.classList.toggle('open');
+    }
+
+    var dcProcs = [
+      {
+        tag: 'PRESSURE DIE CAST', name: 'Aluminium Pressure Die Casting',
+        spec: 'High-Volume, Thin-Wall, Precision Castings',
+        img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80',
+        desc: 'Pressure die casting for motor bodies, endseal covers, terminal boxes, FLP junction boxes, LED light housings, and industrial brackets with consistent dimensional accuracy.',
+        parts: '63/71/80 Frame Motor Bodies, Endseal Covers, Terminal Boxes, LED Housings',
+        alloys: 'ADC12, LM6 & customer-specified aluminium alloys'
+      },
+      {
+        tag: 'GRAVITY DIE CAST', name: 'Gravity Die Casting',
+        spec: 'Dense, Heavy-Section Aluminium Parts',
+        img: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=900&q=80',
+        desc: 'Gravity die casting suited for heavier-walled industrial housings, bell housings, pump covers, flanges, and impellers requiring sound internal metallurgical structure.',
+        parts: 'Bell Housings, Flanges, Pump Covers, Impellers, Gear Boxes',
+        alloys: 'LM6, ADC12 & wrought/cast aluminium grades as specified'
+      },
+      {
+        tag: 'DIE MOULD & CNC', name: 'Aluminium Die Mould & Finish CNC',
+        spec: 'Custom Tooling + Integrated Machining',
+        img: 'https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=900&q=80',
+        desc: 'Custom die mould development alongside precision CNC machining of aluminium die-cast parts to deliver ready-to-assemble components per drawing tolerances.',
+        parts: 'Custom Die Moulds, CNC-Machined Motor Frames & Precision Flanges',
+        alloys: 'Tool Steels (H13 / P20) for Dies; Al Alloys for Castings'
+      }
+    ];
+
+    var activeDcIdx = 0;
+
+    function buildDcProcs() {
+      var rail = document.getElementById('dc-rail');
+      if (!rail) return;
+      rail.innerHTML = dcProcs.map(function (p, i) {
+        var act = i === activeDcIdx;
+        return '<button type="button" class="proc-btn ' + (act ? 'active' : '') + '" onclick="pickDcProc(' + i + ')">' +
+          '<div style="display:flex;justify-content:space-between;font-size:10.5px;">' +
+            '<span style="color:' + (act ? 'var(--cyan)' : 'var(--cobalt)') + ';font-weight:700;">' + p.tag + '</span>' +
+            '<span style="opacity:0.8;">CAPABILITY</span>' +
+          '</div>' +
+          '<div style="font-family:var(--font-display);font-size:21px;font-weight:700;text-transform:uppercase;margin-top:2px;">' + p.name + '</div>' +
+          '<div style="font-size:11.5px;opacity:0.85;margin-top:2px;">' + p.spec + '</div>' +
+        '</button>';
+      }).join('');
+      renderDcPanel(activeDcIdx);
+    }
+
+    function pickDcProc(idx) {
+      activeDcIdx = idx;
+      buildDcProcs();
+    }
+
+    function renderDcPanel(idx) {
+      var p = dcProcs[idx];
+      var panel = document.getElementById('dc-panel');
+      if (!p || !panel) return;
+      var fb = 'https://placehold.co/800x500/F4F7FA/041638?text=' + encodeURIComponent(p.name);
+      panel.innerHTML =
+        '<div class="fig-plate" style="margin-bottom:18px;">' +
+          '<div class="fig-plate-bar"><span>' + p.name.toUpperCase() + '</span><span>' + p.tag + '</span></div>' +
+          '<div class="img-16-10"><img src="' + p.img + '" data-fallback="' + fb + '" onerror="this.onerror=null;this.src=this.dataset.fallback;" alt="' + p.name + '" /></div>' +
+        '</div>' +
+        '<h3 style="font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:0 0 6px 0;">' + p.name + '</h3>' +
+        '<div style="font-size:13px;font-weight:700;color:var(--cobalt);margin-bottom:10px;">' + p.spec + '</div>' +
+        '<p style="font-size:14px;color:var(--ink);margin:0;line-height:1.6;">' + p.desc + '</p>' +
+        '<div class="spec-grid-2">' +
+          '<div class="spec-box"><div class="spec-box-lbl">Representative Components</div><div style="font-size:12.5px;color:var(--navy);font-weight:600;">' + p.parts + '</div></div>' +
+          '<div class="spec-box"><div class="spec-box-lbl">Alloys &amp; Tooling</div><div style="font-size:12.5px;color:var(--muted);font-weight:500;">' + p.alloys + '</div></div>' +
+        '</div>';
+    }
+
+    var dcProducts = [
+      { name: '63 / 71 / 80 Frame Motor Body', cat: 'motor', tag: 'Motor' },
+      { name: 'Vertical Motor Body (71 / 80)', cat: 'motor', tag: 'Motor' },
+      { name: 'Foot Mount Motor Body (71 / 80)', cat: 'motor', tag: 'Motor' },
+      { name: '71 / 80 Frame Endseal Cover', cat: 'motor', tag: 'Motor' },
+      { name: '71 / 80 Frame Flange', cat: 'motor', tag: 'Motor' },
+      { name: '2 HP / 3 HP / 5 HP Bell Housing', cat: 'motor', tag: 'Motor' },
+      { name: '71 / 80 Frame Terminal Box', cat: 'flp', tag: 'Box' },
+      { name: 'Special Type Terminal Box & Cover', cat: 'flp', tag: 'Box' },
+      { name: 'FLP Junction Box (100 Dia)', cat: 'flp', tag: 'FLP' },
+      { name: 'Control Station & 3-Entry Box', cat: 'flp', tag: 'Box' },
+      { name: 'Brake Motor Terminal Box & Cover', cat: 'flp', tag: 'Box' },
+      { name: 'LED Panel Light & FLP LED Housing', cat: 'fan', tag: 'LED' },
+      { name: '12" / 16" Fan Body & 24" Axial Fan', cat: 'fan', tag: 'Fan' },
+      { name: 'Pump Front & Back Cover (71 Frame)', cat: 'fan', tag: 'Pump' },
+      { name: 'Big Impeller & Cooler Motor Covers', cat: 'fan', tag: 'Fan' },
+      { name: 'FLP Fan Front & Back Cover', cat: 'fan', tag: 'FLP' },
+      { name: 'Dia 125 & Flat Belt Pulley', cat: 'ind', tag: 'Pulley' },
+      { name: 'Oil Mill Gear Box & Brackets', cat: 'ind', tag: 'Misc' },
+      { name: 'Textile Carrier & Clip Body', cat: 'ind', tag: 'Textile' },
+      { name: 'Door Handle, Clamps & Drum Covers', cat: 'ind', tag: 'Misc' }
+    ];
+
+    function filterProducts(cat) {
+      ['all', 'motor', 'flp', 'fan', 'ind'].forEach(function (k) {
+        var el = document.getElementById('fp-' + k);
+        if (el) el.classList.toggle('active', k === cat);
+      });
+      var grid = document.getElementById('prod-grid');
+      if (!grid) return;
+      var list = dcProducts.filter(function (p) { return cat === 'all' || p.cat === cat; });
+      grid.innerHTML = list.map(function (p) {
+        return '<div class="prod-item">' + p.name + '<span>' + p.tag + '</span></div>';
+      }).join('');
+    }
+
+    var wfLabels = [
+      'DRAWING & DIE MOULD',
+      'DIE CASTING',
+      'TRIMMING & CNC MACHINING',
+      'FINISH & QC DISPATCH'
+    ];
+
+    function activateWf(idx) {
+      var fill = document.getElementById('wf-progress-fill');
+      var badge = document.getElementById('wf-badge');
+      if (fill) fill.style.width = ((idx + 1) * 25) + '%';
+      if (badge) badge.textContent = wfLabels[idx];
+      for (var i = 0; i < 4; i++) {
+        var c = document.getElementById('wf-card-' + i);
+        if (c) c.classList.toggle('active', i === idx);
+      }
+    }
+
+    var dcGallery = [
+      { tag: 'MOTOR BODY', title: 'Al Die-Cast Motor Housings', img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80', desc: '63, 71 & 80 frame motor bodies, foot mounts, flanges & endseal covers.' },
+      { tag: 'BOXES / FLP', title: 'Terminal & FLP Junction Boxes', img: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80', desc: 'Flameproof junction boxes, control stations & terminal covers.' },
+      { tag: 'FINISH CNC', title: 'CNC-Machined Castings', img: 'https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=800&q=80', desc: 'Post-casting CNC Turning & VMC machining for precision tolerances.' },
+      { tag: 'QUALITY / QC', title: 'Dimensional Inspection', img: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=80', desc: 'Calipers, micrometers, bore gauges & in-house CMM verification.' }
+    ];
+
+    function buildDcGallery() {
+      var grid = document.getElementById('dc-gallery');
+      if (!grid) return;
+      grid.innerHTML = dcGallery.map(function (g, i) {
+        var fb = 'https://placehold.co/640x400/F4F7FA/041638?text=' + encodeURIComponent(g.tag);
+        return '<article class="gal-card" onclick="openDcModal(' + i + ')">' +
+          '<div class="fig-plate" style="border:none;border-bottom:1px solid var(--border);">' +
+            '<div class="fig-plate-bar"><span>AL DIE CASTING</span><span>' + g.tag + '</span></div>' +
+            '<div class="img-16-10"><img src="' + g.img + '" data-fallback="' + fb + '" onerror="this.onerror=null;this.src=this.dataset.fallback;" alt="' + g.title + '" /></div>' +
+          '</div>' +
+          '<div style="padding:14px;">' +
+            '<div style="font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--navy);text-transform:uppercase;margin-bottom:4px;">' + g.title + '</div>' +
+            '<div style="font-size:12px;color:var(--muted);">' + g.desc + '</div>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+    }
+
+    function openDcModal(idx) {
+      var g = dcGallery[idx];
+      if (!g) return;
+      document.getElementById('dcm-code').textContent = 'AL DIE CASTING // ' + g.tag;
+      document.getElementById('dcm-img').src = g.img;
+      document.getElementById('dcm-title').textContent = g.title;
+      document.getElementById('dcm-desc').textContent = g.desc;
+      document.getElementById('dc-modal').classList.add('open');
+    }
+
+    function closeDcModal() {
+      document.getElementById('dc-modal').classList.remove('open');
+    }
+
+    buildDcProcs();
+    filterProducts('all');
+    buildDcGallery();
+
+    (function initScroll() {
+      var fillEl = document.getElementById('scroll-progress-fill');
+
+      function onScroll() {
+        var top = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var maxScroll = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        var ratio = maxScroll > 0 ? Math.min(1, Math.max(0.03, top / maxScroll)) : 0.04;
+        if (fillEl) fillEl.style.transform = 'scaleX(' + ratio + ')';
+
+        var wfSec = document.getElementById('sec-workflow');
+        if (wfSec) {
+          var r = wfSec.getBoundingClientRect();
+          var vh = window.innerHeight || 800;
+          if (r.top < vh * 0.8 && r.bottom > vh * 0.2) {
+            var prog = Math.min(0.99, Math.max(0, (vh * 0.7 - r.top) / Math.max(1, r.height + vh * 0.1)));
+            activateWf(Math.min(3, Math.floor(prog * 4)));
+          }
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+</body>
+</html>

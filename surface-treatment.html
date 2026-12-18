@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Surface Treatment &amp; Finishing | Aatulya Technova — Blackodize, Anodize, EP, Pickling &amp; HDG</title>
+  <meta name="description" content="Surface Treatment & Finishing services at Aatulya Technova (aatulyatechnova.com): Blackodize (Black Oxide), Anodizing (Natural, Colour, Hard Type III), Electropolishing (EP), Pickling & Passivation, Hot Dip Galvanizing (HDG), plating, coatings, blasting, and heat treatment." />
+
+  <!-- Industrial Typography with Clean System Fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       1. DESIGN SYSTEM & STRICT LIGHT-THEME INDUSTRIAL PALETTE
+       ===================================================================== */
+    :root {
+      --navy: #041638;
+      --cobalt: #0066B3;
+      --cyan: #009FE3;
+      --emerald: #047857;
+      --amber: #B45309;
+      --white: #FFFFFF;
+      --slate-50: #F4F7FA;
+      --slate-100: #E9EEF4;
+      --border: #D8DEE6;
+      --ink: #1E293B;
+      --muted: #475569;
+      --font-display: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --max-w: 1360px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background-color: var(--white); color: var(--ink); }
+    body {
+      margin: 0; padding: 0;
+      background-color: var(--white); color: var(--ink);
+      font-family: var(--font-sans); line-height: 1.55;
+      overflow-x: hidden; -webkit-font-smoothing: antialiased;
+    }
+
+    section, header, footer, article, aside, div, img, svg { opacity: 1; }
+    svg { max-width: 100%; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+
+    .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 20px; }
+    @media (min-width: 768px) { .container { padding: 0 32px; } }
+
+    .drafting-grid {
+      background-image:
+        linear-gradient(to right, rgba(4, 22, 56, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(4, 22, 56, 0.032) 1px, transparent 1px);
+      background-size: 42px 42px;
+    }
+
+    /* Unified 16:10 Engineering Figure Plates */
+    .fig-plate { background-color: var(--white); border: 1px solid var(--border); display: flex; flex-direction: column; }
+    .fig-plate-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 11px; background-color: var(--slate-50); border-bottom: 1px solid var(--border);
+      font-size: 10.5px; font-weight: 700;
+      letter-spacing: 0.05em; color: var(--navy); text-transform: uppercase;
+    }
+    .fig-plate-bar span:last-child { color: var(--cobalt); }
+    .img-16-10 { position: relative; width: 100%; aspect-ratio: 16 / 10; background-color: var(--slate-100); overflow: hidden; }
+    .img-16-10 img { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.03) saturate(0.95); transition: transform 0.35s ease; }
+    .fig-plate:hover .img-16-10 img { transform: scale(1.025); }
+
+    /* Top Utility Bar & Sticky Header */
+    .top-utility { background-color: var(--slate-50); border-bottom: 1px solid var(--border); font-size: 12px; color: var(--ink); }
+    .top-utility-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 0; }
+    .utility-group { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+    .site-header { position: sticky; top: 0; z-index: 60; background-color: rgba(255, 255, 255, 0.98); border-bottom: 1px solid var(--border); }
+    .scroll-progress-bar { width: 100%; height: 3px; background-color: var(--slate-100); overflow: hidden; }
+    #scroll-progress-fill {
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--cobalt) 55%, var(--cyan) 100%);
+      transform-origin: left center; transform: scaleX(0.04); transition: transform 0.08s linear;
+    }
+    .header-main { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 8px 0; }
+    .logo-lockup { display: inline-flex; flex-direction: column; line-height: 1; flex-shrink: 0; }
+    .logo-brand-text { font-family: var(--font-display); font-size: 26px; font-weight: 800; letter-spacing: 0.05em; color: var(--navy); text-transform: uppercase; line-height: 0.96; }
+    .logo-technova { font-family: var(--font-sans); font-size: 10.5px; font-weight: 700; letter-spacing: 0.36em; color: var(--cobalt); text-transform: uppercase; margin-top: 3px; }
+    .logo-tagline { font-size: 8.5px; font-weight: 700; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; margin-top: 4px; }
+
+    .nav-links { display: none; align-items: center; gap: 18px; font-size: 13px; font-weight: 600; color: var(--navy); }
+    @media (min-width: 1180px) { .nav-links { display: flex; } }
+    .nav-links a { padding: 6px 0; border-bottom: 2px solid transparent; transition: color 0.15s ease, border-color 0.15s ease; }
+    .nav-links a:hover, .nav-links a.active { color: var(--cobalt); border-bottom-color: var(--cobalt); }
+
+    .header-right { display: flex; align-items: center; gap: 10px; }
+
+    .btn-cobalt {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background-color: var(--cobalt); color: var(--white);
+      font-family: var(--font-display); font-size: 15px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em; padding: 11px 22px;
+      border: 1px solid var(--cobalt); cursor: pointer; transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-cobalt:hover { background-color: var(--navy); border-color: var(--navy); }
+
+    .btn-outline-navy {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background-color: var(--white); color: var(--navy);
+      font-family: var(--font-display); font-size: 15px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em; padding: 11px 22px;
+      border: 1px solid var(--navy); cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-outline-navy:hover { background-color: var(--navy); color: var(--white); }
+
+    .mobile-toggle { display: inline-flex; align-items: center; justify-content: center; padding: 8px 10px; background-color: var(--white); border: 1px solid var(--border); color: var(--navy); cursor: pointer; }
+    @media (min-width: 1180px) { .mobile-toggle { display: none; } }
+    .mobile-nav { display: none; background-color: var(--white); border-top: 1px solid var(--border); padding: 10px 20px 18px; }
+    .mobile-nav.open { display: block; }
+    .mobile-nav a { display: block; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 14px; font-weight: 600; color: var(--navy); }
+
+    /* Breadcrumb, Hero & 5-Column Core Treatments Strip */
+    .breadcrumb-strip { background-color: var(--slate-50); border-bottom: 1px solid var(--border); padding: 10px 0; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+    .breadcrumb-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+
+    .hero-wrap { background-color: var(--white); border-bottom: 1px solid var(--border); }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 36px; padding: 42px 0 48px; align-items: center; }
+    @media (min-width: 1024px) { .hero-grid { grid-template-columns: 6.5fr 5.5fr; gap: 44px; padding: 56px 0 60px; } }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 9px; padding: 6px 12px;
+      background-color: #E0F2FE; border: 1px solid #BAE6FD;
+      font-size: 11px; font-weight: 700;
+      color: var(--cobalt); text-transform: uppercase; letter-spacing: 0.09em;
+    }
+    .hero-h1 { font-family: var(--font-display); font-size: clamp(36px, 4.8vw, 60px); font-weight: 800; color: var(--navy); text-transform: uppercase; line-height: 1.02; margin: 16px 0; }
+    .hero-h1 span { color: var(--cobalt); }
+    .hero-sub { font-size: 15px; color: var(--ink); font-weight: 500; line-height: 1.65; border-left: 4px solid var(--cobalt); padding-left: 16px; margin: 0 0 24px 0; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+    .summary-strip { background-color: var(--slate-50); border-top: 1px solid var(--border); }
+    .summary-grid-5 { display: grid; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .summary-grid-5 { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .summary-grid-5 { grid-template-columns: repeat(5, 1fr); } }
+    .sum-box { padding: 18px 14px; border-bottom: 1px solid var(--border); }
+    @media (min-width: 1024px) {
+      .sum-box { border-bottom: none; border-right: 1px solid var(--border); }
+      .sum-box:first-child { padding-left: 0; }
+      .sum-box:last-child { border-right: none; padding-right: 0; }
+    }
+    .sum-kicker { font-size: 10.5px; font-weight: 700; color: var(--cobalt); text-transform: uppercase; letter-spacing: 0.04em; }
+    .sum-val { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--navy); line-height: 1.15; margin-top: 3px; }
+
+    /* Sections */
+    .sec-pad { padding: 64px 0; border-bottom: 1px solid var(--border); }
+    @media (min-width: 1024px) { .sec-pad { padding: 80px 0; } }
+    .bg-white { background-color: var(--white); }
+    .bg-slate { background-color: var(--slate-50); }
+    .sec-head { padding-bottom: 22px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+    .sec-head-row { display: flex; flex-direction: column; gap: 16px; padding-bottom: 22px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+    @media (min-width: 1024px) { .sec-head-row { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
+    .sec-tag { font-size: 12px; font-weight: 700; color: var(--cobalt); text-transform: uppercase; letter-spacing: 0.1em; }
+    .sec-h2 { font-family: var(--font-display); font-size: clamp(30px, 4vw, 46px); font-weight: 700; color: var(--navy); text-transform: uppercase; line-height: 1.04; margin: 6px 0 0 0; }
+    .sec-intro { font-size: 14.5px; color: var(--muted); max-width: 780px; margin: 10px 0 0 0; }
+
+    .partner-notice {
+      padding: 15px 18px; background-color: var(--white);
+      border: 1px solid var(--border); border-left: 4px solid var(--cobalt);
+      font-size: 13px; color: var(--ink); line-height: 1.6; margin-bottom: 24px;
+    }
+
+    /* Interactive 5-Treatment Explorer (Blackodize, Anodize, EP, Pickling, HDG) */
+    .proc-layout { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
+    @media (min-width: 1024px) { .proc-layout { grid-template-columns: 4fr 8fr; } }
+    .proc-rail { background-color: var(--white); border: 1px solid var(--border); }
+    .proc-btn {
+      width: 100%; text-align: left; padding: 15px 18px; background-color: var(--white);
+      color: var(--navy); border: none; border-bottom: 1px solid var(--border); cursor: pointer; display: block;
+      transition: background-color 0.15s ease;
+    }
+    .proc-btn:last-child { border-bottom: none; }
+    .proc-btn:hover { background-color: var(--slate-100); }
+    .proc-btn.active { background-color: var(--navy); color: var(--white); }
+    .proc-panel { background-color: var(--white); border: 1px solid var(--border); padding: 24px; }
+    @media (min-width: 640px) { .proc-panel { padding: 30px; } }
+    .spec-grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 16px; }
+    @media (min-width: 640px) { .spec-grid-2 { grid-template-columns: repeat(2, 1fr); } }
+    .spec-box { padding: 14px; background-color: var(--slate-50); border: 1px solid var(--border); }
+    .spec-box-lbl { font-size: 10.5px; font-weight: 700; color: var(--cobalt); text-transform: uppercase; margin-bottom: 4px; letter-spacing: 0.04em; }
+
+    /* Substrate Compatibility Checker */
+    .compat-box { background-color: var(--white); border: 1px solid var(--border); border-top: 4px solid var(--cobalt); padding: 26px; }
+    .compat-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .c-pill {
+      padding: 8px 15px; font-size: 11.5px; font-weight: 700;
+      text-transform: uppercase; background-color: var(--slate-50); color: var(--navy);
+      border: 1px solid var(--border); cursor: pointer;
+    }
+    .c-pill.active { background-color: var(--navy); border-color: var(--navy); color: var(--white); }
+    .compat-result-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 768px) { .compat-result-grid { grid-template-columns: repeat(2, 1fr); } }
+    .compat-card { padding: 16px; border: 1px solid var(--border); background-color: var(--slate-50); }
+    .compat-card.ok { border-left: 4px solid var(--emerald); background-color: #ECFDF5; border-color: #A7F3D0; }
+    .compat-card.warn { border-left: 4px solid var(--amber); background-color: #FFFBEB; border-color: #FDE68A; }
+
+    /* Complete 8-Category Machining & Fabrication Comparison */
+    .mode-switch { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--navy); background-color: var(--white); }
+    .mode-btn { padding: 10px 18px; font-family: var(--font-display); font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; background-color: var(--white); color: var(--navy); border: none; cursor: pointer; }
+    .mode-btn.active { background-color: var(--navy); color: var(--white); }
+    .treat-grid-8 { display: grid; grid-template-columns: 1fr; background-color: var(--white); border-top: 1px solid var(--border); border-left: 1px solid var(--border); margin-top: 18px; }
+    @media (min-width: 768px) { .treat-grid-8 { grid-template-columns: repeat(2, 1fr); } }
+    .treat-cell { padding: 20px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .fab-treat-cols { display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: 18px; }
+    @media (min-width: 1024px) { .fab-treat-cols { grid-template-columns: repeat(2, 1fr); } }
+    .treat-box { background-color: var(--white); border: 1px solid var(--border); }
+    .treat-box-head { padding: 13px 18px; font-family: var(--font-display); font-size: 18px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--white); }
+    .treat-row { padding: 12px 18px; border-bottom: 1px solid var(--border); font-size: 12.5px; }
+    .treat-row:last-child { border-bottom: none; }
+
+    /* Scroll-Scrubbed 4-Stage Finishing Workflow */
+    .wf-track { width: 100%; height: 5px; background-color: var(--slate-100); border: 1px solid var(--border); margin-bottom: 22px; overflow: hidden; }
+    #wf-progress-fill { width: 25%; height: 100%; background: linear-gradient(90deg, var(--navy), var(--cobalt), var(--cyan)); transition: width 0.25s ease-out; }
+    .wf-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 640px) { .wf-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .wf-grid { grid-template-columns: repeat(4, 1fr); } }
+    .wf-card { background-color: var(--white); border: 1px solid var(--border); padding: 22px; cursor: pointer; transition: border-color 0.2s ease, transform 0.2s ease; }
+    .wf-card.active { border-color: var(--cobalt); border-top: 3px solid var(--cobalt); transform: translateY(-2px); }
+
+    /* Gallery */
+    .gallery-grid-4 { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 640px) { .gallery-grid-4 { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .gallery-grid-4 { grid-template-columns: repeat(4, 1fr); } }
+    .gal-card { background-color: var(--white); border: 1px solid var(--border); cursor: pointer; transition: border-color 0.2s ease, transform 0.2s ease; }
+    .gal-card:hover { border-color: var(--cobalt); transform: translateY(-2px); }
+
+    /* CTA & Footer */
+    .cta-architectural { background-color: var(--white); border: 1px solid var(--border); border-top: 4px solid var(--cobalt); padding: 40px 28px; }
+    @media (min-width: 768px) { .cta-architectural { padding: 52px 44px; } }
+    .cta-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; }
+    @media (min-width: 1024px) { .cta-grid { grid-template-columns: 7.5fr 4.5fr; gap: 44px; } }
+
+    .site-footer { background-color: var(--white); border-top: 1px solid var(--border); padding: 48px 0 36px; }
+    .footer-cols { display: grid; grid-template-columns: 1fr; gap: 32px; }
+    @media (min-width: 768px) { .footer-cols { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .footer-cols { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }
+    .footer-links { list-style: none; margin: 10px 0 0 0; padding: 0; font-size: 12.5px; color: var(--muted); }
+    .footer-links li { margin-bottom: 7px; }
+    .footer-links a:hover { color: var(--cobalt); }
+
+    /* Lightbox */
+    .lightbox-overlay { display: none; position: fixed; inset: 0; z-index: 100; background-color: rgba(4, 22, 56, 0.65); align-items: center; justify-content: center; padding: 16px; }
+    .lightbox-overlay.open { display: flex; }
+    .lightbox-dialog { background-color: var(--white); border: 1px solid var(--border); max-width: 560px; width: 100%; box-shadow: 0 20px 44px rgba(4, 22, 56, 0.22); }
+  </style>
+</head>
+<body>
+
+  <!-- 1. TOP UTILITY BAR -->
+  <div class="top-utility">
+    <div class="container top-utility-inner">
+      <div class="utility-group">
+        <a href="mailto:sales@aatulyatechnova.com" style="font-weight:600;color:var(--navy);">sales@aatulyatechnova.com</a>
+        <span style="color:var(--border);">|</span>
+        <span style="font-size:11.5px;font-weight:600;color:var(--muted);">aatulyatechnova.com</span>
+      </div>
+      <div class="utility-group">
+        <span style="color:var(--muted);font-size:11.5px;">From Raw Material to Finished Component &bull; Complete Manufacturing Solutions</span>
+        <span style="color:var(--border);">|</span>
+        <a href="contact.html" style="font-size:11.5px;font-weight:700;color:var(--cobalt);text-transform:uppercase;">Request a Quote &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. STICKY HEADER -->
+  <header class="site-header">
+    <div class="scroll-progress-bar">
+      <div id="scroll-progress-fill"></div>
+    </div>
+    <div class="container header-main">
+      <a href="index.html" class="logo-lockup" aria-label="Aatulya Technova Home">
+        <span class="logo-brand-text">AATULYA</span>
+        <span class="logo-technova">TECHNOVA</span>
+        <span class="logo-tagline">&mdash; ENGINEERING A BRIGHTER TOMORROW &mdash;</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="services.html" class="active">Services</a>
+        <a href="facilities.html">Manufacturing Facilities</a>
+        <a href="industries.html">Industries We Serve</a>
+        <a href="quality.html">Quality</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+      <div class="header-right">
+        <a href="contact.html" class="btn-cobalt">Request a Quote</a>
+        <button type="button" class="mobile-toggle" onclick="toggleMobileNav()" aria-label="Toggle Navigation">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-nav" class="mobile-nav">
+      <a href="index.html" onclick="toggleMobileNav()">Home</a>
+      <a href="services.html" onclick="toggleMobileNav()" style="color:var(--cobalt);">Services</a>
+      <a href="facilities.html" onclick="toggleMobileNav()">Manufacturing Facilities</a>
+      <a href="industries.html" onclick="toggleMobileNav()">Industries We Serve</a>
+      <a href="quality.html" onclick="toggleMobileNav()">Quality</a>
+      <a href="contact.html" onclick="toggleMobileNav()" style="color:var(--cobalt);border-bottom:none;">Contact Us</a>
+    </div>
+  </header>
+
+  <!-- 3. BREADCRUMB, HERO & 5-COLUMN CORE FINISHES STRIP -->
+  <div class="breadcrumb-strip">
+    <div class="container breadcrumb-inner">
+      <div>
+        <a href="index.html" style="color:var(--cobalt);font-weight:700;">HOME</a>
+        <span style="margin:0 8px;">/</span>
+        <a href="services.html" style="color:var(--cobalt);font-weight:700;">SERVICES</a>
+        <span style="margin:0 8px;">/</span>
+        <span style="color:var(--navy);font-weight:700;">SURFACE TREATMENT</span>
+      </div>
+      <div>BLACKODIZE &bull; ANODIZE &bull; EP &bull; PICKLING &bull; HDG &bull; HEAT TREATMENT</div>
+    </div>
+  </div>
+
+  <section id="sec-hero" class="hero-wrap drafting-grid">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">
+          <span style="width:7px;height:7px;background-color:var(--cyan);display:inline-block;"></span>
+          <span>SERVICE DETAIL &bull; SURFACE TREATMENT</span>
+        </div>
+        <h1 class="hero-h1">
+          Industrial <span>Surface Treatment</span>, Coating &amp; Heat Treatment
+        </h1>
+        <p class="hero-sub">
+          Substrate-matched finishing &mdash; spotlighting our 5 core requested treatments (<strong>Blackodize</strong>, <strong>Anodize</strong>, <strong>EP / Electropolishing</strong>, <strong>Pickling</strong> &amp; <strong>HDG</strong>) alongside our full 8-category plating, coating, blasting, and heat-treatment menu.
+        </p>
+        <div class="hero-actions">
+          <a href="#sec-explorer" class="btn-cobalt">Explore Core 5 Treatments &rarr;</a>
+          <a href="#sec-compat" class="btn-outline-navy">Check Substrate Compatibility</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="fig-plate">
+          <div class="fig-plate-bar">
+            <span>FINISHED &amp; COATED COMPONENTS</span>
+            <span>OUTSOURCED FINISHING</span>
+          </div>
+          <div class="img-16-10">
+            <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1000&q=80" onerror="this.src='https://placehold.co/800x500/F4F7FA/041638?text=Surface+Treatment'" alt="Surface Treatment and Finishing" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="summary-strip">
+      <div class="container">
+        <div class="summary-grid-5">
+          <div class="sum-box">
+            <div class="sum-kicker">Carbon Steel</div>
+            <div class="sum-val">Blackodize</div>
+          </div>
+          <div class="sum-box">
+            <div class="sum-kicker">Aluminium</div>
+            <div class="sum-val">Anodize</div>
+          </div>
+          <div class="sum-box">
+            <div class="sum-kicker">Stainless Steel</div>
+            <div class="sum-val">EP (Electropolish)</div>
+          </div>
+          <div class="sum-box">
+            <div class="sum-kicker">Stainless Steel</div>
+            <div class="sum-val">Pickling</div>
+          </div>
+          <div class="sum-box">
+            <div class="sum-kicker">Structural Steel</div>
+            <div class="sum-val">HDG</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. INTERACTIVE CORE 5 TREATMENTS EXPLORER -->
+  <section id="sec-explorer" class="sec-pad bg-slate">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-tag">Featured Surface Treatments</div>
+        <h2 class="sec-h2">Blackodize, Anodize, EP, Pickling &amp; HDG</h2>
+        <p class="sec-intro">
+          Select any of the five primary surface treatments to inspect base substrate suitability, typical applications, coating characteristics, and finish notes.
+        </p>
+      </div>
+
+      <div class="partner-notice">
+        <strong>Outsourced Finishing Scope:</strong> Only surface treatment and heat treatment are outsourced through qualified finishing partners. Actual suitability depends on base material, alloy, component geometry, dimensional tolerances, and customer specification.
+      </div>
+
+      <div class="proc-layout">
+        <div id="st-rail" class="proc-rail"></div>
+        <div id="st-panel" class="proc-panel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. INTERACTIVE SUBSTRATE COMPATIBILITY CHECKER -->
+  <section id="sec-compat" class="sec-pad bg-white">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-tag">Interactive Material-to-Finish Tool</div>
+        <h2 class="sec-h2">Substrate Compatibility Checker</h2>
+        <p class="sec-intro">
+          Select your base material below to immediately view recommended surface treatments and treatments that should <strong>not</strong> be applied as standard.
+        </p>
+      </div>
+
+      <div class="compat-box">
+        <div class="compat-pills">
+          <button type="button" class="c-pill active" id="cp-cs" onclick="selectSubstrate('cs')">Carbon / Mild Steel</button>
+          <button type="button" class="c-pill" id="cp-ss" onclick="selectSubstrate('ss')">Stainless Steel (SS)</button>
+          <button type="button" class="c-pill" id="cp-al" onclick="selectSubstrate('al')">Aluminium</button>
+        </div>
+        <div id="compat-results" class="compat-result-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FULL 8-CATEGORY MACHINING MENU VS FABRICATION (CS & SS) -->
+  <section id="sec-matrix" class="sec-pad bg-slate">
+    <div class="container">
+      <div class="sec-head-row">
+        <div>
+          <div class="sec-tag">Complete Finishing &amp; Heat-Treatment Reference</div>
+          <h2 class="sec-h2">Machining Menu (8 Categories) vs. Fabrication</h2>
+        </div>
+        <div class="mode-switch">
+          <button type="button" id="mbtn-mach" class="mode-btn active" onclick="switchTreatMatrix('mach')">Machining Menu (8)</button>
+          <button type="button" id="mbtn-fab" class="mode-btn" onclick="switchTreatMatrix('fab')">Fabrication (CS vs. SS)</button>
+        </div>
+      </div>
+
+      <div id="view-mach">
+        <div class="treat-grid-8">
+          <div class="treat-cell"><div style="font-size:11.5px;font-weight:700;color:var(--cobalt);text-transform:uppercase;letter-spacing:0.04em;">CORROSION PROTECTION &amp; PLATING</div><p style="font-size:13.5px;color:var(--ink);margin:8px 0 0 0;">Black Oxide (Blackodize); Electro Zinc Plating; Hot Dip Galvanizing (HDG); Electroless Nickel Plating (ENP); Hard Chrome Plating; Copper Plating; Silver Plating; Tin Plating; Nickel-Chrome Plating.</p></div>
+          <div class="treat-cell"><div style="font-size:11.5px;font-weight:700;color:var(--cobalt);text-transform:uppercase;letter-spacing:0.04em;">STAINLESS STEEL TREATMENT</div><p style="font-size:13.5px;color:var(--ink);margin:8px 0 0 0;">Pickling; Passivation; Electropolishing (EP); Glass Bead Blasting.</p></div>
+          <div class="treat-cell"><div style="font-size:11.5px;font-weight:700;color:var(--cobalt);text-transform:uppercase;letter-spacing:0.04em;">ALUMINIUM TREATMENT</div><p style="font-size:13.5px;color:var(--ink);margin:8px 0 0 0;">Natural Anodizing; Colour Anodizing; Hard Anodizing (Type III); Chromate Conversion Coating (Alodine / Iridite).</p></div>
+          <div class="treat-cell"><div style="font-size:11.5px;font-weight:700;color:var(--cobalt);text-transform:uppercase;letter-spacing:0.04em;">PAINTING &amp; INDUSTRIAL COATING</div><p style="font-size:13.5px;color:var(--ink);margin:8px 0 0 0;">Powder Coating; Epoxy Painting; PU Painting.</p></div>
+          <div class="treat-cell"><div style="font-size:11.5px;font-weight:700;color:var(--cobalt);text-transform:uppercase;letter-spacing:0.04em;">SURFACE PREPARATION</div><p style="font-size:13.5px;color:var(--ink);margin:8px 0 0 0;">Sand Blasting; Shot Blasting.</p></div>
+          <div class="treat-cell"><div style="font-size:11.5px;font-weight:700;color:var(--cobalt);text-transform:uppercase;letter-spacing:0.04em;">PHOSPHATE COATINGS</div><p style="font-size:13.5px;color:var(--ink);margin:8px 0 0 0;">Zinc Phosphating; Manganese Phosphating; Phosphating.</p></div>
+          <div class="treat-cell"><div style="font-size:11.5px;font-weight:700;color:var(--cobalt);text-transform:uppercase;letter-spacing:0.04em;">THERMAL SPRAY / ADVANCED COATINGS</div><p style="font-size:13.5px;color:var(--ink);margin:8px 0 0 0;">Thermal Spray Coating; HVOF Coating; Laser Cladding.</p></div>
+          <div class="treat-cell"><div style="font-size:11.5px;font-weight:700;color:var(--cobalt);text-transform:uppercase;letter-spacing:0.04em;">HEAT TREATMENT &amp; SURFACE HARDENING</div><p style="font-size:13.5px;color:var(--ink);margin:8px 0 0 0;">Induction Hardening; Case Hardening / Carburizing; Nitriding; Stress Relieving; Through Hardening.</p></div>
+        </div>
+      </div>
+
+      <div id="view-fab" style="display:none;">
+        <div style="padding:14px 16px;background:var(--white);border:1px solid var(--border);border-left:4px solid var(--amber);font-size:12.5px;color:var(--ink);">
+          <strong>Material-Specific Caution:</strong> Do not apply HDG, electro-zinc plating, black oxide or phosphating as standard stainless-steel treatments. Confirm compatibility with the treatment supplier and customer specification.
+        </div>
+        <div class="fab-treat-cols">
+          <div class="treat-box">
+            <div class="treat-box-head" style="background-color:var(--navy);">Carbon Steel Fabrication Surface Treatments</div>
+            <div class="treat-row"><strong style="color:var(--navy);display:block;">Hot Dip Galvanizing (HDG)</strong><span style="color:var(--muted);">Corrosion protection for fabricated steel structures and parts; venting requirements apply.</span></div>
+            <div class="treat-row"><strong style="color:var(--navy);display:block;">Electro Zinc Plating</strong><span style="color:var(--muted);">For suitable smaller fabricated components and brackets.</span></div>
+            <div class="treat-row"><strong style="color:var(--navy);display:block;">Black Oxide (Blackodize)</strong><span style="color:var(--muted);">Primarily for suitable machined / small steel components.</span></div>
+            <div class="treat-row"><strong style="color:var(--navy);display:block;">Zinc / Manganese Phosphating</strong><span style="color:var(--muted);">Pretreatment or functional coating for suitable steel components.</span></div>
+            <div class="treat-row"><strong style="color:var(--navy);display:block;">Powder Coating / Epoxy / PU Painting</strong><span style="color:var(--muted);">Protective and decorative finishes after blasting / surface prep.</span></div>
+            <div class="treat-row"><strong style="color:var(--navy);display:block;">Sand Blasting / Shot Blasting</strong><span style="color:var(--muted);">Scale removal and paint preparation.</span></div>
+          </div>
+          <div class="treat-box">
+            <div class="treat-box-head" style="background-color:var(--cobalt);">Stainless Steel Fabrication Surface Treatments</div>
+            <div class="treat-row"><strong style="color:var(--navy);display:block;">Pickling</strong><span style="color:var(--muted);">Removes heat tint, oxide scale and contamination after welding / fabrication.</span></div>
+            <div class="treat-row"><strong style="color:var(--navy);display:block;">Passivation</strong><span style="color:var(--muted);">Restores / enhances the passive surface condition after cleaning.</span></div>
+            <div class="treat-row"><strong style="color:var(--navy);display:block;">Electropolishing (EP)</strong><span style="color:var(--muted);">Improves surface smoothness and cleanliness for suitable SS components.</span></div>
+            <div class="treat-row"><strong style="color:var(--navy);display:block;">Glass Bead Blasting</strong><span style="color:var(--muted);">Creates a uniform matte / satin finish with suitable media.</span></div>
+            <div class="treat-row"><strong style="color:var(--navy);display:block;">Mechanical Polishing / Brushing</strong><span style="color:var(--muted);">Architectural, hygienic, and general-purpose stainless finishes.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. SCROLL-SCRUBBED 4-STAGE FINISHING WORKFLOW -->
+  <section id="sec-workflow" class="sec-pad bg-white">
+    <div class="container">
+      <div class="sec-head-row">
+        <div>
+          <div class="sec-tag">Scroll-Scrubbed Quality Workflow</div>
+          <h2 class="sec-h2">From Pre-Clean to Certified Finished Part</h2>
+        </div>
+        <div id="wf-badge" style="font-size:11.5px;font-weight:700;color:var(--cobalt);background:var(--slate-50);border:1px solid var(--border);padding:8px 14px;">
+          SUBSTRATE &amp; PREP
+        </div>
+      </div>
+
+      <div class="wf-track">
+        <div id="wf-progress-fill"></div>
+      </div>
+
+      <div class="wf-grid">
+        <div id="wf-card-0" class="wf-card active" onclick="activateWf(0)">
+          <div style="font-size:11px;font-weight:700;color:var(--cobalt);margin-bottom:6px;text-transform:uppercase;">STAGE</div>
+          <h3 style="font-family:var(--font-display);font-size:21px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:0 0 6px 0;">Substrate &amp; Prep</h3>
+          <p style="font-size:12.5px;color:var(--muted);margin:0;">Base alloy check, degreasing, sand/shot blasting, or weld-scale removal prior to coating.</p>
+        </div>
+        <div id="wf-card-1" class="wf-card" onclick="activateWf(1)">
+          <div style="font-size:11px;font-weight:700;color:var(--cobalt);margin-bottom:6px;text-transform:uppercase;">STAGE</div>
+          <h3 style="font-family:var(--font-display);font-size:21px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:0 0 6px 0;">Masking &amp; Bath Setup</h3>
+          <p style="font-size:12.5px;color:var(--muted);margin:0;">Critical threads, bores &amp; tight-tolerance faces masked per customer drawing allowance.</p>
+        </div>
+        <div id="wf-card-2" class="wf-card" onclick="activateWf(2)">
+          <div style="font-size:11px;font-weight:700;color:var(--cobalt);margin-bottom:6px;text-transform:uppercase;">STAGE</div>
+          <h3 style="font-family:var(--font-display);font-size:21px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:0 0 6px 0;">Treatment Application</h3>
+          <p style="font-size:12.5px;color:var(--muted);margin:0;">Blackodize, Anodize, EP, Pickling, HDG, plating, powder/epoxy coating, or heat treatment.</p>
+        </div>
+        <div id="wf-card-3" class="wf-card" onclick="activateWf(3)">
+          <div style="font-size:11px;font-weight:700;color:var(--cobalt);margin-bottom:6px;text-transform:uppercase;">STAGE</div>
+          <h3 style="font-family:var(--font-display);font-size:21px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:0 0 6px 0;">Inspection &amp; Certs</h3>
+          <p style="font-size:12.5px;color:var(--muted);margin:0;">Visual finish check, thickness/hardness verification where required &amp; supplier certificates.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. GALLERY -->
+  <section id="sec-gallery" class="sec-pad bg-slate">
+    <div class="container">
+      <div class="sec-head-row">
+        <div>
+          <div class="sec-tag">Finish Plates</div>
+          <h2 class="sec-h2">Surface Treatment Visual Reference</h2>
+        </div>
+        <p style="font-size:13px;color:var(--muted);max-width:380px;margin:0;">Click any plate to inspect finishing details in the lightbox modal.</p>
+      </div>
+      <div id="st-gallery" class="gallery-grid-4"></div>
+    </div>
+  </section>
+
+  <!-- 9. CTA & FOOTER -->
+  <section id="sec-cta" class="sec-pad bg-white drafting-grid">
+    <div class="container">
+      <div class="cta-architectural">
+        <div class="cta-grid">
+          <div>
+            <div style="font-size:11.5px;font-weight:700;color:var(--cobalt);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;">
+              START YOUR FINISHING ENQUIRY
+            </div>
+            <h2 style="font-family:var(--font-display);font-size:clamp(32px, 4.2vw, 48px);font-weight:800;color:var(--navy);text-transform:uppercase;line-height:1.02;margin:0 0 12px 0;">
+              Request a Surface Treatment Quote
+            </h2>
+            <p style="font-size:15px;color:var(--ink);margin:0;line-height:1.65;border-left:4px solid var(--cobalt);padding-left:16px;max-width:640px;">
+              Specify your base alloy, desired treatment (<strong>Blackodize, Anodize, EP, Pickling, HDG</strong>, or plating/HT), coating thickness, and attach your drawing (<strong>PDF, DWG, DXF, STEP, STP, IGES</strong>).
+            </p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <a href="contact.html" class="btn-cobalt" style="width:100%;padding:14px 24px;font-size:16px;">Request a Quote (RFQ) &rarr;</a>
+            <a href="services.html" class="btn-outline-navy" style="width:100%;padding:13px 24px;">&larr; Back to All Services</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cols">
+        <div>
+          <a href="index.html" class="logo-lockup">
+            <span class="logo-brand-text" style="font-size:23px;">AATULYA</span>
+            <span class="logo-technova" style="font-size:9.5px;">TECHNOVA</span>
+            <span class="logo-tagline" style="font-size:7.5px;">&mdash; ENGINEERING A BRIGHTER TOMORROW &mdash;</span>
+          </a>
+          <p style="font-size:12.5px;color:var(--muted);margin:12px 0 0 0;line-height:1.6;">
+            From Raw Material to Finished Component &mdash; Complete Manufacturing Solutions as per Customer Requirements.
+          </p>
+          <div style="margin-top:14px;display:inline-flex;align-items:center;gap:10px;padding:8px 12px;background:var(--slate-50);border:1px solid var(--border);border-left:3px solid var(--cobalt);">
+            <svg width="34" height="34" style="width:34px;height:34px;" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ISO 9001:2015 Certified">
+              <circle cx="20" cy="20" r="18" fill="#041638" stroke="#009FE3" stroke-width="1.5"/>
+              <circle cx="20" cy="20" r="14" fill="none" stroke="#0066B3" stroke-width="1" stroke-dasharray="2 2"/>
+              <text x="20" y="17" text-anchor="middle" fill="#00B4F0" font-family="Plus Jakarta Sans, sans-serif" font-size="8" font-weight="800">ISO</text>
+              <text x="20" y="25" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="6.2" font-weight="700">9001:2015</text>
+              <path d="M14 29 L18 32 L26 26" stroke="#00B4F0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+            <div style="line-height:1.25;">
+              <div style="font-size:11.5px;font-weight:700;color:var(--navy);letter-spacing:0.04em;">ISO 9001:2015 CERTIFIED</div>
+              <div style="font-size:10px;color:var(--muted);">Quality Management System</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Core Treatments</div>
+          <ul class="footer-links">
+            <li><a href="#sec-explorer" onclick="pickStProc(0)">Blackodize (Black Oxide)</a></li>
+            <li><a href="#sec-explorer" onclick="pickStProc(1)">Anodize (Natural / Colour / Hard)</a></li>
+            <li><a href="#sec-explorer" onclick="pickStProc(2)">EP (Electropolishing)</a></li>
+            <li><a href="#sec-explorer" onclick="pickStProc(3)">Pickling &amp; Passivation</a></li>
+            <li><a href="#sec-explorer" onclick="pickStProc(4)">HDG (Hot Dip Galvanizing)</a></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Navigation</div>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="cnc-machining.html">CNC Machining</a></li>
+            <li><a href="sheet-metal.html">Sheet Metal Fabrication</a></li>
+            <li><a href="surface-treatment.html" style="color:var(--cobalt);font-weight:700;">Surface Treatment</a></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Contact &amp; RFQ</div>
+          <p style="font-size:12.5px;color:var(--muted);margin:10px 0 6px 0;">Email: <a href="mailto:sales@aatulyatechnova.com" style="color:var(--cobalt);font-weight:600;">sales@aatulyatechnova.com</a></p>
+          <p style="font-size:12.5px;color:var(--muted);margin:0 0 14px 0;">Domain: aatulyatechnova.com</p>
+          <a href="contact.html" class="btn-cobalt" style="padding:8px 16px;font-size:13px;">Request a Quote</a>
+        </div>
+      </div>
+      <div style="margin-top:32px;padding-top:20px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:11.5px;color:var(--muted);">
+        <div>&copy; 2026 Aatulya Technova. All rights reserved.</div>
+        <div>All grades, capacities, treatments, and certifications are subject to customer specification and order confirmation. Only surface treatment and heat treatment are outsourced.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="st-modal" class="lightbox-overlay" onclick="if(event.target===this) closeStModal()">
+    <div class="lightbox-dialog">
+      <div style="background:var(--navy);color:var(--white);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;">
+        <span id="stm-code" style="font-size:11.5px;font-weight:700;color:var(--cyan);">SURFACE TREATMENT</span>
+        <button type="button" onclick="closeStModal()" style="background:none;border:none;color:var(--white);font-size:12px;font-weight:700;cursor:pointer;">CLOSE [X]</button>
+      </div>
+      <div style="padding:22px;">
+        <div class="img-16-10" style="border:1px solid var(--border);margin-bottom:16px;">
+          <img id="stm-img" src="" alt="Surface Treatment" />
+        </div>
+        <h3 id="stm-title" style="font-family:var(--font-display);font-size:26px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:0 0 6px 0;"></h3>
+        <p id="stm-desc" style="font-size:13.5px;color:var(--muted);margin:0 0 18px 0;line-height:1.6;"></p>
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" onclick="closeStModal()" class="btn-outline-navy" style="padding:8px 16px;font-size:13px;">Close</button>
+          <a href="contact.html" onclick="closeStModal()" class="btn-cobalt" style="padding:8px 18px;font-size:13px;">Request Quote &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleMobileNav() {
+      var el = document.getElementById('mobile-nav');
+      if (el) el.classList.toggle('open');
+    }
+
+    var stProcs = [
+      {
+        tag: 'BLACKODIZE', name: 'Blackodize (Black Oxide)',
+        spec: 'Conversion Coating • Negligible Dimensional Build-Up',
+        img: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=80',
+        desc: 'Black oxide conversion finish for carbon and alloy steel machined components providing mild corrosion resistance (with oil/wax seal), glare reduction, and uniform matte black appearance with virtually zero dimensional change.',
+        substrate: 'Carbon Steel, Low-Alloy Steel (EN8, EN19, EN24)',
+        note: 'Not a standard treatment for stainless steel or aluminium.'
+      },
+      {
+        tag: 'ANODIZE', name: 'Anodize (Natural, Colour & Hard Type III)',
+        spec: 'Electrochemical Oxide Layer for Aluminium',
+        img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80',
+        desc: 'Enhances wear resistance, corrosion protection, electrical insulation, and cosmetic finish on CNC-machined and die-cast aluminium components. Available in natural, colour, and Hard Anodizing (Type III).',
+        substrate: 'Aluminium Alloys (6061, 6082, 5052, 7075, ADC12)',
+        note: 'Account for dimensional build-up on precision mating bores and threads.'
+      },
+      {
+        tag: 'EP', name: 'EP (Electropolishing)',
+        spec: 'Electrochemical Smoothing & Cleanability',
+        img: 'https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=900&q=80',
+        desc: 'Removes a microscopic surface layer on stainless steel to level peaks, eliminate burrs, brighten appearance, and significantly improve corrosion resistance and hygienic cleanability.',
+        substrate: 'Stainless Steel (SS 304/304L, SS 316/316L, 904L)',
+        note: 'Ideal for chemical, marine, food/pharma & high-purity machined/fabricated parts.'
+      },
+      {
+        tag: 'PICKLING', name: 'Pickling (and Passivation)',
+        spec: 'Weld Heat-Tint & Oxide Scale Removal',
+        img: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=900&q=80',
+        desc: 'Removes weld heat tint, oxide scale, and free iron contamination after stainless steel welding and fabrication, restoring a clean corrosion-resistant surface (typically paired with Passivation).',
+        substrate: 'Stainless Steel Fabricated & Welded Assemblies',
+        note: 'Essential post-weld treatment for SS 304/316 fabrications.'
+      },
+      {
+        tag: 'HDG', name: 'HDG (Hot Dip Galvanizing)',
+        spec: 'Heavy-Duty Zinc Coating for Structural Steel',
+        img: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=900&q=80',
+        desc: 'Thick, metallurgically bonded zinc coating providing long-term outdoor corrosion protection for fabricated carbon steel frames, brackets, and structural assemblies.',
+        substrate: 'Carbon Steel / Mild Steel (IS 2062, ASTM A36)',
+        note: 'Venting holes & thread clearance required. Not standard for stainless steel.'
+      }
+    ];
+
+    var activeStIdx = 0;
+
+    function buildStProcs() {
+      var rail = document.getElementById('st-rail');
+      if (!rail) return;
+      rail.innerHTML = stProcs.map(function (p, i) {
+        var act = i === activeStIdx;
+        return '<button type="button" class="proc-btn ' + (act ? 'active' : '') + '" onclick="pickStProc(' + i + ')">' +
+          '<div style="display:flex;justify-content:space-between;font-size:10.5px;">' +
+            '<span style="color:' + (act ? 'var(--cyan)' : 'var(--cobalt)') + ';font-weight:700;">' + p.tag + '</span>' +
+            '<span style="opacity:0.8;">FINISH</span>' +
+          '</div>' +
+          '<div style="font-family:var(--font-display);font-size:20px;font-weight:700;text-transform:uppercase;margin-top:2px;">' + p.name + '</div>' +
+          '<div style="font-size:11px;opacity:0.85;margin-top:2px;">' + p.spec + '</div>' +
+        '</button>';
+      }).join('');
+      renderStPanel(activeStIdx);
+    }
+
+    function pickStProc(idx) {
+      activeStIdx = idx;
+      buildStProcs();
+    }
+
+    function renderStPanel(idx) {
+      var p = stProcs[idx];
+      var panel = document.getElementById('st-panel');
+      if (!p || !panel) return;
+      var fb = 'https://placehold.co/800x500/F4F7FA/041638?text=' + encodeURIComponent(p.name);
+      panel.innerHTML =
+        '<div class="fig-plate" style="margin-bottom:18px;">' +
+          '<div class="fig-plate-bar"><span>' + p.name.toUpperCase() + '</span><span>' + p.tag + '</span></div>' +
+          '<div class="img-16-10"><img src="' + p.img + '" data-fallback="' + fb + '" onerror="this.onerror=null;this.src=this.dataset.fallback;" alt="' + p.name + '" /></div>' +
+        '</div>' +
+        '<h3 style="font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:0 0 6px 0;">' + p.name + '</h3>' +
+        '<div style="font-size:13px;font-weight:700;color:var(--cobalt);margin-bottom:10px;">' + p.spec + '</div>' +
+        '<p style="font-size:14px;color:var(--ink);margin:0;line-height:1.6;">' + p.desc + '</p>' +
+        '<div class="spec-grid-2">' +
+          '<div class="spec-box"><div class="spec-box-lbl">Applicable Substrates</div><div style="font-size:12.5px;color:var(--navy);font-weight:600;">' + p.substrate + '</div></div>' +
+          '<div class="spec-box"><div class="spec-box-lbl">Engineering Note</div><div style="font-size:12.5px;color:var(--muted);">' + p.note + '</div></div>' +
+        '</div>';
+    }
+
+    var compatData = {
+      cs: {
+        rec: 'Blackodize (Black Oxide), Hot Dip Galvanizing (HDG), Electro Zinc Plating, Zinc/Manganese Phosphating, Powder Coating, Epoxy / PU Painting, Hard Chrome, ENP, Shot/Sand Blasting & Heat Treatment.',
+        avoid: 'Pickling, Passivation, and Electropolishing (EP) are stainless-steel treatments and are not standard for carbon/mild steel.'
+      },
+      ss: {
+        rec: 'Pickling, Passivation, Electropolishing (EP), Glass Bead Blasting, Mechanical Polishing / Brushing (and suitable coated finishes where specified).',
+        avoid: 'Do NOT apply HDG, Electro Zinc Plating, Black Oxide (Blackodize), or Phosphating as standard stainless-steel treatments.'
+      },
+      al: {
+        rec: 'Natural Anodizing, Colour Anodizing, Hard Anodizing (Type III), Chromate Conversion Coating (Alodine / Iridite) & Powder Coating.',
+        avoid: 'HDG, Black Oxide, Phosphating, and SS Pickling are not applicable to aluminium alloys.'
+      }
+    };
+
+    function selectSubstrate(key) {
+      ['cs', 'ss', 'al'].forEach(function (k) {
+        var b = document.getElementById('cp-' + k);
+        if (b) b.classList.toggle('active', k === key);
+      });
+      var d = compatData[key];
+      document.getElementById('compat-results').innerHTML =
+        '<div class="compat-card ok">' +
+          '<div style="font-size:10.5px;font-weight:700;color:var(--emerald);margin-bottom:5px;">[&#10003;] RECOMMENDED TREATMENTS</div>' +
+          '<div style="font-size:13.5px;color:var(--navy);line-height:1.55;">' + d.rec + '</div>' +
+        '</div>' +
+        '<div class="compat-card warn">' +
+          '<div style="font-size:10.5px;font-weight:700;color:var(--amber);margin-bottom:5px;">[!] CAUTION / NOT STANDARD</div>' +
+          '<div style="font-size:13.5px;color:var(--ink);line-height:1.55;">' + d.avoid + '</div>' +
+        '</div>';
+    }
+
+    function switchTreatMatrix(mode) {
+      document.getElementById('mbtn-mach').classList.toggle('active', mode === 'mach');
+      document.getElementById('mbtn-fab').classList.toggle('active', mode === 'fab');
+      document.getElementById('view-mach').style.display = mode === 'mach' ? 'block' : 'none';
+      document.getElementById('view-fab').style.display = mode === 'fab' ? 'block' : 'none';
+    }
+
+    var wfLabels = [
+      'SUBSTRATE & PREP',
+      'MASKING & BATH SETUP',
+      'TREATMENT APPLICATION',
+      'INSPECTION & CERTS'
+    ];
+
+    function activateWf(idx) {
+      var fill = document.getElementById('wf-progress-fill');
+      var badge = document.getElementById('wf-badge');
+      if (fill) fill.style.width = ((idx + 1) * 25) + '%';
+      if (badge) badge.textContent = wfLabels[idx];
+      for (var i = 0; i < 4; i++) {
+        var c = document.getElementById('wf-card-' + i);
+        if (c) c.classList.toggle('active', i === idx);
+      }
+    }
+
+    var stGallery = [
+      { tag: 'BLACKODIZE', title: 'Black Oxide Steel Parts', img: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80', desc: 'Matte black conversion finish on CNC-machined carbon & alloy steel.' },
+      { tag: 'ANODIZE', title: 'Anodized Aluminium', img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80', desc: 'Natural, colour & Hard Type III anodizing for aluminium housings.' },
+      { tag: 'EP / PICKLING', title: 'Pickled & Electropolished SS', img: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=800&q=80', desc: 'Weld-scale removal & bright corrosion-resistant stainless finishes.' },
+      { tag: 'HDG', title: 'Hot Dip Galvanized Steel', img: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80', desc: 'Heavy-duty zinc protection for fabricated steel structures.' }
+    ];
+
+    function buildStGallery() {
+      var grid = document.getElementById('st-gallery');
+      if (!grid) return;
+      grid.innerHTML = stGallery.map(function (g, i) {
+        var fb = 'https://placehold.co/640x400/F4F7FA/041638?text=' + encodeURIComponent(g.tag);
+        return '<article class="gal-card" onclick="openStModal(' + i + ')">' +
+          '<div class="fig-plate" style="border:none;border-bottom:1px solid var(--border);">' +
+            '<div class="fig-plate-bar"><span>SURFACE FINISH</span><span>' + g.tag + '</span></div>' +
+            '<div class="img-16-10"><img src="' + g.img + '" data-fallback="' + fb + '" onerror="this.onerror=null;this.src=this.dataset.fallback;" alt="' + g.title + '" /></div>' +
+          '</div>' +
+          '<div style="padding:14px;">' +
+            '<div style="font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--navy);text-transform:uppercase;margin-bottom:4px;">' + g.title + '</div>' +
+            '<div style="font-size:12px;color:var(--muted);">' + g.desc + '</div>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+    }
+
+    function openStModal(idx) {
+      var g = stGallery[idx];
+      if (!g) return;
+      document.getElementById('stm-code').textContent = 'SURFACE FINISH // ' + g.tag;
+      document.getElementById('stm-img').src = g.img;
+      document.getElementById('stm-title').textContent = g.title;
+      document.getElementById('stm-desc').textContent = g.desc;
+      document.getElementById('st-modal').classList.add('open');
+    }
+
+    function closeStModal() {
+      document.getElementById('st-modal').classList.remove('open');
+    }
+
+    buildStProcs();
+    selectSubstrate('cs');
+    buildStGallery();
+
+    (function initScroll() {
+      var fillEl = document.getElementById('scroll-progress-fill');
+
+      function onScroll() {
+        var top = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var maxScroll = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        var ratio = maxScroll > 0 ? Math.min(1, Math.max(0.03, top / maxScroll)) : 0.04;
+        if (fillEl) fillEl.style.transform = 'scaleX(' + ratio + ')';
+
+        var wfSec = document.getElementById('sec-workflow');
+        if (wfSec) {
+          var r = wfSec.getBoundingClientRect();
+          var vh = window.innerHeight || 800;
+          if (r.top < vh * 0.8 && r.bottom > vh * 0.2) {
+            var prog = Math.min(0.99, Math.max(0, (vh * 0.7 - r.top) / Math.max(1, r.height + vh * 0.1)));
+            activateWf(Math.min(3, Math.floor(prog * 4)));
+          }
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+</body>
+</html>

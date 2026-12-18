@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manufacturing Facilities | Aatulya Technova — CNC Machining, Fabrication &amp; Forming</title>
+  <meta name="description" content="Explore Aatulya Technova's Manufacturing Facilities: CNC Turning, VMC (3000×2000×700 mm), VTL (Ø1500 mm), Multi-Axis (400×400×400 mm), Gun Drilling (2500 mm), Sheet Metal Fabrication (Laser/Waterjet Cutting, CNC Bending, MS & SS), Forging, Container Corner Blocks & Aluminium Pressure Die Casting." />
+
+  <!-- Industrial Typography with Clean System Fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy: #041638;
+      --cobalt: #0066B3;
+      --cyan: #009FE3;
+      --emerald: #047857;
+      --amber: #B45309;
+      --white: #FFFFFF;
+      --slate-50: #F4F7FA;
+      --slate-100: #E9EEF4;
+      --border: #D8DEE6;
+      --ink: #1E293B;
+      --muted: #475569;
+      --font-display: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --max-w: 1360px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background-color: var(--white); color: var(--ink); }
+    body {
+      margin: 0; padding: 0;
+      background-color: var(--white); color: var(--ink);
+      font-family: var(--font-sans); line-height: 1.55;
+      overflow-x: hidden; -webkit-font-smoothing: antialiased;
+    }
+
+    section, header, footer, article, aside, div, img, svg { opacity: 1; }
+    svg { max-width: 100%; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 20px; }
+    @media (min-width: 768px) { .container { padding: 0 32px; } }
+
+    .drafting-grid {
+      background-image:
+        linear-gradient(to right, rgba(4, 22, 56, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(4, 22, 56, 0.032) 1px, transparent 1px);
+      background-size: 42px 42px;
+    }
+
+    /* Unified 16:10 Engineering Figure Plates */
+    .fig-plate { background-color: var(--white); border: 1px solid var(--border); display: flex; flex-direction: column; }
+    .fig-plate-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 11px; background-color: var(--slate-50); border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+      letter-spacing: 0.05em; color: var(--navy); text-transform: uppercase;
+    }
+    .fig-plate-bar span:last-child { color: var(--cobalt); }
+    .img-16-10 { position: relative; width: 100%; aspect-ratio: 16 / 10; background-color: var(--slate-100); overflow: hidden; }
+    .img-16-10 img { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.03) saturate(0.95); transition: transform 0.35s ease; }
+    .fig-plate:hover .img-16-10 img { transform: scale(1.025); }
+
+    /* Top Utility Bar & Sticky Header */
+    .top-utility { background-color: var(--slate-50); border-bottom: 1px solid var(--border); font-size: 12px; color: var(--ink); }
+    .top-utility-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 0; }
+    .utility-group { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+    .site-header { position: sticky; top: 0; z-index: 60; background-color: rgba(255, 255, 255, 0.98); border-bottom: 1px solid var(--border); }
+    .scroll-progress-bar { width: 100%; height: 3px; background-color: var(--slate-100); overflow: hidden; }
+    #scroll-progress-fill {
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--cobalt) 55%, var(--cyan) 100%);
+      transform-origin: left center; transform: scaleX(0.04); transition: transform 0.08s linear;
+    }
+    .header-main { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 8px 0; }
+    .logo-lockup { display: inline-flex; flex-direction: column; line-height: 1; flex-shrink: 0; }
+    .logo-brand-text { font-family: var(--font-display); font-size: 26px; font-weight: 800; letter-spacing: 0.05em; color: var(--navy); text-transform: uppercase; line-height: 0.96; }
+    .logo-technova { font-family: var(--font-sans); font-size: 10.5px; font-weight: 700; letter-spacing: 0.36em; color: var(--cobalt); text-transform: uppercase; margin-top: 3px; }
+    .logo-tagline { font-family: var(--font-mono); font-size: 8px; font-weight: 700; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; margin-top: 4px; }
+
+    .nav-links { display: none; align-items: center; gap: 16px; font-size: 13px; font-weight: 600; color: var(--navy); }
+    @media (min-width: 1180px) { .nav-links { display: flex; } }
+    .nav-links a { padding: 6px 0; border-bottom: 2px solid transparent; transition: color 0.15s ease, border-color 0.15s ease; }
+    .nav-links a:hover, .nav-links a.active { color: var(--cobalt); border-bottom-color: var(--cobalt); }
+
+    .header-right { display: flex; align-items: center; gap: 10px; }
+
+    .btn-cobalt {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background-color: var(--cobalt); color: var(--white);
+      font-family: var(--font-display); font-size: 15px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em; padding: 11px 22px;
+      border: 1px solid var(--cobalt); cursor: pointer; transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-cobalt:hover { background-color: var(--navy); border-color: var(--navy); }
+
+    .btn-outline-navy {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background-color: var(--white); color: var(--navy);
+      font-family: var(--font-display); font-size: 15px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em; padding: 11px 22px;
+      border: 1px solid var(--navy); cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-outline-navy:hover { background-color: var(--navy); color: var(--white); }
+
+    .mobile-toggle { display: inline-flex; align-items: center; justify-content: center; padding: 8px 10px; background-color: var(--white); border: 1px solid var(--border); color: var(--navy); cursor: pointer; }
+    @media (min-width: 1180px) { .mobile-toggle { display: none; } }
+    .mobile-nav { display: none; background-color: var(--white); border-top: 1px solid var(--border); padding: 10px 20px 18px; }
+    .mobile-nav.open { display: block; }
+    .mobile-nav a { display: block; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 14px; font-weight: 600; color: var(--navy); }
+
+    /* Breadcrumb, Hero & 5-Column Capacity Ticker */
+    .breadcrumb-strip { background-color: var(--slate-50); border-bottom: 1px solid var(--border); padding: 10px 0; font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); }
+    .breadcrumb-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+
+    .hero-wrap { background-color: var(--white); border-bottom: 1px solid var(--border); }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 36px; padding: 42px 0 48px; align-items: center; }
+    @media (min-width: 1024px) { .hero-grid { grid-template-columns: 6.5fr 5.5fr; gap: 44px; padding: 56px 0 60px; } }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 9px; padding: 6px 12px;
+      background-color: var(--slate-100); border: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      color: var(--cobalt); text-transform: uppercase; letter-spacing: 0.09em;
+    }
+    .hero-h1 { font-family: var(--font-display); font-size: clamp(36px, 4.8vw, 60px); font-weight: 800; color: var(--navy); text-transform: uppercase; line-height: 1.02; margin: 16px 0; }
+    .hero-h1 span { color: var(--cobalt); }
+    .hero-sub { font-size: 15px; color: var(--ink); font-weight: 500; line-height: 1.65; border-left: 4px solid var(--cobalt); padding-left: 16px; margin: 0 0 24px 0; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+    .capacity-strip { background-color: var(--slate-50); border-top: 1px solid var(--border); }
+    .capacity-grid { display: grid; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .capacity-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .capacity-grid { grid-template-columns: repeat(5, 1fr); } }
+    .cap-box { padding: 18px 16px; border-bottom: 1px solid var(--border); transition: background-color 0.2s ease; }
+    .cap-box:hover { background-color: var(--slate-100); }
+    @media (min-width: 1024px) {
+      .cap-box { border-bottom: none; border-right: 1px solid var(--border); }
+      .cap-box:first-child { padding-left: 0; }
+      .cap-box:last-child { border-right: none; padding-right: 0; }
+    }
+    .cap-kicker { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: var(--cobalt); text-transform: uppercase; }
+    .cap-metric { font-family: var(--font-display); font-size: 24px; font-weight: 700; color: var(--navy); line-height: 1.15; margin-top: 4px; }
+
+    /* Sections */
+    .sec-pad { padding: 64px 0; border-bottom: 1px solid var(--border); }
+    @media (min-width: 1024px) { .sec-pad { padding: 80px 0; } }
+    .bg-white { background-color: var(--white); }
+    .bg-slate { background-color: var(--slate-50); }
+    .sec-head { padding-bottom: 22px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+    .sec-head-row { display: flex; flex-direction: column; gap: 16px; padding-bottom: 22px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+    @media (min-width: 1024px) { .sec-head-row { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
+    .sec-tag { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--cobalt); text-transform: uppercase; letter-spacing: 0.1em; }
+    .sec-h2 { font-family: var(--font-display); font-size: clamp(30px, 4vw, 46px); font-weight: 700; color: var(--navy); text-transform: uppercase; line-height: 1.04; margin: 6px 0 0 0; }
+    .sec-intro { font-size: 14.5px; color: var(--muted); max-width: 760px; margin: 10px 0 0 0; }
+
+    /* CNC Floor Tour */
+    .tour-layout { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
+    @media (min-width: 1024px) { .tour-layout { grid-template-columns: 4fr 8fr; } }
+    .station-rail { background-color: var(--white); border: 1px solid var(--border); }
+    .station-btn {
+      width: 100%; text-align: left; padding: 15px 18px; background-color: var(--white);
+      color: var(--navy); border: none; border-bottom: 1px solid var(--border); cursor: pointer; display: block;
+      transition: background-color 0.15s ease;
+    }
+    .station-btn:last-child { border-bottom: none; }
+    .station-btn:hover { background-color: var(--slate-100); }
+    .station-btn.active { background-color: var(--navy); color: var(--white); }
+    .station-panel { background-color: var(--white); border: 1px solid var(--border); padding: 24px; }
+    @media (min-width: 640px) { .station-panel { padding: 30px; } }
+    .spec-grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 16px; }
+    @media (min-width: 640px) { .spec-grid-2 { grid-template-columns: repeat(2, 1fr); } }
+    .spec-box { padding: 14px; background-color: var(--slate-50); border: 1px solid var(--border); }
+    .spec-box-lbl { font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: var(--cobalt); text-transform: uppercase; margin-bottom: 4px; }
+
+    /* Millimeter Envelope Fit-Checker */
+    .fit-box { background-color: var(--white); border: 1px solid var(--border); border-top: 4px solid var(--cobalt); padding: 28px; }
+    .fit-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: start; }
+    @media (min-width: 1024px) { .fit-grid { grid-template-columns: 5fr 7fr; } }
+    .mode-switch { display: inline-flex; border: 1px solid var(--navy); background-color: var(--white); }
+    .mode-btn { padding: 9px 16px; font-family: var(--font-display); font-size: 14px; font-weight: 700; text-transform: uppercase; background-color: var(--white); color: var(--navy); border: none; cursor: pointer; }
+    .mode-btn.active { background-color: var(--navy); color: var(--white); }
+    .input-field { width: 100%; padding: 10px 12px; background-color: var(--white); border: 1px solid var(--border); font-family: var(--font-mono); font-size: 14px; color: var(--navy); }
+    .input-field:focus { outline: none; border-color: var(--cobalt); }
+    .field-lbl { display: block; font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+    .fit-results { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 640px) { .fit-results { grid-template-columns: repeat(2, 1fr); } }
+    .fit-res-card { padding: 14px 16px; border: 1px solid var(--border); background-color: var(--slate-50); }
+    .fit-res-card.pass { background-color: #ECFDF5; border-color: #A7F3D0; border-left: 4px solid var(--emerald); }
+    .fit-res-card.fail { background-color: var(--slate-50); border-color: var(--border); border-left: 4px solid #CBD5E1; opacity: 0.85; }
+
+    /* Sheet Metal Fabrication Bay */
+    .fab-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 768px) { .fab-grid { grid-template-columns: repeat(3, 1fr); } }
+    .fab-card { background-color: var(--white); border: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between; }
+
+    /* Envelope Comparison Bars */
+    .env-bar-track { width: 100%; height: 10px; background-color: var(--slate-100); border: 1px solid var(--border); overflow: hidden; }
+    .env-bar-fill { height: 100%; background: linear-gradient(90deg, var(--navy), var(--cobalt), var(--cyan)); transition: width 0.4s ease; }
+
+    /* Material Compatibility Grid */
+    .mat-compat-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 20px; }
+    @media (min-width: 768px) { .mat-compat-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .mat-compat-grid { grid-template-columns: repeat(3, 1fr); } }
+    .mat-compat-card { background-color: var(--white); border: 1px solid var(--border); border-top: 3px solid var(--cobalt); padding: 18px; }
+
+    /* QC Strip */
+    .qc-strip-3 { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 768px) { .qc-strip-3 { grid-template-columns: repeat(3, 1fr); } }
+
+    /* Forming & Finishing Network */
+    .forming-track { width: 100%; height: 5px; background-color: var(--slate-100); border: 1px solid var(--border); margin-bottom: 24px; overflow: hidden; }
+    #forming-progress-fill { width: 25%; height: 100%; background: linear-gradient(90deg, var(--navy), var(--cobalt), var(--cyan)); transition: width 0.25s ease-out; }
+    .forming-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 640px) { .forming-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .forming-grid { grid-template-columns: repeat(4, 1fr); } }
+    .forming-card { background-color: var(--white); border: 1px solid var(--border); cursor: pointer; transition: border-color 0.2s ease, transform 0.2s ease; }
+    .forming-card.active, .forming-card:hover { border-color: var(--cobalt); transform: translateY(-2px); }
+    .forming-card.active { border-top: 3px solid var(--cobalt); }
+
+    /* Gallery */
+    .gallery-8-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 640px) { .gallery-8-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .gallery-8-grid { grid-template-columns: repeat(4, 1fr); } }
+    .gal-card { background-color: var(--white); border: 1px solid var(--border); cursor: pointer; transition: border-color 0.2s ease, transform 0.2s ease; }
+    .gal-card:hover { border-color: var(--cobalt); transform: translateY(-2px); }
+
+    /* CTA & Footer */
+    .cta-architectural { background-color: var(--white); border: 1px solid var(--border); border-top: 4px solid var(--cobalt); padding: 40px 28px; }
+    @media (min-width: 768px) { .cta-architectural { padding: 56px 48px; } }
+    .cta-grid { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center; }
+    @media (min-width: 1024px) { .cta-grid { grid-template-columns: 7.5fr 4.5fr; gap: 48px; } }
+
+    .site-footer { background-color: var(--white); border-top: 1px solid var(--border); padding: 48px 0 36px; }
+    .footer-cols { display: grid; grid-template-columns: 1fr; gap: 32px; }
+    @media (min-width: 768px) { .footer-cols { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .footer-cols { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }
+    .footer-links { list-style: none; margin: 10px 0 0 0; padding: 0; font-size: 12.5px; color: var(--muted); }
+    .footer-links li { margin-bottom: 7px; }
+    .footer-links a:hover { color: var(--cobalt); }
+
+    /* Lightbox */
+    .lightbox-overlay { display: none; position: fixed; inset: 0; z-index: 100; background-color: rgba(4, 22, 56, 0.65); align-items: center; justify-content: center; padding: 16px; }
+    .lightbox-overlay.open { display: flex; }
+    .lightbox-dialog { background-color: var(--white); border: 1px solid var(--border); max-width: 580px; width: 100%; box-shadow: 0 20px 44px rgba(4, 22, 56, 0.22); }
+  </style>
+</head>
+<body>
+
+  <!-- 1. TOP UTILITY BAR -->
+  <div class="top-utility">
+    <div class="container top-utility-inner">
+      <div class="utility-group">
+        <a href="mailto:sales@aatulyatechnova.com" style="font-weight:600;color:var(--navy);">sales@aatulyatechnova.com</a>
+        <span style="color:var(--border);">|</span>
+        <span style="font-family:var(--font-mono);font-size:11px;color:var(--muted);">aatulyatechnova.com</span>
+      </div>
+      <div class="utility-group">
+        <span style="color:var(--muted);font-size:11.5px;">From Raw Material to Finished Component &bull; Complete Manufacturing Solutions</span>
+        <span style="color:var(--border);">|</span>
+        <a href="contact.html" style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);text-transform:uppercase;">Request a Quote &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. STICKY HEADER -->
+  <header class="site-header">
+    <div class="scroll-progress-bar">
+      <div id="scroll-progress-fill"></div>
+    </div>
+    <div class="container header-main">
+      <a href="index.html" class="logo-lockup" aria-label="Aatulya Technova Home">
+        <span class="logo-brand-text">AATULYA</span>
+        <span class="logo-technova">TECHNOVA</span>
+        <span class="logo-tagline">&mdash; ENGINEERING A BRIGHTER TOMORROW &mdash;</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="facilities.html" class="active">Manufacturing Facilities</a>
+        <a href="industries.html">Industries We Serve</a>
+        <a href="quality.html">Quality</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+      <div class="header-right">
+        <a href="contact.html" class="btn-cobalt">Request a Quote</a>
+        <button type="button" class="mobile-toggle" onclick="toggleMobileNav()" aria-label="Toggle Navigation">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-nav" class="mobile-nav">
+      <a href="index.html" onclick="toggleMobileNav()">Home</a>
+      <a href="services.html" onclick="toggleMobileNav()">Services</a>
+      <a href="facilities.html" onclick="toggleMobileNav()" style="color:var(--cobalt);">Manufacturing Facilities</a>
+      <a href="industries.html" onclick="toggleMobileNav()">Industries We Serve</a>
+      <a href="quality.html" onclick="toggleMobileNav()">Quality</a>
+      <a href="contact.html" onclick="toggleMobileNav()" style="color:var(--cobalt);border-bottom:none;">Contact Us</a>
+    </div>
+  </header>
+
+  <!-- 3. BREADCRUMB, HERO & 5-COLUMN CNC CAPACITY TICKER -->
+  <div class="breadcrumb-strip">
+    <div class="container breadcrumb-inner">
+      <div>
+        <a href="index.html" style="color:var(--cobalt);font-weight:700;">HOME</a>
+        <span style="margin:0 8px;">/</span>
+        <span style="color:var(--navy);font-weight:700;">MANUFACTURING FACILITIES</span>
+      </div>
+      <div>CNC MACHINING &bull; SHEET METAL FABRICATION &bull; FORMING &amp; FINISHING</div>
+    </div>
+  </div>
+
+  <section id="sec-hero" data-label="FACILITIES" class="hero-wrap drafting-grid">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">
+          <span style="width:7px;height:7px;background-color:var(--cyan);display:inline-block;"></span>
+          <span>AATULYA TECHNOVA &bull; INFRASTRUCTURE &amp; CAPACITIES</span>
+        </div>
+        <h1 class="hero-h1">
+          Precision <span>Manufacturing Facilities</span> &amp; Production Capabilities
+        </h1>
+        <p class="hero-sub">
+          From compact 10&times;10&times;10 mm parts up to 3000&times;2000&times;700 mm VMC plates, &Oslash;1500 mm VTL rings, and 2500 mm deep-hole gun drilling &mdash; combined with Sheet Metal Fabrication, Forging, Container Corner Blocks, Aluminium Pressure Die Casting &amp; in-house CMM inspection.
+        </p>
+        <div class="hero-actions">
+          <a href="#sec-tour" class="btn-cobalt">Explore CNC Floor Tour &rarr;</a>
+          <a href="#sec-fitcheck" class="btn-outline-navy">Open Envelope Fit-Checker</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="fig-plate">
+          <div class="fig-plate-bar">
+            <span>CNC MACHINING &amp; FABRICATION BAY</span>
+            <span>FACILITY PLATE</span>
+          </div>
+          <div class="img-16-10">
+            <img src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=1000&q=80" onerror="this.src='https://placehold.co/800x500/F4F7FA/041638?text=Manufacturing+Facilities'" alt="Manufacturing Facilities" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="cap-strip" class="capacity-strip">
+      <div class="container">
+        <div class="capacity-grid">
+          <div class="cap-box">
+            <div class="cap-kicker">CNC Turning</div>
+            <div class="cap-metric">&Oslash;5&ndash;<span class="count-val" data-to="600">600</span> &times; 1200 mm</div>
+          </div>
+          <div class="cap-box">
+            <div class="cap-kicker">CNC VMC Machining</div>
+            <div class="cap-metric"><span class="count-val" data-to="3000">3000</span> &times; 2000 &times; 700 mm</div>
+          </div>
+          <div class="cap-box">
+            <div class="cap-kicker">CNC Vertical Turning</div>
+            <div class="cap-metric">Max &Oslash;<span class="count-val" data-to="1500">1500</span> &times; 1000 mm</div>
+          </div>
+          <div class="cap-box">
+            <div class="cap-kicker">Multi-Axis Machining</div>
+            <div class="cap-metric">Max <span class="count-val" data-to="400">400</span> &times; 400 &times; 400 mm</div>
+          </div>
+          <div class="cap-box">
+            <div class="cap-kicker">Gun Drilling</div>
+            <div class="cap-metric">Up to <span class="count-val" data-to="2500">2500</span> mm</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. INTERACTIVE CNC FLOOR TOUR -->
+  <section id="sec-tour" data-label="CNC TOUR" class="sec-pad bg-slate">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-tag">Interactive CNC Floor Tour</div>
+        <h2 class="sec-h2">Core CNC Machining Envelopes &amp; Stations</h2>
+        <p class="sec-intro">
+          Select any station below to inspect machine capacity, representative machined components, compatible alloys, and shop-floor plate visuals.
+        </p>
+      </div>
+      <div class="tour-layout">
+        <div id="station-rail" class="station-rail"></div>
+        <div id="station-panel" class="station-panel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. LIVE MILLIMETER ENVELOPE FIT-CHECKER -->
+  <section id="sec-fitcheck" data-label="FIT-CHECKER" class="sec-pad bg-white">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-tag">Interactive Engineering Utility</div>
+        <h2 class="sec-h2">Live Millimeter Envelope Fit-Checker</h2>
+        <p class="sec-intro">
+          Enter your component dimensions in millimeters to immediately check compatibility across our CNC Turning, VMC, VTL, Multi-Axis, and Gun Drilling envelopes.
+        </p>
+      </div>
+
+      <div class="fit-box">
+        <div class="fit-grid">
+          <div>
+            <div class="mode-switch" style="margin-bottom:18px;">
+              <button type="button" id="fit-mode-cyl" class="mode-btn active" onclick="setFitMode('cyl')">Cylindrical (&Oslash; &times; L)</button>
+              <button type="button" id="fit-mode-box" class="mode-btn" onclick="setFitMode('box')">Prismatic (X &times; Y &times; Z)</button>
+            </div>
+
+            <div id="fit-inputs-cyl" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+              <div>
+                <label class="field-lbl" for="fit-dia">Diameter &Oslash; (mm)</label>
+                <input type="number" id="fit-dia" class="input-field" value="220" min="1" oninput="runFitCheck()" />
+              </div>
+              <div>
+                <label class="field-lbl" for="fit-len">Length L (mm)</label>
+                <input type="number" id="fit-len" class="input-field" value="850" min="1" oninput="runFitCheck()" />
+              </div>
+            </div>
+
+            <div id="fit-inputs-box" style="display:none;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+              <div>
+                <label class="field-lbl" for="fit-x">Length X (mm)</label>
+                <input type="number" id="fit-x" class="input-field" value="350" min="1" oninput="runFitCheck()" />
+              </div>
+              <div>
+                <label class="field-lbl" for="fit-y">Width Y (mm)</label>
+                <input type="number" id="fit-y" class="input-field" value="280" min="1" oninput="runFitCheck()" />
+              </div>
+              <div>
+                <label class="field-lbl" for="fit-z">Height Z (mm)</label>
+                <input type="number" id="fit-z" class="input-field" value="180" min="1" oninput="runFitCheck()" />
+              </div>
+            </div>
+
+            <p style="font-size:12px;color:var(--muted);margin:14px 0 0 0;">
+              <strong>Note:</strong> Final machine routing and clamping feasibility are confirmed during CAD drawing review prior to order acceptance.
+            </p>
+          </div>
+
+          <div>
+            <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:var(--cobalt);text-transform:uppercase;margin-bottom:10px;">
+              Compatibility Readout
+            </div>
+            <div id="fit-results" class="fit-results"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SHEET METAL FABRICATION BAY -->
+  <section id="sec-fab" data-label="FABRICATION" class="sec-pad bg-slate">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-tag">Sheet Metal Fabrication Bay</div>
+        <h2 class="sec-h2">Cutting, Bending &amp; MS / SS Fabrication</h2>
+        <p class="sec-intro">
+          Dedicated sheet metal cutting, precision CNC bending, and custom fabricated Mild Steel (MS) and Stainless Steel (SS) parts, structures, and assemblies.
+        </p>
+      </div>
+
+      <div class="fab-grid">
+        <article class="fab-card">
+          <div class="fig-plate" style="border:none;border-bottom:1px solid var(--border);">
+            <div class="fig-plate-bar"><span>LASER &amp; WATERJET</span><span>CUTTING</span></div>
+            <div class="img-16-10">
+              <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/640x400/F4F7FA/041638?text=Laser+%26+Waterjet'" alt="Laser and Waterjet Cutting" />
+            </div>
+          </div>
+          <div style="padding:18px;">
+            <div style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--navy);text-transform:uppercase;margin-bottom:6px;">CNC Laser &amp; Waterjet Cutting</div>
+            <div style="font-size:13px;color:var(--muted);">High-accuracy profile cutting for Mild Steel (MS) and Stainless Steel (SS) sheets and plates as per customer CAD drawings.</div>
+          </div>
+        </article>
+
+        <article class="fab-card">
+          <div class="fig-plate" style="border:none;border-bottom:1px solid var(--border);">
+            <div class="fig-plate-bar"><span>PRESS BRAKE</span><span>BENDING</span></div>
+            <div class="img-16-10">
+              <img src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/640x400/F4F7FA/041638?text=CNC+Bending'" alt="CNC Bending" />
+            </div>
+          </div>
+          <div style="padding:18px;">
+            <div style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--navy);text-transform:uppercase;margin-bottom:6px;">Precision CNC Bending</div>
+            <div style="font-size:13px;color:var(--muted);">Repeatable press-brake forming and flange geometry control as per customer engineering drawings and tolerances.</div>
+          </div>
+        </article>
+
+        <article class="fab-card">
+          <div class="fig-plate" style="border:none;border-bottom:1px solid var(--border);">
+            <div class="fig-plate-bar"><span>WELDED FRAMES</span><span>ASSEMBLIES</span></div>
+            <div class="img-16-10">
+              <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/640x400/F4F7FA/041638?text=MS+%26+SS+Fabrication'" alt="MS and SS Fabricated Assemblies" />
+            </div>
+          </div>
+          <div style="padding:18px;">
+            <div style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--navy);text-transform:uppercase;margin-bottom:6px;">MS &amp; SS Custom Assemblies</div>
+            <div style="font-size:13px;color:var(--muted);">Custom fabricated parts, guards, enclosures, and structural assemblies paired with substrate-appropriate surface treatments.</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. MACHINE ENVELOPE CAPACITY COMPARISON & VISUAL SCALE -->
+  <section id="sec-compare" data-label="CAPACITY SCALE" class="sec-pad bg-white drafting-grid">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-tag">Dimensional Envelope Comparison</div>
+        <h2 class="sec-h2">CNC Working Envelope Scale &amp; Reference</h2>
+        <p class="sec-intro">
+          Compare maximum linear and diametral capacities across all five core CNC machining routes to quickly match your component size to the right facility station.
+        </p>
+      </div>
+
+      <div style="background:var(--white);border:1px solid var(--border);padding:24px;">
+        <div style="display:grid;grid-template-columns:1fr;gap:18px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:12px;margin-bottom:6px;">
+              <strong style="color:var(--navy);">CNC VMC Machining (Max X Length)</strong>
+              <span style="color:var(--cobalt);font-weight:700;">3000 &times; 2000 &times; 700 mm</span>
+            </div>
+            <div class="env-bar-track"><div class="env-bar-fill" style="width:100%;"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:12px;margin-bottom:6px;">
+              <strong style="color:var(--navy);">Gun Drilling (Deep-Hole Length)</strong>
+              <span style="color:var(--cobalt);font-weight:700;">Up to 2500 mm</span>
+            </div>
+            <div class="env-bar-track"><div class="env-bar-fill" style="width:83%;"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:12px;margin-bottom:6px;">
+              <strong style="color:var(--navy);">CNC Vertical Turning / VTL (Max Diameter)</strong>
+              <span style="color:var(--cobalt);font-weight:700;">Max &Oslash;1500 &times; 1000 mm</span>
+            </div>
+            <div class="env-bar-track"><div class="env-bar-fill" style="width:50%;"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:12px;margin-bottom:6px;">
+              <strong style="color:var(--navy);">CNC Turning (Max Length)</strong>
+              <span style="color:var(--cobalt);font-weight:700;">&Oslash;5&ndash;600 &times; 1200 mm</span>
+            </div>
+            <div class="env-bar-track"><div class="env-bar-fill" style="width:40%;"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:12px;margin-bottom:6px;">
+              <strong style="color:var(--navy);">CNC Multi-Axis Machining (Cube Envelope)</strong>
+              <span style="color:var(--cobalt);font-weight:700;">Max 400 &times; 400 &times; 400 mm</span>
+            </div>
+            <div class="env-bar-track"><div class="env-bar-fill" style="width:14%;"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. MATERIAL COMPATIBILITY BY FACILITY ROUTE -->
+  <section id="sec-mat-route" data-label="MATERIALS" class="sec-pad bg-slate">
+    <div class="container">
+      <div class="sec-head-row">
+        <div>
+          <div class="sec-tag">Strict Route-Based Material Compatibility</div>
+          <h2 class="sec-h2">Materials Processed by Facility Route</h2>
+          <p class="sec-intro">
+            Switch between <strong>CNC Machining (7 Alloy Families)</strong> and <strong>Sheet Metal Fabrication (Carbon/Mild Steel &amp; Stainless Steel Only)</strong>.
+          </p>
+        </div>
+        <div class="mode-switch">
+          <button type="button" id="mr-btn-cnc" class="mode-btn active" onclick="switchMatRoute('cnc')">CNC Machining</button>
+          <button type="button" id="mr-btn-fab" class="mode-btn" onclick="switchMatRoute('fab')">Fabrication (MS &amp; SS)</button>
+        </div>
+      </div>
+      <div id="mat-route-grid" class="mat-compat-grid"></div>
+    </div>
+  </section>
+
+  <!-- 9. QUALITY CONTROL & INSPECTION READINESS STRIP -->
+  <section id="sec-qc-ready" data-label="QUALITY LAB" class="sec-pad bg-white">
+    <div class="container">
+      <div class="sec-head-row">
+        <div>
+          <div class="sec-tag">Quality Control &amp; Inspection Readiness &bull; ISO 9001:2015 Certified</div>
+          <h2 class="sec-h2">Dimensional Metrology, In-House CMM &amp; MTC Traceability</h2>
+        </div>
+        <a href="quality.html" class="btn-outline-navy">Open Full Quality Page &rarr;</a>
+      </div>
+
+      <div class="qc-strip-3">
+        <article class="fig-plate">
+          <div class="fig-plate-bar"><span>DIMENSIONAL GAUGES</span><span>HAND METROLOGY</span></div>
+          <div class="img-16-10">
+            <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/640x400/F4F7FA/041638?text=Hand+Metrology'" alt="Hand Metrology" />
+          </div>
+          <div style="padding:16px;">
+            <div style="font-family:var(--font-display);font-size:21px;font-weight:700;color:var(--navy);text-transform:uppercase;margin-bottom:4px;">Calipers, Micrometers &amp; Gauges</div>
+            <div style="font-size:12.5px;color:var(--muted);">Vernier calipers, outside/inside micrometers, bore gauges &amp; height gauges for in-process and final checks.</div>
+          </div>
+        </article>
+
+        <article class="fig-plate">
+          <div class="fig-plate-bar"><span>IN-HOUSE CMM</span><span>METROLOGY</span></div>
+          <div class="img-16-10">
+            <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/640x400/F4F7FA/041638?text=In-House+CMM+Inspection'" alt="CMM Inspection" />
+          </div>
+          <div style="padding:16px;">
+            <div style="font-family:var(--font-display);font-size:21px;font-weight:700;color:var(--navy);text-transform:uppercase;margin-bottom:4px;">In-House CMM Inspection</div>
+            <div style="font-size:12.5px;color:var(--muted);">In-house Coordinate Measuring Machine (CMM) inspection facility for complex GD&amp;T verification.</div>
+          </div>
+        </article>
+
+        <article class="fig-plate">
+          <div class="fig-plate-bar"><span>ISO 9001:2015</span><span>MTC RECORDS</span></div>
+          <div class="img-16-10">
+            <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/640x400/F4F7FA/041638?text=MTC+Traceability'" alt="MTC Traceability" />
+          </div>
+          <div style="padding:16px;">
+            <div style="font-family:var(--font-display);font-size:21px;font-weight:700;color:var(--navy);text-transform:uppercase;margin-bottom:4px;">Material Test Certificates (MTC)</div>
+            <div style="font-size:12.5px;color:var(--muted);">Heat/batch traceability and quality control inspection reports supplied where available / required.</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. FORMING, HARDWARE & FINISHING CAPABILITIES -->
+  <section id="sec-forming" data-label="FORMING & FINISHING" class="sec-pad bg-slate">
+    <div class="container">
+      <div class="sec-head-row">
+        <div>
+          <div class="sec-tag">Forming, Hardware &amp; Finishing Capabilities</div>
+          <h2 class="sec-h2">Forging, Corner Blocks, Die Casting &amp; Surface Finishing</h2>
+          <p class="sec-intro">
+            End-to-end production solutions covering Forging, Container Corner Blocks, Aluminium Pressure Die Casting, and Surface &amp; Heat Treatment under Aatulya Technova quality control.
+          </p>
+        </div>
+        <div id="forming-status-badge" style="font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--cobalt);background:var(--white);border:1px solid var(--border);padding:8px 14px;">
+          FORGING
+        </div>
+      </div>
+
+      <div class="forming-track">
+        <div id="forming-progress-fill"></div>
+      </div>
+      <div id="forming-grid" class="forming-grid"></div>
+    </div>
+  </section>
+
+  <!-- 11. FACILITY & INFRASTRUCTURE GALLERY -->
+  <section id="sec-gallery" data-label="GALLERY" class="sec-pad bg-white">
+    <div class="container">
+      <div class="sec-head-row">
+        <div>
+          <div class="sec-tag">Facility &amp; Equipment Gallery</div>
+          <h2 class="sec-h2">Shop-Floor &amp; Inspection Plates</h2>
+        </div>
+        <p style="font-size:13px;color:var(--muted);max-width:400px;margin:0;">
+          Click any plate to inspect facility specifications in the lightbox modal.
+        </p>
+      </div>
+      <div id="gallery-8-grid" class="gallery-8-grid"></div>
+    </div>
+  </section>
+
+  <!-- 12. ARCHITECTURAL CTA & FOOTER -->
+  <section id="sec-cta" data-label="GET QUOTE" class="sec-pad bg-slate drafting-grid">
+    <div class="container">
+      <div class="cta-architectural">
+        <div class="cta-grid">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--cobalt);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;">
+              START YOUR ENQUIRY
+            </div>
+            <h2 style="font-family:var(--font-display);font-size:clamp(34px, 4.5vw, 54px);font-weight:800;color:var(--navy);text-transform:uppercase;line-height:1.02;margin:0 0 14px 0;">
+              Have a Drawing Ready for Machining or Fabrication?
+            </h2>
+            <p style="font-size:15.5px;color:var(--ink);margin:0;line-height:1.65;border-left:4px solid var(--cobalt);padding-left:16px;max-width:660px;">
+              Share your CAD files (<strong>PDF, DWG, DXF, STEP, STP, IGES</strong>), material grade, and quantity. Our engineering desk will confirm feasibility, process routing, and quotation.
+            </p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <a href="contact.html" class="btn-cobalt" style="width:100%;padding:14px 24px;font-size:16px;">Request a Quote (RFQ) &rarr;</a>
+            <a href="quality.html" class="btn-outline-navy" style="width:100%;padding:13px 24px;">View Quality &amp; Inspection</a>
+            <a href="industries.html" class="btn-outline-navy" style="width:100%;padding:13px 24px;border-color:var(--border);color:var(--cobalt);">Explore Industries We Serve &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cols">
+        <div>
+          <a href="index.html" class="logo-lockup">
+            <span class="logo-brand-text" style="font-size:23px;">AATULYA</span>
+            <span class="logo-technova" style="font-size:9.5px;">TECHNOVA</span>
+            <span class="logo-tagline" style="font-size:7.5px;">&mdash; ENGINEERING A BRIGHTER TOMORROW &mdash;</span>
+          </a>
+          <p style="font-size:12.5px;color:var(--muted);margin:12px 0 0 0;line-height:1.6;">
+            From Raw Material to Finished Component &mdash; Complete Manufacturing Solutions as per Customer Requirements.
+          </p>
+          <div style="margin-top:14px;display:inline-flex;align-items:center;gap:10px;padding:8px 12px;background:var(--slate-50);border:1px solid var(--border);border-left:3px solid var(--cobalt);">
+            <svg width="34" height="34" style="width:34px;height:34px;" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ISO 9001:2015 Certified">
+              <circle cx="20" cy="20" r="18" fill="#041638" stroke="#009FE3" stroke-width="1.5"/>
+              <circle cx="20" cy="20" r="14" fill="none" stroke="#0066B3" stroke-width="1" stroke-dasharray="2 2"/>
+              <text x="20" y="17" text-anchor="middle" fill="#00B4F0" font-family="Plus Jakarta Sans, sans-serif" font-size="8" font-weight="800">ISO</text>
+              <text x="20" y="25" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="6.2" font-weight="700">9001:2015</text>
+              <path d="M14 29 L18 32 L26 26" stroke="#00B4F0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+            <div style="line-height:1.25;">
+              <div style="font-size:11.5px;font-weight:700;color:var(--navy);letter-spacing:0.04em;">ISO 9001:2015 CERTIFIED</div>
+              <div style="font-size:10px;color:var(--muted);">Quality Management System</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Capabilities</div>
+          <ul class="footer-links">
+            <li><a href="#sec-tour">CNC Machining</a></li>
+            <li><a href="#sec-fab">Sheet Metal Fabrication</a></li>
+            <li><a href="#sec-forming">Forging</a></li>
+            <li><a href="#sec-forming">Container Corner Blocks</a></li>
+            <li><a href="#sec-forming">Al Pressure Die Casting</a></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Navigation</div>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="facilities.html" style="color:var(--cobalt);font-weight:700;">Manufacturing Facilities</a></li>
+            <li><a href="industries.html">Industries We Serve</a></li>
+            <li><a href="quality.html">Quality &amp; Inspection</a></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Contact &amp; RFQ</div>
+          <p style="font-size:12.5px;color:var(--muted);margin:10px 0 6px 0;">Email: <a href="mailto:sales@aatulyatechnova.com" style="color:var(--cobalt);font-weight:600;">sales@aatulyatechnova.com</a></p>
+          <p style="font-size:12.5px;color:var(--muted);margin:0 0 14px 0;">Domain: aatulyatechnova.com</p>
+          <a href="contact.html" class="btn-cobalt" style="padding:8px 16px;font-size:13px;">Request a Quote</a>
+        </div>
+      </div>
+      <div style="margin-top:32px;padding-top:20px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:11.5px;color:var(--muted);">
+        <div>&copy; 2026 Aatulya Technova. All rights reserved.</div>
+        <div>All grades, capacities, treatments and certifications are subject to customer specification and order confirmation.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="fac-modal" class="lightbox-overlay" onclick="if(event.target===this) closeFacModal()">
+    <div class="lightbox-dialog">
+      <div style="background:var(--navy);color:var(--white);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;">
+        <span id="fm-code" style="font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--cyan);">FACILITY SPECIFICATION</span>
+        <button type="button" onclick="closeFacModal()" style="background:none;border:none;color:var(--white);font-family:var(--font-mono);font-size:12px;cursor:pointer;">CLOSE [X]</button>
+      </div>
+      <div style="padding:22px;">
+        <div class="img-16-10" style="border:1px solid var(--border);margin-bottom:16px;">
+          <img id="fm-img" src="" alt="Facility View" />
+        </div>
+        <h3 id="fm-title" style="font-family:var(--font-display);font-size:26px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:0 0 6px 0;"></h3>
+        <p id="fm-desc" style="font-size:13.5px;color:var(--muted);margin:0 0 18px 0;line-height:1.6;"></p>
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" onclick="closeFacModal()" class="btn-outline-navy" style="padding:8px 16px;font-size:13px;">Close</button>
+          <a href="contact.html" onclick="closeFacModal()" class="btn-cobalt" style="padding:8px 18px;font-size:13px;">Request a Quote &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vanilla JS Interactivity -->
+  <script>
+    function toggleMobileNav() {
+      var el = document.getElementById('mobile-nav');
+      if (el) el.classList.toggle('open');
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeFacModal();
+    });
+
+    // CNC Floor Tour
+    var stations = [
+      {
+        name: 'CNC Turning Center', capacity: 'Ø5 – 600 mm × up to 1200 mm',
+        img: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=80',
+        desc: 'High-precision CNC turning for shafts, spindles, bushings, sleeves, and flanges across steels, stainless steels, aluminium, copper, brass, and nickel alloys.',
+        parts: 'Shafts, Spindles, Pins, Bushings, Sleeves, Hubs',
+        alloys: 'EN8, EN19, EN24, SS 304/316, Al 6061, Brass, Copper, Inconel'
+      },
+      {
+        name: 'CNC VMC Machining', capacity: '10×10×10 mm to 3000×2000×700 mm',
+        img: 'https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=900&q=80',
+        desc: 'Wide-envelope vertical machining centers covering compact precision blocks up to heavy 3-meter structural plates, dies, and industrial housings.',
+        parts: 'Base Plates, Manifold Blocks, Housings, Brackets, Fixtures',
+        alloys: 'IS 2062, ASTM A36, SS 304/316, Al 6061/7075, P20, D2, H13'
+      },
+      {
+        name: 'CNC Vertical Turning (VTL)', capacity: 'Max Ø1500 mm × up to 1000 mm',
+        img: 'https://images.unsplash.com/photo-1533106497176-45ae19e68ba2?auto=format&fit=crop&w=900&q=80',
+        desc: 'Heavy-duty vertical turning lathes engineered for large-diameter rings, turbine spacers, gear blanks, and flanged housings.',
+        parts: 'Large Flanges, Rings, Gear Blanks, Valve Bodies, Drums',
+        alloys: 'ASTM A105, ASTM A216 WCB, EN24, SS 316L, 34CrNiMo6'
+      },
+      {
+        name: 'CNC Multi-Axis Machining', capacity: 'Max 400 × 400 × 400 mm',
+        img: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&q=80',
+        desc: 'Complex simultaneous multi-axis machining for intricate angular features, compound pockets, and single-setup tight-tolerance parts.',
+        parts: 'Complex Fittings, Multi-Port Manifolds, Precision Housings',
+        alloys: '17-4 PH, Al 2024/7075, Inconel 625/718, Tool Steels'
+      },
+      {
+        name: 'Gun Drilling', capacity: 'Drilling length up to 2500 mm',
+        img: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=900&q=80',
+        desc: 'Deep-hole gun drilling delivering high straightness and fine bore finish across long shafts, oil-gas sleeves, and hydraulic manifolds.',
+        parts: 'Long Drilled Shafts, Cooling Channels, Nozzles, Sleeves',
+        alloys: 'EN19/42CrMo4, EN24, SS 316/316L, Nickel Alloys'
+      }
+    ];
+
+    var activeStation = 0;
+
+    function buildStations() {
+      var rail = document.getElementById('station-rail');
+      if (!rail) return;
+      rail.innerHTML = stations.map(function (s, i) {
+        var act = i === activeStation;
+        return '<button type="button" class="station-btn ' + (act ? 'active' : '') + '" onclick="pickStation(' + i + ')">' +
+          '<div style="font-family:var(--font-display);font-size:21px;font-weight:700;text-transform:uppercase;">' + s.name + '</div>' +
+          '<div style="font-family:var(--font-mono);font-size:11px;opacity:0.85;margin-top:2px;">' + s.capacity + '</div>' +
+        '</button>';
+      }).join('');
+      renderStationPanel(activeStation);
+    }
+
+    function pickStation(idx) {
+      activeStation = idx;
+      buildStations();
+    }
+
+    function renderStationPanel(idx) {
+      var s = stations[idx];
+      var panel = document.getElementById('station-panel');
+      if (!s || !panel) return;
+      var fb = 'https://placehold.co/800x500/F4F7FA/041638?text=' + encodeURIComponent(s.name);
+      panel.innerHTML =
+        '<div class="fig-plate" style="margin-bottom:18px;">' +
+          '<div class="fig-plate-bar"><span>' + s.name.toUpperCase() + '</span><span>CNC STATION</span></div>' +
+          '<div class="img-16-10"><img src="' + s.img + '" data-fallback="' + fb + '" onerror="this.onerror=null;this.src=this.dataset.fallback;" alt="' + s.name + '" /></div>' +
+        '</div>' +
+        '<h3 style="font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:0 0 6px 0;">' + s.name + '</h3>' +
+        '<div style="font-family:var(--font-mono);font-size:12.5px;font-weight:700;color:var(--cobalt);margin-bottom:10px;">' + s.capacity + '</div>' +
+        '<p style="font-size:14px;color:var(--ink);margin:0;line-height:1.6;">' + s.desc + '</p>' +
+        '<div class="spec-grid-2">' +
+          '<div class="spec-box"><div class="spec-box-lbl">Typical Components</div><div style="font-size:12.5px;color:var(--navy);font-weight:600;">' + s.parts + '</div></div>' +
+          '<div class="spec-box"><div class="spec-box-lbl">Applicable Alloys</div><div style="font-size:12.5px;color:var(--muted);font-family:var(--font-mono);">' + s.alloys + '</div></div>' +
+        '</div>';
+    }
+
+    // Millimeter Envelope Fit-Checker
+    var fitMode = 'cyl';
+
+    function setFitMode(mode) {
+      fitMode = mode;
+      document.getElementById('fit-mode-cyl').classList.toggle('active', mode === 'cyl');
+      document.getElementById('fit-mode-box').classList.toggle('active', mode === 'box');
+      document.getElementById('fit-inputs-cyl').style.display = mode === 'cyl' ? 'grid' : 'none';
+      document.getElementById('fit-inputs-box').style.display = mode === 'box' ? 'grid' : 'none';
+      runFitCheck();
+    }
+
+    function runFitCheck() {
+      var resEl = document.getElementById('fit-results');
+      if (!resEl) return;
+      var checks = [];
+      if (fitMode === 'cyl') {
+        var dia = parseFloat(document.getElementById('fit-dia').value) || 0;
+        var len = parseFloat(document.getElementById('fit-len').value) || 0;
+        checks = [
+          { name: 'CNC Turning', ok: dia >= 5 && dia <= 600 && len > 0 && len <= 1200, spec: 'Ø5–600 × 1200 mm' },
+          { name: 'CNC VTL', ok: dia > 0 && dia <= 1500 && len > 0 && len <= 1000, spec: 'Max Ø1500 × 1000 mm' },
+          { name: 'Gun Drilling', ok: len > 0 && len <= 2500, spec: 'Length up to 2500 mm' }
+        ];
+      } else {
+        var x = parseFloat(document.getElementById('fit-x').value) || 0;
+        var y = parseFloat(document.getElementById('fit-y').value) || 0;
+        var z = parseFloat(document.getElementById('fit-z').value) || 0;
+        var dims = [x, y, z].sort(function (a, b) { return b - a; });
+        var vmcOk = dims[0] >= 10 && dims[1] >= 10 && dims[2] >= 10 && dims[0] <= 3000 && dims[1] <= 2000 && dims[2] <= 700;
+        var multiOk = dims[0] > 0 && dims[0] <= 400 && dims[1] <= 400 && dims[2] <= 400;
+        checks = [
+          { name: 'CNC VMC Machining', ok: vmcOk, spec: '10×10×10 to 3000×2000×700 mm' },
+          { name: 'CNC Multi-Axis', ok: multiOk, spec: 'Max 400×400×400 mm' }
+        ];
+      }
+      resEl.innerHTML = checks.map(function (c) {
+        return '<div class="fit-res-card ' + (c.ok ? 'pass' : 'fail') + '">' +
+          '<div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:' + (c.ok ? 'var(--emerald)' : 'var(--muted)') + ';">' + (c.ok ? 'WITHIN ENVELOPE' : 'OUTSIDE ENVELOPE') + '</div>' +
+          '<div style="font-family:var(--font-display);font-size:19px;font-weight:700;color:var(--navy);text-transform:uppercase;">' + c.name + '</div>' +
+          '<div style="font-family:var(--font-mono);font-size:11px;color:var(--muted);">' + c.spec + '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    // Strict Route-Based Material Compatibility Switcher
+    var matRoutes = {
+      cnc: [
+        { name: 'Carbon & Alloy Steel', g: 'IS 2062 E250/E350/E410; EN8/C45; EN9; EN19/42CrMo4; EN24/817M40; ASTM A36; ASTM A105; ASTM A216 WCB; IS 1079; IS 5986.' },
+        { name: 'Stainless Steel', g: 'SS 304/304L; 316/316L; 321; 310/310S; 410; 420; 430; 17-4 PH; 904L; 440C.' },
+        { name: 'Aluminium', g: '1050; 1060; 1100; 2014; 2024; 3003; 5052; 5083; 6061; 6063; 6082; 7075; LM6; ADC12.' },
+        { name: 'Copper', g: 'C11000 (ETP); C10100; C10200; C12200; C14500.' },
+        { name: 'Brass', g: 'CZ121/CW614N; CZ122 (confirm exact spec); C26000; C26800; C36000; C46400; C48500.' },
+        { name: 'Special Nickel Alloys', g: 'Inconel 600/601/625/718/X-750; Monel 400/K-500; Hastelloy C-276/C-22/B-2.' },
+        { name: 'Engineering & Tool Steels', g: 'EN31/100Cr6; EN36/655M13; EN353; 16MnCr5; 20MnCr5; 34CrNiMo6; H13; D2; OHNS; P20.' }
+      ],
+      fab: [
+        { name: 'Carbon Steel / Mild Steel', g: 'IS 2062 E250; IS 2062 E350; IS 2062 E410; ASTM A36; IS 1079 (sheet); IS 5986 (hot rolled sheet/strip).' },
+        { name: 'Engineering Alloy Steel (where offered)', g: 'EN8/C45; EN9; EN19/42CrMo4; EN24/817M40.' },
+        { name: 'Stainless Steel', g: 'SS 304; 304L; 316; 316L; 321; 310/310S; 410; 420; 430; 904L.' }
+      ]
+    };
+
+    function switchMatRoute(mode) {
+      document.getElementById('mr-btn-cnc').classList.toggle('active', mode === 'cnc');
+      document.getElementById('mr-btn-fab').classList.toggle('active', mode === 'fab');
+      var grid = document.getElementById('mat-route-grid');
+      if (!grid) return;
+      grid.innerHTML = matRoutes[mode].map(function (m) {
+        return '<div class="mat-compat-card">' +
+          '<div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:var(--cobalt);margin-bottom:4px;">MATERIAL FAMILY</div>' +
+          '<div style="font-family:var(--font-display);font-size:21px;font-weight:700;color:var(--navy);text-transform:uppercase;margin-bottom:6px;">' + m.name + '</div>' +
+          '<div style="font-family:var(--font-mono);font-size:11.5px;color:var(--muted);line-height:1.55;">' + m.g + '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    // Forming, Hardware & Finishing Capabilities
+    var formingItems = [
+      { code: 'FORGING', title: 'Forging Facilities', desc: 'Open Die, Closed Die & Ring Forging to customer drawings and specifications.', img: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=700&q=80' },
+      { code: 'CORNER BLOCKS', title: 'Container Corner Blocks', desc: 'Manufacturing / sourcing of container corner blocks per specifications.', img: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=700&q=80' },
+      { code: 'DIE CASTING', title: 'Al Pressure Die Casting', desc: 'Custom aluminium pressure die castings per drawings & samples.', img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80' },
+      { code: 'FINISHING & CMM', title: 'Surface Treatment & CMM', desc: 'Plating, anodizing, heat treatment & in-house CMM inspection.', img: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=700&q=80' }
+    ];
+
+    function buildForming() {
+      var grid = document.getElementById('forming-grid');
+      if (!grid) return;
+      grid.innerHTML = formingItems.map(function (p, i) {
+        var fb = 'https://placehold.co/640x400/F4F7FA/041638?text=' + encodeURIComponent(p.title);
+        return '<article id="p-card-' + i + '" class="forming-card ' + (i === 0 ? 'active' : '') + '" onclick="activateForming(' + i + ')">' +
+          '<div class="fig-plate" style="border:none;border-bottom:1px solid var(--border);">' +
+            '<div class="fig-plate-bar"><span>' + p.code + '</span><span>CAPABILITY</span></div>' +
+            '<div class="img-16-10"><img src="' + p.img + '" data-fallback="' + fb + '" onerror="this.onerror=null;this.src=this.dataset.fallback;" alt="' + p.title + '" /></div>' +
+          '</div>' +
+          '<div style="padding:14px;">' +
+            '<div style="font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--navy);text-transform:uppercase;margin-bottom:4px;">' + p.title + '</div>' +
+            '<div style="font-size:12px;color:var(--muted);">' + p.desc + '</div>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+    }
+
+    function activateForming(idx) {
+      var fill = document.getElementById('forming-progress-fill');
+      var badge = document.getElementById('forming-status-badge');
+      if (fill) fill.style.width = ((idx + 1) * 25) + '%';
+      if (badge && formingItems[idx]) badge.textContent = formingItems[idx].code;
+      for (var i = 0; i < formingItems.length; i++) {
+        var c = document.getElementById('p-card-' + i);
+        if (c) c.classList.toggle('active', i === idx);
+      }
+    }
+
+    // Facility Gallery & Lightbox
+    var galItems = [
+      { tag: 'VMC BAY', title: 'Large-Envelope VMC Machining', img: 'https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=800&q=80', desc: 'Machining components from 10×10×10 mm up to 3000×2000×700 mm.' },
+      { tag: 'TURNING', title: 'Precision CNC Turning', img: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80', desc: 'Turning diameters from 5 mm minimum to 600 mm maximum; length up to 1200 mm.' },
+      { tag: 'SHEET METAL', title: 'Laser & Waterjet Cutting', img: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=800&q=80', desc: 'Mild Steel (MS) and Stainless Steel (SS) cutting, bending, and fabrication.' },
+      { tag: 'VTL BAY', title: 'Vertical Turning (CNC VTL)', img: 'https://images.unsplash.com/photo-1533106497176-45ae19e68ba2?auto=format&fit=crop&w=800&q=80', desc: 'Large-diameter rings and housings up to Ø1500 mm × 1000 mm length.' },
+      { tag: 'FORGING', title: 'Forging', img: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80', desc: 'Open die, closed die, and ring forging per customer specifications.' },
+      { tag: 'LOGISTICS', title: 'Container Corner Blocks', img: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80', desc: 'Container corner blocks and related hardware per customer specifications.' },
+      { tag: 'DIE CASTING', title: 'Al Pressure Die Casting', img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80', desc: 'Custom aluminium pressure die castings per drawings & samples.' },
+      { tag: 'QUALITY LAB', title: 'Metrology & In-House CMM', img: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=80', desc: 'Calipers, micrometers, bore/height gauges, in-house CMM & MTC.' }
+    ];
+
+    function buildGallery8() {
+      var grid = document.getElementById('gallery-8-grid');
+      if (!grid) return;
+      grid.innerHTML = galItems.map(function (g, i) {
+        var fb = 'https://placehold.co/640x400/F4F7FA/041638?text=' + encodeURIComponent(g.title);
+        return '<article class="gal-card" onclick="openFacModal(' + i + ')">' +
+          '<div class="fig-plate" style="border:none;border-bottom:1px solid var(--border);">' +
+            '<div class="fig-plate-bar"><span>' + g.tag + '</span><span>FACILITY</span></div>' +
+            '<div class="img-16-10"><img src="' + g.img + '" data-fallback="' + fb + '" onerror="this.onerror=null;this.src=this.dataset.fallback;" alt="' + g.title + '" /></div>' +
+          '</div>' +
+          '<div style="padding:14px;">' +
+            '<div style="font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--navy);text-transform:uppercase;margin-bottom:4px;">' + g.title + '</div>' +
+            '<div style="font-size:12px;color:var(--muted);">' + g.desc + '</div>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+    }
+
+    function openFacModal(idx) {
+      var g = galItems[idx];
+      if (!g) return;
+      document.getElementById('fm-code').textContent = g.tag;
+      document.getElementById('fm-img').src = g.img;
+      document.getElementById('fm-title').textContent = g.title;
+      document.getElementById('fm-desc').textContent = g.desc;
+      document.getElementById('fac-modal').classList.add('open');
+    }
+
+    function closeFacModal() {
+      document.getElementById('fac-modal').classList.remove('open');
+    }
+
+    buildStations();
+    runFitCheck();
+    switchMatRoute('cnc');
+    buildForming();
+    buildGallery8();
+
+    (function initScroll() {
+      var fillEl = document.getElementById('scroll-progress-fill');
+      var countersRun = false;
+
+      function onScroll() {
+        var top = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var maxScroll = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        var ratio = maxScroll > 0 ? Math.min(1, Math.max(0.03, top / maxScroll)) : 0.04;
+        if (fillEl) fillEl.style.transform = 'scaleX(' + ratio + ')';
+
+        var pSec = document.getElementById('sec-forming');
+        if (pSec) {
+          var pRect = pSec.getBoundingClientRect();
+          var vh = window.innerHeight || 800;
+          if (pRect.top < vh * 0.8 && pRect.bottom > vh * 0.2) {
+            var span = Math.max(1, pRect.height + vh * 0.2);
+            var prog = Math.min(0.99, Math.max(0, (vh * 0.7 - pRect.top) / span));
+            activateForming(Math.min(3, Math.floor(prog * 4)));
+          }
+        }
+
+        if (!countersRun) {
+          var strip = document.getElementById('cap-strip');
+          if (strip && strip.getBoundingClientRect().top < window.innerHeight) {
+            countersRun = true;
+            document.querySelectorAll('.count-val').forEach(function (el) {
+              var target = parseInt(el.getAttribute('data-to'), 10);
+              if (!target) return;
+              var t0 = performance.now();
+              function frame(now) {
+                var p = Math.min(1, (now - t0) / 800);
+                el.textContent = Math.round((1 - Math.pow(1 - p, 3)) * target);
+                if (p < 1) requestAnimationFrame(frame);
+                else el.textContent = target;
+              }
+              requestAnimationFrame(frame);
+            });
+          }
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+</body>
+</html>
