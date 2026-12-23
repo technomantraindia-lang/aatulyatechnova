@@ -38,7 +38,20 @@
       margin: 0; padding: 0;
       background-color: var(--white); color: var(--ink);
       font-family: var(--font-sans); line-height: 1.55;
-      overflow-x: hidden; -webkit-font-smoothing: antialiased;
+      overflow-x: hidden; word-spacing: 0.07em; letter-spacing: 0.01em; -webkit-font-smoothing: antialiased;
+    }
+
+    p, li, td, .hero-sub, .sec-intro, .svc-card-desc, .svc-card-list {
+      word-spacing: 0.08em;
+      letter-spacing: 0.015em;
+    }
+
+    h1, h2, h3, h4,
+    .hero-h1, .sec-h2, .svc-card-title, .cap-metric, .sum-val,
+    .btn-cobalt, .btn-outline-navy, .data-table th, .treat-box-head,
+    [style*="Barlow Condensed"], [style*="--font-display"] {
+      word-spacing: 0.14em;
+      letter-spacing: 0.025em;
     }
 
     section, header, footer, article, aside, div, img, svg { opacity: 1; }
@@ -260,9 +273,7 @@
     </div>
     <div class="container header-main">
       <a href="index.html" class="logo-lockup" aria-label="Aatulya Technova Home">
-        <span class="logo-brand-text">AATULYA</span>
-        <span class="logo-technova">TECHNOVA</span>
-        <span class="logo-tagline">&mdash; ENGINEERING A BRIGHTER TOMORROW &mdash;</span>
+        <img src="logo-transparent.png" alt="Aatulya Technova — Engineering a Brighter Tomorrow" style="height:54px;width:auto;display:block;" />
       </a>
       <nav class="nav-links" aria-label="Main Navigation">
         <a href="index.html">Home</a>
@@ -488,10 +499,8 @@
       <div class="footer-cols">
         <div>
           <a href="index.html" class="logo-lockup">
-            <span class="logo-brand-text" style="font-size:23px;">AATULYA</span>
-            <span class="logo-technova" style="font-size:9.5px;">TECHNOVA</span>
-            <span class="logo-tagline" style="font-size:7.5px;">&mdash; ENGINEERING A BRIGHTER TOMORROW &mdash;</span>
-          </a>
+        <img src="logo-transparent.png" alt="Aatulya Technova — Engineering a Brighter Tomorrow" style="height:48px;width:auto;display:block;" />
+      </a>
           <p style="font-size:12.5px;color:var(--muted);margin:12px 0 0 0;line-height:1.6;">
             From Raw Material to Finished Component &mdash; Complete Manufacturing Solutions as per Customer Requirements.
           </p>
@@ -532,7 +541,8 @@
         <div>
           <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Contact &amp; RFQ</div>
           <p style="font-size:12.5px;color:var(--muted);margin:10px 0 6px 0;">Email: <a href="mailto:sales@aatulyatechnova.com" style="color:var(--cobalt);font-weight:600;">sales@aatulyatechnova.com</a></p>
-          <p style="font-size:12.5px;color:var(--muted);margin:0 0 14px 0;">Domain: aatulyatechnova.com</p>
+          <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px 0;">Domain: aatulyatechnova.com</p>
+          <p style="font-size:12px;color:var(--muted);margin:0 0 14px 0;line-height:1.55;"><strong style="color:var(--navy);">AATULYA TECHNOVA PRIVATE LIMITED</strong><br />118, VIBRANT INDUSTRIAL PARK, Behind Odhav GIDC, Odhav, Ahmadabad City, Ahmedabad- 382415, Gujarat, India</p>
           <a href="contact.html" class="btn-cobalt" style="padding:8px 16px;font-size:13px;">Request a Quote</a>
         </div>
       </div>
