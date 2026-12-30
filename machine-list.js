@@ -170,7 +170,7 @@
     { id: 'lathe', name: 'Lathe Machines', note: 'Centre lathes for long and general turning work.', items: [
       { make: 'Atul', name: 'Lathe Machine', label: 'Center', size: '10′ 10″', unit: '', art: lathe(), photo: 'machine-lathe-ov4.jpg' },
       { make: 'Assembled', name: 'Lathe Machine', label: 'Center', size: '9′ 10″', unit: '', art: lathe(), photo: 'machine-lathe-ov0.jpg' },
-      { make: 'Shiyoni', name: 'Lathe Machine', label: 'Center', size: '7′ 12″', unit: '', art: lathe(), photo: 'machine-cnc-1.jpg' },
+      { make: 'Shiyoni', name: 'Lathe Machine', label: 'Center', size: '7′ 12″', unit: '', art: lathe(), photo: 'machine-lathe-colchester.jpg' },
       { make: 'Sagar', name: 'Lathe Machine', label: 'Center', size: '7′ 10″', unit: '', art: lathe(), photo: 'machine-lathe-ov4.jpg' }
     ] },
     { id: 'drill', name: 'Drilling & Tapping', note: 'Hole drilling and thread tapping.', items: [
