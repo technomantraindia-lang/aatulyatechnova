@@ -1,0 +1,73 @@
+/* Machine list section on facilities.html (uses the page's colour variables) */
+#sec-machines { scroll-margin-top: 90px; }
+
+.ml-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+.ml-tab {
+  font-family: var(--font-display); font-size: 15px; font-weight: 700; text-transform: uppercase;
+  color: var(--navy); background: var(--white); border: 1px solid var(--border); padding: 9px 16px; cursor: pointer;
+}
+.ml-tab b { color: var(--cobalt); margin-left: 4px; }
+.ml-tab:hover { border-color: var(--navy); }
+.ml-tab[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--white); }
+.ml-tab[aria-pressed="true"] b { color: var(--cyan); }
+
+.ml-group { display: grid; grid-template-columns: 1fr; gap: 20px; }
+.ml-group[hidden] { display: none; }
+.ml-group + .ml-group { margin-top: 48px; }
+
+.ml-panel { background: var(--navy); color: var(--white); border-bottom: 4px solid var(--cyan); }
+.ml-panel-inner { padding: 22px 24px; }
+.ml-count { font-family: var(--font-display); font-size: 56px; font-weight: 800; line-height: 1; color: var(--cyan); }
+.ml-panel h3 { font-family: var(--font-display); font-size: 28px; font-weight: 700; text-transform: uppercase; line-height: 1.08; margin: 8px 0; }
+.ml-panel p { font-size: 13px; color: #C9D6E8; margin: 0; }
+
+@media (min-width: 1024px) {
+  .ml-group { grid-template-columns: 270px 1fr; gap: 24px; }
+  .ml-panel { border-bottom: none; clip-path: polygon(0 0, 100% 0, calc(100% - 34px) 100%, 0 100%); }
+  .ml-panel-inner { position: sticky; top: 100px; padding: 28px 40px 28px 26px; }
+}
+
+.ml-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 18px; align-content: start; }
+@media (min-width: 600px) { .ml-cards { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1200px) { .ml-cards { grid-template-columns: repeat(3, 1fr); } }
+
+.ml-card { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--border); transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; }
+.ml-card:hover { border-color: var(--cobalt); transform: translateY(-3px); box-shadow: 0 14px 28px rgba(4, 22, 56, 0.1); }
+
+.ml-pic { aspect-ratio: 16 / 10; background: linear-gradient(180deg, #F8FAFC 0 72%, #E9EEF4 72% 100%); overflow: hidden; }
+.ml-pic svg { display: block; width: 100%; height: 100%; padding: 8px 10px 4px; }
+.ml-pic img { width: 100%; height: 100%; object-fit: cover; }
+
+/* slanted name tag that overlaps the picture */
+.ml-name {
+  position: relative; align-self: flex-start; margin-top: -18px; min-width: 62%; max-width: 94%;
+  background: var(--cobalt); color: var(--white); padding: 8px 34px 9px 16px;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 100%, 0 100%);
+}
+.ml-make { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #CDEBFB; }
+.ml-name h4 { font-family: var(--font-display); font-size: 20px; font-weight: 700; text-transform: uppercase; line-height: 1.1; margin: 0; }
+
+.ml-spec { margin-top: auto; padding: 14px 16px 16px; }
+.ml-label { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.ml-size { display: block; font-family: var(--font-display); font-size: 29px; font-weight: 700; color: var(--navy); line-height: 1.15; }
+.ml-size small { font-size: 17px; color: var(--cobalt); }
+
+.ml-note { font-size: 12px; color: var(--muted); margin: 24px 0 0; }
+
+@media (prefers-reduced-motion: reduce) { .ml-card { transition: none; } .ml-card:hover { transform: none; } }
+
+@media (min-width: 1200px) { .ml-cards-4 { grid-template-columns: repeat(4, 1fr); } }
+
+.ml-credits { font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+.ml-credits summary { cursor: pointer; }
+.ml-credits a { text-decoration: underline; }
+
+/* product shots on white: show the whole machine, clear of the name tag */
+.ml-pic-whole { background: #FFFFFF; }
+.ml-pic-whole img { object-fit: contain; padding: 0 0 18px; }
+.ml-pic-whole img { transform: scale(1.16); }
+
+/* measuring instruments (below the gallery plates) */
+.ml-subhead { font-family: var(--font-display); font-size: 30px; font-weight: 700; text-transform: uppercase; color: var(--navy); margin: 56px 0 20px; padding-top: 32px; border-top: 1px solid var(--border); }
+.ml-pic-tool { background: #FFFFFF; }
+.ml-pic-tool img { object-fit: contain; padding: 8px 8px 22px; }

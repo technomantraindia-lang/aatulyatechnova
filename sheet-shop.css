@@ -1,0 +1,53 @@
+/* Sheet metal machines section (uses the page's colour variables) */
+#sec-sm-machines { scroll-margin-top: 90px; }
+
+.ss-title { font-family: var(--font-display); font-size: 28px; font-weight: 700; text-transform: uppercase; color: var(--navy); line-height: 1.1; margin: 0 0 18px; padding-left: 14px; border-left: 5px solid var(--cyan); }
+.ss-title-next { margin-top: 48px; }
+/* whole machine on white, never cropped */
+.ss-machine { height: 230px; padding: 10px; background: var(--white); border-bottom: 1px solid var(--border); }
+.ss-machine img { display: block; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+
+.ss-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 20px; }
+@media (min-width: 900px) { .ss-cards { grid-template-columns: repeat(3, 1fr); } }
+.ss-card { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--border); }
+
+.ss-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--cobalt); color: var(--white); padding: 14px 18px; }
+.ss-kw { font-family: var(--font-display); font-size: 52px; font-weight: 800; line-height: 1; white-space: nowrap; }
+.ss-kw small { font-size: 22px; margin-left: 4px; }
+.ss-make { font-size: 13.5px; font-weight: 700; text-align: right; }
+.ss-make span { display: block; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #CDEBFB; }
+
+.ss-label { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.ss-bed { padding: 16px 18px; border-bottom: 1px solid var(--border); }
+.ss-size { display: block; font-family: var(--font-display); font-size: 30px; font-weight: 700; color: var(--navy); line-height: 1.2; }
+.ss-size small { font-size: 17px; color: var(--cobalt); }
+.ss-floor { height: 70px; margin-top: 10px; border: 1px dashed var(--border); background: var(--slate-50); }
+.ss-floor i { display: block; background: rgba(0, 102, 179, 0.18); border: 2px solid var(--cobalt); }
+
+.ss-cuts { padding: 16px 18px 18px; }
+.ss-cut { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; margin-top: 12px; font-size: 12.5px; }
+.ss-cut b { font-family: var(--font-display); font-size: 21px; color: var(--navy); }
+.ss-bar { width: 100%; height: 7px; background: var(--slate-100); }
+.ss-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--navy), var(--cobalt), var(--cyan)); }
+
+.ss-features { display: grid; grid-template-columns: 1fr; gap: 20px; }
+@media (min-width: 1024px) { .ss-features { grid-template-columns: repeat(2, 1fr); } }
+.ss-feature { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--border); }
+.ss-photo { height: 320px; padding: 18px; background: var(--white); }
+.ss-photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.ss-info { padding: 20px 22px 8px; border-top: 4px solid var(--cyan); }
+.ss-info h3 { font-family: var(--font-display); font-size: 26px; font-weight: 700; text-transform: uppercase; color: var(--navy); line-height: 1.1; margin: 0; }
+.ss-big { display: block; font-family: var(--font-display); font-size: 52px; font-weight: 800; color: var(--cobalt); line-height: 1.1; margin-top: 6px; }
+.ss-big small { font-size: 22px; }
+.ss-by { display: block; font-size: 13px; color: var(--muted); }
+.ss-by b { color: var(--navy); }
+.ss-info dl { margin: 14px 0 0; }
+.ss-info dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 11px 0; border-top: 1px solid var(--border); }
+.ss-info dt { font-size: 13px; color: var(--muted); }
+.ss-info dd { margin: 0; font-size: 14px; font-weight: 700; color: var(--navy); }
+
+.ss-note { font-size: 12px; color: var(--muted); margin: 24px 0 0; }
+
+/* the SIL picture has a wide empty border of its own */
+.ss-machine { overflow: hidden; }
+.ss-machine img[src="machine-laser-sil.png"] { transform: scale(1.5) translateY(-4%); }

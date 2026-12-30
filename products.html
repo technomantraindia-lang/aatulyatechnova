@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products | Container Corner Blocks (TL, TR, BL, BR) | Aatulya Technova</title>
+  <meta name="description" content="Container corner blocks from Aatulya Technova: Top Left, Top Right, Bottom Left and Bottom Right types to ISO 1161 or your drawing. See the 3D model, size and specification, and request a quote." />
+
+  <!-- Industrial Typography with Clean System Fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- 3D container in the banner -->
+  <script src="three-lite.min.js" defer></script>
+  <script src="corner-block-3d.js" defer></script>
+
+  <style>
+    /* =====================================================================
+       1. DESIGN SYSTEM & STRICT LIGHT-THEME INDUSTRIAL PALETTE
+       ===================================================================== */
+    :root {
+      --navy: #041638;
+      --cobalt: #0066B3;
+      --cyan: #009FE3;
+      --emerald: #047857;
+      --amber: #B45309;
+      --white: #FFFFFF;
+      --slate-50: #F4F7FA;
+      --slate-100: #E9EEF4;
+      --border: #D8DEE6;
+      --ink: #1E293B;
+      --muted: #475569;
+      --font-display: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --max-w: 1360px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background-color: var(--white); color: var(--ink); }
+    body {
+      margin: 0; padding: 0;
+      background-color: var(--white); color: var(--ink);
+      font-family: var(--font-sans); line-height: 1.55;
+      overflow-x: hidden; word-spacing: 0.07em; letter-spacing: 0.01em; -webkit-font-smoothing: antialiased;
+    }
+
+    p, li, td, .hero-sub, .sec-intro, .svc-card-desc, .svc-card-list {
+      word-spacing: 0.08em;
+      letter-spacing: 0.015em;
+    }
+
+    h1, h2, h3, h4,
+    .hero-h1, .sec-h2, .svc-card-title, .cap-metric, .sum-val,
+    .btn-cobalt, .btn-outline-navy, .data-table th, .treat-box-head,
+    [style*="Barlow Condensed"], [style*="--font-display"] {
+      word-spacing: 0.14em;
+      letter-spacing: 0.025em;
+    }
+
+    section, header, footer, article, aside, div, img, svg { opacity: 1; }
+    svg { max-width: 100%; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+
+    .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 20px; }
+    @media (min-width: 768px) { .container { padding: 0 32px; } }
+
+    .drafting-grid {
+      background-image:
+        linear-gradient(to right, rgba(4, 22, 56, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(4, 22, 56, 0.032) 1px, transparent 1px);
+      background-size: 42px 42px;
+    }
+
+    /* Unified 16:10 Engineering Figure Plates */
+    .fig-plate { background-color: var(--white); border: 1px solid var(--border); display: flex; flex-direction: column; }
+    .fig-plate-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 11px; background-color: var(--slate-50); border-bottom: 1px solid var(--border);
+      font-size: 10.5px; font-weight: 700;
+      letter-spacing: 0.05em; color: var(--navy); text-transform: uppercase;
+    }
+    .fig-plate-bar span:last-child { color: var(--cobalt); }
+    .img-16-10 { position: relative; width: 100%; aspect-ratio: 16 / 10; background-color: var(--slate-100); overflow: hidden; }
+    .img-16-10 img { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.03) saturate(0.95); transition: transform 0.35s ease; }
+    .fig-plate:hover .img-16-10 img { transform: scale(1.025); }
+
+    /* Top Utility Bar & Sticky Header */
+    .top-utility { background-color: var(--slate-50); border-bottom: 1px solid var(--border); font-size: 12px; color: var(--ink); }
+    .top-utility-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 7px; padding-bottom: 7px; }
+    .utility-group { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+    .site-header { position: sticky; top: 0; z-index: 60; background-color: rgba(255, 255, 255, 0.98); border-bottom: 1px solid var(--border); }
+    .scroll-progress-bar { width: 100%; height: 3px; background-color: var(--slate-100); overflow: hidden; }
+    #scroll-progress-fill {
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--cobalt) 55%, var(--cyan) 100%);
+      transform-origin: left center; transform: scaleX(0.04); transition: transform 0.08s linear;
+    }
+    .header-main { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-top: 8px; padding-bottom: 8px; }
+    .logo-lockup { display: inline-flex; flex-direction: column; line-height: 1; flex-shrink: 0; }
+    .logo-brand-text { font-family: var(--font-display); font-size: 26px; font-weight: 800; letter-spacing: 0.05em; color: var(--navy); text-transform: uppercase; line-height: 0.96; }
+    .logo-technova { font-family: var(--font-sans); font-size: 10.5px; font-weight: 700; letter-spacing: 0.36em; color: var(--cobalt); text-transform: uppercase; margin-top: 3px; }
+    .logo-tagline { font-size: 8.5px; font-weight: 700; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; margin-top: 4px; }
+
+    .nav-links { display: none; align-items: center; gap: 18px; font-size: 13px; font-weight: 600; color: var(--navy); }
+    @media (min-width: 1180px) { .nav-links { display: flex; } }
+    .nav-links a { padding: 6px 0; border-bottom: 2px solid transparent; transition: color 0.15s ease, border-color 0.15s ease; }
+    .nav-links a:hover, .nav-links a.active { color: var(--cobalt); border-bottom-color: var(--cobalt); }
+    .nav-dropdown { position: relative; }
+    .nav-dropdown-panel { display: none; position: absolute; top: 100%; left: 0; width: 320px; background-color: var(--white); border: 1px solid var(--border); box-shadow: 0 12px 26px rgba(4, 22, 56, 0.08); z-index: 70; }
+    .nav-dropdown:hover .nav-dropdown-panel,
+    .nav-dropdown:focus-within .nav-dropdown-panel { display: block; }
+    .nav-dropdown-panel a { display: block; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+    .nav-dropdown-panel a:last-child { border-bottom: none; }
+    .nav-dropdown-panel a:hover { background-color: var(--slate-100); }
+
+    .header-right { display: flex; align-items: center; gap: 10px; }
+
+    .btn-cobalt {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background-color: var(--cobalt); color: var(--white);
+      font-family: var(--font-display); font-size: 15px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em; padding: 11px 22px;
+      border: 1px solid var(--cobalt); cursor: pointer; transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-cobalt:hover { background-color: var(--navy); border-color: var(--navy); }
+
+    .btn-outline-navy {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background-color: var(--white); color: var(--navy);
+      font-family: var(--font-display); font-size: 15px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em; padding: 11px 22px;
+      border: 1px solid var(--navy); cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-outline-navy:hover { background-color: var(--navy); color: var(--white); }
+
+    .mobile-toggle { display: inline-flex; align-items: center; justify-content: center; padding: 8px 10px; background-color: var(--white); border: 1px solid var(--border); color: var(--navy); cursor: pointer; }
+    @media (min-width: 1180px) { .mobile-toggle { display: none; } }
+    .mobile-nav { display: none; background-color: var(--white); border-top: 1px solid var(--border); padding: 10px 20px 18px; }
+    .mobile-nav.open { display: block; }
+    .mobile-nav a { display: block; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 14px; font-weight: 600; color: var(--navy); }
+
+    /* Breadcrumb, Hero & 4-Column Ticker */
+    .breadcrumb-strip { background-color: var(--slate-50); border-bottom: 1px solid var(--border); padding: 10px 0; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+    .breadcrumb-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+
+    .hero-wrap { background-color: var(--white); border-bottom: 1px solid var(--border); }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 36px; padding-top: 42px; padding-bottom: 48px; align-items: center; }
+    @media (min-width: 1024px) { .hero-grid { grid-template-columns: 6.5fr 5.5fr; gap: 44px; padding-top: 56px; padding-bottom: 60px; } }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 9px; padding: 6px 12px;
+      background-color: #E0F2FE; border: 1px solid #BAE6FD;
+      font-size: 11px; font-weight: 700;
+      color: var(--cobalt); text-transform: uppercase; letter-spacing: 0.09em;
+    }
+    .hero-h1 { font-family: var(--font-display); font-size: clamp(36px, 4.8vw, 60px); font-weight: 800; color: var(--navy); text-transform: uppercase; line-height: 1.02; margin: 16px 0; }
+    .hero-h1 span { color: var(--cobalt); }
+    .hero-sub { font-size: 15px; color: var(--ink); font-weight: 500; line-height: 1.65; border-left: 4px solid var(--cobalt); padding-left: 16px; margin: 0 0 24px 0; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+    .summary-strip { background-color: var(--slate-50); border-top: 1px solid var(--border); }
+    .summary-grid { display: grid; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .summary-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .summary-grid { grid-template-columns: repeat(4, 1fr); } }
+    .sum-box { padding: 18px 16px; border-bottom: 1px solid var(--border); }
+    @media (min-width: 1024px) {
+      .sum-box { border-bottom: none; border-right: 1px solid var(--border); }
+      .sum-box:first-child { padding-left: 0; }
+      .sum-box:last-child { border-right: none; padding-right: 0; }
+    }
+    .sum-kicker { font-size: 10.5px; font-weight: 700; color: var(--cobalt); text-transform: uppercase; letter-spacing: 0.04em; }
+    .sum-val { font-family: var(--font-display); font-size: 24px; font-weight: 700; color: var(--navy); line-height: 1.15; margin-top: 4px; }
+
+    /* Sections */
+    .sec-pad { padding: 64px 0; border-bottom: 1px solid var(--border); }
+    @media (min-width: 1024px) { .sec-pad { padding: 80px 0; } }
+    .bg-white { background-color: var(--white); }
+    .bg-slate { background-color: var(--slate-50); }
+    .sec-head { padding-bottom: 22px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+    .sec-tag { font-size: 12px; font-weight: 700; color: var(--cobalt); text-transform: uppercase; letter-spacing: 0.1em; }
+    .sec-h2 { font-family: var(--font-display); font-size: clamp(30px, 4vw, 46px); font-weight: 700; color: var(--navy); text-transform: uppercase; line-height: 1.04; margin: 6px 0 0 0; }
+    .sec-intro { font-size: 14.5px; color: var(--muted); max-width: 780px; margin: 10px 0 0 0; }
+
+    /* Navy sections with a fine grid */
+    .navy-grid {
+      background-color: var(--navy); color: var(--white); border-bottom: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 42px 42px;
+    }
+    .navy-grid .sec-h2, .navy-grid .hero-h1 { color: var(--white); }
+    .navy-grid .btn-cobalt:hover { background-color: var(--white); border-color: var(--white); color: var(--navy); }
+    .navy-grid a:focus-visible, .hero-3d-btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+    /* Banner: a soft light behind the container */
+    .hero-navy { position: relative; }
+    .hero-navy::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 46% 62% at 50% 156px, rgba(0, 102, 179, 0.34), transparent 100%); }
+    .hero-navy > .container { position: relative; }
+    @media (min-width: 1024px) { .hero-navy::before { background: radial-gradient(ellipse 38% 68% at 74% 50%, rgba(0, 102, 179, 0.34), transparent 100%); } }
+    .hero-navy .hero-grid { gap: 0; padding-top: 0; padding-bottom: 0; }
+    .hero-navy .hero-badge { background-color: rgba(0, 159, 227, 0.12); border-color: rgba(0, 159, 227, 0.45); color: #7DD3FC; }
+    .hero-navy .hero-h1 span { color: var(--cyan); }
+    .hero-navy .hero-sub { color: #D5DFEC; border-left-color: var(--cyan); }
+    .hero-navy .hero-sub strong { color: var(--white); }
+    .hero-navy .btn-outline-navy { background-color: transparent; border-color: rgba(255, 255, 255, 0.55); color: var(--white); }
+    .hero-navy .btn-outline-navy:hover { background-color: var(--white); border-color: var(--white); color: var(--navy); }
+    .hero-copy { padding: 6px 0 44px; }
+
+    /* 3D container (corner-block-3d.js adds the canvas, the hint and the pause button) */
+    .hero-3d { position: relative; order: -1; height: clamp(250px, 80vw, 400px); margin: 0 -20px; }
+    .hero-3d img, .hero-3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .hero-3d img { object-fit: contain; }
+    .hero-3d canvas { visibility: hidden; cursor: grab; touch-action: pan-y; }
+    .hero-3d.is-live canvas { visibility: visible; }
+    .hero-3d.is-live img { opacity: 0; }
+    .hero-3d.is-dragging canvas { cursor: grabbing; }
+    .hero-3d-btn, .hero-3d-hint { display: none; position: absolute; bottom: 14px; }
+    .hero-3d.is-live .hero-3d-btn, .hero-3d.is-live .hero-3d-hint { display: flex; align-items: center; justify-content: center; height: 40px; }
+    .hero-3d-btn { right: 20px; width: 40px; padding: 0; background-color: rgba(4, 22, 56, 0.6); border: 1px solid rgba(255, 255, 255, 0.35); color: var(--white); cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; }
+    .hero-3d-btn:hover { background-color: var(--white); color: var(--navy); }
+    .hero-3d-hint { left: 20px; font-size: 12.5px; font-weight: 600; color: #B6C4D8; pointer-events: none; transition: opacity 0.3s ease; }
+    .hero-3d.was-dragged .hero-3d-hint { opacity: 0; }
+    @media (min-width: 1024px) {
+      .hero-navy .hero-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px; }
+      .hero-copy { padding: 48px 0; }
+      .hero-3d { order: 0; height: clamp(440px, 41vw, 580px); margin: 0 -32px 0 0; }
+      .hero-3d-btn { right: 32px; }
+    }
+    @media (min-width: 1200px) { .hero-3d-hint { left: auto; right: 84px; } }
+
+    /* Main product: the values stand around the picture, with lines to the parts they describe */
+    #sec-data { position: relative; overflow: hidden; }
+    #sec-data::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 34% at 50% 34%, rgba(0, 102, 179, 0.34), transparent 100%); }
+    #sec-data > .container { position: relative; }
+    .data-head { text-align: center; text-wrap: balance; }
+    .data-head .sec-h2 { font-size: clamp(34px, 4.6vw, 60px); font-weight: 800; margin: 0; }
+    .data-head p { font-size: 16px; color: #C3CFDF; line-height: 1.6; margin: 10px 0 0; }
+    .data-stage img { width: 150%; max-width: none; height: auto; margin: -10px 0 0 -25%; }
+    .data-leads { display: none; }
+    .data-list { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: dense; gap: 0 24px; margin: 0; }
+    .data-list div { padding: 13px 0 18px; border-top: 1px solid rgba(125, 211, 252, 0.35); }
+    .data-list div:nth-child(2), .data-list div:nth-child(6) { grid-column: 1 / -1; }
+    .data-list dt, .data-order dt { font-size: 12px; font-weight: 700; color: #7DD3FC; text-transform: uppercase; letter-spacing: 0.1em; }
+    .data-list dd { margin: 3px 0 0; font-size: 15px; font-weight: 500; color: #C3CFDF; line-height: 1.4; }
+    .data-list b { font-family: var(--font-display); font-size: clamp(30px, 3vw, 40px); font-weight: 700; color: var(--white); line-height: 1.1; letter-spacing: 0.015em; }
+    .data-list span { display: block; }
+    .data-order { display: flex; flex-wrap: wrap; max-width: 560px; margin: 14px auto 0; border: 1px solid rgba(125, 211, 252, 0.35); }
+    .data-order dl { flex: 1 1 200px; display: flex; align-items: center; justify-content: center; gap: 14px; margin: 0; padding: 14px 20px; }
+    .data-order dd { margin: 0; font-family: var(--font-display); font-size: 22px; font-weight: 700; line-height: 1.1; }
+    .data-order .btn-cobalt { flex: 1 1 260px; padding: 16px 20px; }
+    @media (min-width: 640px) {
+      .data-stage img { width: 116%; margin: -20px 0 0 -8%; }
+      .data-list { grid-template-columns: repeat(3, 1fr); }
+      .data-list div:nth-child(2), .data-list div:nth-child(6) { grid-column: auto; }
+    }
+    @media (min-width: 1024px) {
+      #sec-data::before { background: radial-gradient(ellipse 36% 58% at 50% 48%, rgba(0, 102, 179, 0.34), transparent 100%); }
+      .data-stage { position: relative; aspect-ratio: 1296 / 530; margin-top: -14px; }
+      .data-stage img { position: absolute; left: 11.42%; top: 11.32%; width: 77.16%; margin: 0; }
+      .data-leads { display: block; position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #7DD3FC; stroke-width: 1.5; }
+      .data-leads circle { fill: var(--navy); stroke: none; }
+      .data-leads circle + circle { fill: #7DD3FC; }
+      .data-list { display: block; }
+      .data-list div { position: absolute; bottom: calc(100% - var(--y) + 9px); left: 0; padding: 0; border: 0; }
+      .data-list div:nth-child(n+4) { left: auto; right: 0; text-align: right; }
+      .data-list div:nth-child(3n+1) { --y: 20.75%; }
+      .data-list div:nth-child(3n+2) { --y: 55.47%; }
+      .data-list div:nth-child(3n) { --y: 88.68%; }
+    }
+
+    /* They appear one after the other when the section comes into view */
+    .data-stage img { transition: opacity 0.7s ease, transform 0.7s ease; }
+    .data-list div, .data-leads circle { transition: opacity 0.45s ease calc(0.35s + var(--n) * 0.11s); }
+    .data-leads path { stroke-dasharray: 1; transition: stroke-dashoffset 0.55s ease calc(0.3s + var(--n) * 0.11s); }
+    .data-stage.is-waiting * { transition: none; }
+    .is-waiting img { opacity: 0; transform: translateY(26px); }
+    .is-waiting .data-list div, .is-waiting .data-leads circle { opacity: 0; }
+    .is-waiting .data-leads path { stroke-dashoffset: 1; }
+
+    /* Product cards: a 2 x 2 grid in the same positions as the corners of a container end */
+    .prod-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 768px) { .prod-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; } }
+    .prod-card { display: flex; flex-direction: column; background-color: var(--white); border: 1px solid var(--border); scroll-margin-top: 104px; transition: border-color 0.2s ease; }
+    .prod-card:hover { border-color: var(--cobalt); }
+    .prod-shot, .spec-draw { background: linear-gradient(180deg, var(--slate-50) 0%, #DCE4ED 100%); }
+    .prod-shot { border-bottom: 1px solid var(--border); overflow: hidden; }
+    .prod-shot img { width: 100%; height: auto; transition: transform 0.35s ease; }
+    .prod-card:hover .prod-shot img { transform: scale(1.025); }
+    .prod-body { display: flex; flex-direction: column; flex: 1; padding: 22px 20px 24px; }
+    @media (min-width: 1024px) { .prod-body { padding: 26px 28px 28px; } }
+    .prod-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .prod-title { font-family: var(--font-display); font-size: 26px; font-weight: 700; color: var(--navy); text-transform: uppercase; line-height: 1.05; margin: 0; }
+    .prod-title span { display: block; font-size: 46px; font-weight: 800; color: var(--cobalt); line-height: 1; }
+    .prod-locator { width: 80px; height: 72px; }
+    .prod-desc { font-size: 14px; color: var(--ink); line-height: 1.65; margin: 14px 0 18px; }
+    .prod-facts { margin: 0 0 22px; }
+    .prod-facts div, .spec-list div { display: grid; grid-template-columns: 116px 1fr; gap: 14px; padding: 9px 0; border-top: 1px solid var(--border); font-size: 13.5px; }
+    .prod-facts div:last-child, .spec-list div:last-child { border-bottom: 1px solid var(--border); }
+    .prod-facts dt, .spec-list dt { color: var(--muted); font-weight: 600; }
+    .prod-facts dd, .spec-list dd { margin: 0; color: var(--navy); font-weight: 700; }
+    .prod-body .btn-cobalt { margin-top: auto; }
+    #sec-data, #sec-range, #sec-spec { scroll-margin-top: 40px; }
+    .prod-note { font-size: 12.5px; color: var(--muted); margin: 18px 0 0; }
+
+    /* Size drawing and specification list */
+    .spec-grid, .use-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: start; }
+    @media (min-width: 1024px) { .spec-grid { grid-template-columns: 1fr 1fr; gap: 44px; } .use-grid { grid-template-columns: 5fr 7fr; gap: 44px; } }
+    .spec-fig { margin: 0; }
+    .spec-draw { position: relative; }
+    .spec-draw img { width: 100%; height: auto; }
+    .spec-draw svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .dim-text { font-family: var(--font-display); font-size: 42px; font-weight: 700; fill: var(--navy); }
+    @media (max-width: 640px) { .dim-text { font-size: 52px; } }
+    .spec-list { margin: 0; }
+    .spec-list div { grid-template-columns: 1fr; gap: 2px; padding: 13px 0; font-size: 14.5px; }
+    @media (min-width: 640px) { .spec-list div { grid-template-columns: 200px 1fr; gap: 20px; } }
+
+    /* Small phones: keep the logo, quote button and menu button on one line */
+    @media (max-width: 400px) {
+      .header-main { gap: 10px; }
+      .header-main .logo-lockup img { height: 46px !important; }
+      .header-main .btn-cobalt { padding: 9px 12px; font-size: 13.5px; }
+    }
+    @media (max-width: 339px) { .header-main .btn-cobalt { display: none; } }
+
+    /* What the blocks do */
+    .use-row { padding: 0 0 20px; margin-bottom: 20px; border-bottom: 1px solid var(--border); }
+    .use-row h3 { font-family: var(--font-display); font-size: 25px; font-weight: 700; color: var(--navy); text-transform: uppercase; line-height: 1.1; margin: 0 0 6px; }
+    .use-row p { font-size: 14.5px; color: var(--ink); line-height: 1.65; margin: 0; }
+
+    /* CTA & Footer */
+    .cta-architectural { background-color: var(--white); border: 1px solid var(--border); border-top: 4px solid var(--cobalt); padding: 40px 28px; }
+    @media (min-width: 768px) { .cta-architectural { padding: 52px 44px; } }
+    .cta-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; }
+    @media (min-width: 1024px) { .cta-grid { grid-template-columns: 7.5fr 4.5fr; gap: 44px; } }
+
+    .site-footer { background-color: var(--white); border-top: 1px solid var(--border); padding: 48px 0 36px; }
+    .footer-cols { display: grid; grid-template-columns: 1fr; gap: 32px; }
+    @media (min-width: 768px) { .footer-cols { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .footer-cols { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }
+    .footer-links { list-style: none; margin: 10px 0 0 0; padding: 0; font-size: 12.5px; color: var(--muted); }
+    .footer-links li { margin-bottom: 7px; }
+    .footer-links a:hover { color: var(--cobalt); }
+
+  </style>
+</head>
+<body>
+
+  <!-- 1. TOP UTILITY BAR -->
+  <div class="top-utility">
+    <div class="container top-utility-inner">
+      <div class="utility-group">
+        <a href="mailto:sales@aatulyatechnova.com" style="font-weight:600;color:var(--navy);">sales@aatulyatechnova.com</a>
+        <span style="color:var(--border);">|</span>
+        <span style="font-size:11.5px;font-weight:600;color:var(--muted);">aatulyatechnova.com</span>
+      </div>
+      <div class="utility-group">
+        <span style="color:var(--muted);font-size:11.5px;">From Raw Material to Finished Component &bull; Complete Manufacturing Solutions</span>
+        <span style="color:var(--border);">|</span>
+        <a href="contact.html" style="font-size:11.5px;font-weight:700;color:var(--cobalt);text-transform:uppercase;">Request a Quote &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. STICKY HEADER -->
+  <header class="site-header">
+    <div class="scroll-progress-bar">
+      <div id="scroll-progress-fill"></div>
+    </div>
+    <div class="container header-main">
+      <a href="index.html" class="logo-lockup" aria-label="Aatulya Technova Home">
+        <img src="logo-transparent.png" alt="Aatulya Technova — Engineering a Brighter Tomorrow" style="height:54px;width:auto;display:block;" />
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <div class="nav-dropdown">
+          <a href="services.html">Services &#9662;</a>
+          <div class="nav-dropdown-panel">
+            <a href="cnc-machining.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">CNC Machining</strong>
+              <span style="font-size:11px;color:var(--muted);">Turning, VMC (3000&times;2000&times;700), VTL, Multi-Axis, Gun Drilling</span>
+            </a>
+            <a href="sheet-metal.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Sheet Metal Fabrication</strong>
+              <span style="font-size:11px;color:var(--muted);">Laser Cutting, Waterjet Cutting, CNC Bending (MS &amp; SS)</span>
+            </a>
+            <a href="forging.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Forging</strong>
+              <span style="font-size:11px;color:var(--muted);">Open Die, Closed Die &amp; Ring Forging</span>
+            </a>
+            <a href="al-pressure-die-casting.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Aluminium Pressure Die Casting</strong>
+              <span style="font-size:11px;color:var(--muted);">Per Customer Drawings &amp; Samples</span>
+            </a>
+          </div>
+        </div>
+        <a href="products.html" class="active" aria-current="page">Products</a>
+        <a href="facilities.html">Manufacturing Facilities</a>
+        <a href="industries.html">Industries We Serve</a>
+        <a href="quality.html">Quality</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+      <div class="header-right">
+        <a href="contact.html" class="btn-cobalt">Request a Quote</a>
+        <button type="button" class="mobile-toggle" onclick="toggleMobileNav()" aria-label="Toggle Navigation">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-nav" class="mobile-nav">
+      <a href="index.html" onclick="toggleMobileNav()">Home</a>
+      <a href="services.html" onclick="toggleMobileNav()">Services</a>
+      <a href="products.html" onclick="toggleMobileNav()" style="color:var(--cobalt);">Products</a>
+      <a href="facilities.html" onclick="toggleMobileNav()">Manufacturing Facilities</a>
+      <a href="industries.html" onclick="toggleMobileNav()">Industries We Serve</a>
+      <a href="quality.html" onclick="toggleMobileNav()">Quality</a>
+      <a href="contact.html" onclick="toggleMobileNav()" style="color:var(--cobalt);border-bottom:none;">Contact Us</a>
+    </div>
+  </header>
+
+  <!-- 3. BREADCRUMB, HERO & SUMMARY STRIP -->
+  <div class="breadcrumb-strip">
+    <div class="container breadcrumb-inner">
+      <div>
+        <a href="index.html" style="color:var(--cobalt);font-weight:700;">HOME</a>
+        <span style="margin:0 8px;">/</span>
+        <span style="color:var(--navy);font-weight:700;">PRODUCTS</span>
+      </div>
+      <div>ISO 1161 Compatible &bull; TL, TR, BL &amp; BR</div>
+    </div>
+  </div>
+
+  <section id="sec-hero" class="hero-wrap">
+    <div class="hero-navy navy-grid">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-badge">
+          <span style="width:7px;height:7px;background-color:var(--cyan);display:inline-block;"></span>
+          <span>OUR PRODUCT</span>
+        </div>
+        <h1 class="hero-h1">
+          <span>Container Corner Blocks</span> for ISO Containers
+        </h1>
+        <p class="hero-sub">
+          Cast corner blocks in all four types: <strong>Top Left, Top Right, Bottom Left and Bottom Right</strong>. Made to <strong>ISO 1161</strong> or to your drawing, and supplied as single types or full container sets.
+        </p>
+        <div class="hero-actions">
+          <a href="#sec-range" class="btn-cobalt">See All Four Types &rarr;</a>
+          <a href="#sec-data" class="btn-outline-navy">Specification</a>
+        </div>
+      </div>
+
+      <!-- 3D container: its eight blocks come off and lock back on. The picture shows where 3D is not available. -->
+      <div class="hero-3d" data-corner-3d>
+        <img src="corner-block-container.webp" width="1200" height="1000" fetchpriority="high" alt="White Aatulya Technova container with a corner block at each of its eight corners" />
+      </div>
+    </div>
+    </div>
+
+    <div class="summary-strip">
+      <div class="container">
+        <div class="summary-grid">
+          <div class="sum-box">
+            <div class="sum-kicker">Block Types</div>
+            <div class="sum-val">TL, TR, BL, BR</div>
+          </div>
+          <div class="sum-box">
+            <div class="sum-kicker">Casting Process</div>
+            <div class="sum-val">Lost Foam Casting</div>
+          </div>
+          <div class="sum-box">
+            <div class="sum-kicker">Set for One Container</div>
+            <div class="sum-val">8 Blocks</div>
+          </div>
+          <div class="sum-box">
+            <div class="sum-kicker">Monthly Capacity</div>
+            <div class="sum-val">122&ndash;300 MT</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. MAIN PRODUCT: picture and data -->
+  <section id="sec-data" class="sec-pad navy-grid">
+    <div class="container">
+      <div class="data-head">
+        <h2 class="sec-h2">ISO Container Corner Casting</h2>
+        <p>Our flagship product. The structural cornerstone of every shipping container.</p>
+      </div>
+
+      <div class="data-stage">
+        <img src="corner-block-group.webp" width="1400" height="704" loading="lazy" alt="Five ISO container corner castings stacked in two rows" />
+        <svg class="data-leads" viewBox="0 0 1296 530" aria-hidden="true">
+          <g style="--n:0"><path d="M0 110H417L443 136" pathLength="1" /><circle cx="443" cy="136" r="8" /><circle cx="443" cy="136" r="4" /></g>
+          <g style="--n:1"><path d="M0 294H349" pathLength="1" /><circle cx="349" cy="294" r="8" /><circle cx="349" cy="294" r="4" /></g>
+          <g style="--n:2"><path d="M0 470H447L540 377" pathLength="1" /><circle cx="540" cy="377" r="8" /><circle cx="540" cy="377" r="4" /></g>
+          <g style="--n:3"><path d="M1296 110H879L853 136" pathLength="1" /><circle cx="853" cy="136" r="8" /><circle cx="853" cy="136" r="4" /></g>
+          <g style="--n:4"><path d="M1296 294H926" pathLength="1" /><circle cx="926" cy="294" r="8" /><circle cx="926" cy="294" r="4" /></g>
+          <g style="--n:5"><path d="M1296 470H849L756 377" pathLength="1" /><circle cx="756" cy="377" r="8" /><circle cx="756" cy="377" r="4" /></g>
+        </svg>
+        <dl class="data-list">
+          <div style="--n:0"><dt>Standard</dt><dd><b>ISO 1161</b> <span>Compatible</span></dd></div>
+          <div style="--n:1"><dt>Dimensions</dt><dd><b>162 &times; 178 &times; 118</b> mm</dd></div>
+          <div style="--n:2"><dt>Weight</dt><dd><b>~11.5 kg</b> <span>per piece</span></dd></div>
+          <div style="--n:3"><dt>Material</dt><dd><b>SCW490</b></dd></div>
+          <div style="--n:4"><dt>Apertures</dt><dd><b>ISO twist-lock</b> <span>oval slots</span></dd></div>
+          <div style="--n:5"><dt>Surface</dt><dd><b>Shot blasted</b> <span>+ finishing via machining</span></dd></div>
+        </dl>
+      </div>
+
+      <div class="data-order">
+        <dl><dt>MOQ</dt><dd>On enquiry</dd></dl>
+        <a href="contact.html?product=sheet#rfq-console" class="btn-cobalt">Request Specification Sheet</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PRODUCT RANGE: cards sit where the blocks sit on a container end -->
+  <section id="sec-range" class="sec-pad bg-slate">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-tag">Product Range</div>
+        <h2 class="sec-h2">Four Blocks, One for Each Corner</h2>
+        <p class="sec-intro">
+          Left and right are as you see them when you face the end of the container. The small drawing on each card shows where the block goes.
+        </p>
+      </div>
+
+      <div class="prod-grid">
+        <article id="tl" class="prod-card">
+          <div class="prod-shot">
+            <img src="corner-block-tl.webp" width="1000" height="750" loading="lazy" alt="Top Left (TL) container corner block, seen from above with the main slot facing up" />
+          </div>
+          <div class="prod-body">
+            <div class="prod-head">
+              <h3 class="prod-title"><span>TL</span> Top Left</h3>
+              <svg class="prod-locator" viewBox="0 0 80 72" width="80" height="72" role="img" aria-label="Top Left corner of the container end"><rect x="6" y="6" width="68" height="60" fill="#F4F7FA" stroke="#94A3B8" /><path d="M25 15v42M35 15v42M45 15v42M55 15v42" stroke="#D8DEE6" stroke-width="2" /><rect x="3" y="3" width="16" height="12" fill="#0066B3" stroke="#0066B3" /><rect x="61" y="3" width="16" height="12" fill="#FFFFFF" stroke="#94A3B8" /><rect x="3" y="57" width="16" height="12" fill="#FFFFFF" stroke="#94A3B8" /><rect x="61" y="57" width="16" height="12" fill="#FFFFFF" stroke="#94A3B8" /></svg>
+            </div>
+            <p class="prod-desc">Welded to the top left corner of the container end. A crane spreader or twistlock locks into the slot to lift the container or stack another one on top.</p>
+            <dl class="prod-facts">
+              <div><dt>Main slot</dt><dd>Faces up</dd></div>
+              <div><dt>Openings</dt><dd>Top, side and end</dd></div>
+              <div><dt>Mirror pair</dt><dd>TR</dd></div>
+            </dl>
+            <a href="contact.html?product=tl#rfq-console" class="btn-cobalt">Request a Quote for TL &rarr;</a>
+          </div>
+        </article>
+
+        <article id="tr" class="prod-card">
+          <div class="prod-shot">
+            <img src="corner-block-tr.webp" width="1000" height="750" loading="lazy" alt="Top Right (TR) container corner block, seen from above with the main slot facing up" />
+          </div>
+          <div class="prod-body">
+            <div class="prod-head">
+              <h3 class="prod-title"><span>TR</span> Top Right</h3>
+              <svg class="prod-locator" viewBox="0 0 80 72" width="80" height="72" role="img" aria-label="Top Right corner of the container end"><rect x="6" y="6" width="68" height="60" fill="#F4F7FA" stroke="#94A3B8" /><path d="M25 15v42M35 15v42M45 15v42M55 15v42" stroke="#D8DEE6" stroke-width="2" /><rect x="3" y="3" width="16" height="12" fill="#FFFFFF" stroke="#94A3B8" /><rect x="61" y="3" width="16" height="12" fill="#0066B3" stroke="#0066B3" /><rect x="3" y="57" width="16" height="12" fill="#FFFFFF" stroke="#94A3B8" /><rect x="61" y="57" width="16" height="12" fill="#FFFFFF" stroke="#94A3B8" /></svg>
+            </div>
+            <p class="prod-desc">The mirror image of TL, for the top right corner. The top blocks share the lifting load and line up with the container stacked above.</p>
+            <dl class="prod-facts">
+              <div><dt>Main slot</dt><dd>Faces up</dd></div>
+              <div><dt>Openings</dt><dd>Top, side and end</dd></div>
+              <div><dt>Mirror pair</dt><dd>TL</dd></div>
+            </dl>
+            <a href="contact.html?product=tr#rfq-console" class="btn-cobalt">Request a Quote for TR &rarr;</a>
+          </div>
+        </article>
+
+        <article id="bl" class="prod-card">
+          <div class="prod-shot">
+            <img src="corner-block-bl.webp" width="1000" height="750" loading="lazy" alt="Bottom Left (BL) container corner block, seen from below with the main slot facing down" />
+          </div>
+          <div class="prod-body">
+            <div class="prod-head">
+              <h3 class="prod-title"><span>BL</span> Bottom Left</h3>
+              <svg class="prod-locator" viewBox="0 0 80 72" width="80" height="72" role="img" aria-label="Bottom Left corner of the container end"><rect x="6" y="6" width="68" height="60" fill="#F4F7FA" stroke="#94A3B8" /><path d="M25 15v42M35 15v42M45 15v42M55 15v42" stroke="#D8DEE6" stroke-width="2" /><rect x="3" y="3" width="16" height="12" fill="#FFFFFF" stroke="#94A3B8" /><rect x="61" y="3" width="16" height="12" fill="#FFFFFF" stroke="#94A3B8" /><rect x="3" y="57" width="16" height="12" fill="#0066B3" stroke="#0066B3" /><rect x="61" y="57" width="16" height="12" fill="#FFFFFF" stroke="#94A3B8" /></svg>
+            </div>
+            <p class="prod-desc">Welded to the bottom left corner of the container end. It locks onto truck chassis twistlocks, rail wagons, port foundations and the container below.</p>
+            <dl class="prod-facts">
+              <div><dt>Main slot</dt><dd>Faces down</dd></div>
+              <div><dt>Openings</dt><dd>Bottom, side and end</dd></div>
+              <div><dt>Mirror pair</dt><dd>BR</dd></div>
+            </dl>
+            <a href="contact.html?product=bl#rfq-console" class="btn-cobalt">Request a Quote for BL &rarr;</a>
+          </div>
+        </article>
+
+        <article id="br" class="prod-card">
+          <div class="prod-shot">
+            <img src="corner-block-br.webp" width="1000" height="750" loading="lazy" alt="Bottom Right (BR) container corner block, seen from below with the main slot facing down" />
+          </div>
+          <div class="prod-body">
+            <div class="prod-head">
+              <h3 class="prod-title"><span>BR</span> Bottom Right</h3>
+              <svg class="prod-locator" viewBox="0 0 80 72" width="80" height="72" role="img" aria-label="Bottom Right corner of the container end"><rect x="6" y="6" width="68" height="60" fill="#F4F7FA" stroke="#94A3B8" /><path d="M25 15v42M35 15v42M45 15v42M55 15v42" stroke="#D8DEE6" stroke-width="2" /><rect x="3" y="3" width="16" height="12" fill="#FFFFFF" stroke="#94A3B8" /><rect x="61" y="3" width="16" height="12" fill="#FFFFFF" stroke="#94A3B8" /><rect x="3" y="57" width="16" height="12" fill="#FFFFFF" stroke="#94A3B8" /><rect x="61" y="57" width="16" height="12" fill="#0066B3" stroke="#0066B3" /></svg>
+            </div>
+            <p class="prod-desc">The mirror image of BL, for the bottom right corner. The bottom blocks carry the full weight of the loaded container and everything stacked on it.</p>
+            <dl class="prod-facts">
+              <div><dt>Main slot</dt><dd>Faces down</dd></div>
+              <div><dt>Openings</dt><dd>Bottom, side and end</dd></div>
+              <div><dt>Mirror pair</dt><dd>BL</dd></div>
+            </dl>
+            <a href="contact.html?product=br#rfq-console" class="btn-cobalt">Request a Quote for BR &rarr;</a>
+          </div>
+        </article>
+      </div>
+
+      <p class="prod-note">3D product views. Final shape and size follow ISO 1161 or your approved drawing.</p>
+    </div>
+  </section>
+
+  <!-- 6. SIZE DRAWING & SUPPLY -->
+  <section id="sec-spec" class="sec-pad bg-white">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-tag">Size &amp; Supply</div>
+        <h2 class="sec-h2">Corner Block Size and Supply</h2>
+      </div>
+
+      <div class="spec-grid">
+        <figure class="fig-plate spec-fig">
+          <div class="fig-plate-bar">
+            <span>TYPE TR SHOWN</span>
+            <span>SIZES IN MM</span>
+          </div>
+          <div class="spec-draw">
+            <img src="corner-block-tr.webp" width="1000" height="750" loading="lazy" alt="Corner block size: 162 mm wide, 178 mm long and 118 mm high" />
+            <svg viewBox="0 0 1000 750" aria-hidden="true">
+              <defs>
+                <marker id="dim-end" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.5L10 5L0 8.5z" fill="#0066B3" /></marker>
+              </defs>
+              <g stroke="#64748B" stroke-width="1.5">
+                <path d="M179 537L136 564M524 682L482 714M536 681L591 705M807 476L860 495M163 252L114 234M179 531L132 511" />
+              </g>
+              <g stroke="#0066B3" stroke-width="2.5" marker-start="url(#dim-end)" marker-end="url(#dim-end)">
+                <line x1="149" y1="556" x2="495" y2="704" />
+                <line x1="575" y1="698" x2="844" y2="490" />
+                <line x1="129" y1="240" x2="146" y2="517" />
+              </g>
+              <g class="dim-text">
+                <text x="292" y="686" text-anchor="middle">162</text>
+                <text x="746" y="650" text-anchor="middle">178</text>
+                <text x="112" y="394" text-anchor="end">118</text>
+              </g>
+            </svg>
+          </div>
+        </figure>
+
+        <dl class="spec-list">
+          <div><dt>Types</dt><dd>TL, TR, BL and BR</dd></div>
+          <div><dt>Set for one container</dt><dd>8 blocks, 2 of each type</dd></div>
+          <div><dt>Special sizes</dt><dd>Cast to your approved drawing</dd></div>
+          <div><dt>Casting process</dt><dd>Lost Foam Casting</dd></div>
+          <div><dt>Inspection</dt><dd>Spectro analysis, hardness testing, in-house CMM and NDT</dd></div>
+          <div><dt>Heat treatment</dt><dd>Outsourced, as your order requires</dd></div>
+          <div><dt>Monthly capacity</dt><dd>122 to 300 MT</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. WHERE THE BLOCKS WORK -->
+  <section id="sec-use" class="sec-pad bg-slate">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-tag">On the Container</div>
+        <h2 class="sec-h2">What the Corner Blocks Do</h2>
+      </div>
+
+      <div class="use-grid">
+        <div class="use-list">
+          <div class="use-row">
+            <h3>Lifting</h3>
+            <p>Crane spreaders lock into the slots of the four top blocks and lift the container by its corners.</p>
+          </div>
+          <div class="use-row">
+            <h3>Stacking</h3>
+            <p>Twistlocks join the bottom blocks of one container to the top blocks of the container below.</p>
+          </div>
+          <div class="use-row">
+            <h3>Transport</h3>
+            <p>The bottom blocks lock onto truck chassis and rail wagons. Lashing gear hooks into the side and end holes.</p>
+          </div>
+          <a href="container-corner-block.html" class="btn-outline-navy">See How We Cast Them &rarr;</a>
+        </div>
+
+        <div class="fig-plate">
+          <div class="img-16-10">
+            <img src="https://images.unsplash.com/photo-1641630519113-cf6e10b4121d?auto=format&fit=crop&w=1000&q=80" loading="lazy" onerror="this.onerror=null;this.src='corner-block-set.webp'" alt="Corner block fitted at the top corner of a yellow container" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CTA & FOOTER -->
+  <section id="sec-cta" class="sec-pad bg-white drafting-grid">
+    <div class="container">
+      <div class="cta-architectural">
+        <div class="cta-grid">
+          <div>
+            <h2 style="font-family:var(--font-display);font-size:clamp(32px, 4.2vw, 48px);font-weight:800;color:var(--navy);text-transform:uppercase;line-height:1.02;margin:0 0 12px 0;">
+              Request a Corner Block Quote
+            </h2>
+            <p style="font-size:15px;color:var(--ink);margin:0;line-height:1.65;border-left:4px solid var(--cobalt);padding-left:16px;max-width:640px;">
+              Tell us the types and quantity you need. If the block is not standard, attach your drawing (<strong>PDF, DWG, DXF, STEP, STP or IGES</strong>).
+            </p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <a href="contact.html?product=set#rfq-console" class="btn-cobalt" style="width:100%;padding:14px 24px;font-size:16px;">Request a Quote (RFQ) &rarr;</a>
+            <a href="services.html" class="btn-outline-navy" style="width:100%;padding:13px 24px;">View All Services</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cols">
+        <div>
+          <a href="index.html" class="logo-lockup">
+        <img src="logo-transparent.png" alt="Aatulya Technova — Engineering a Brighter Tomorrow" style="height:48px;width:auto;display:block;" />
+      </a>
+          <p style="font-size:12.5px;color:var(--muted);margin:12px 0 0 0;line-height:1.6;">
+            From Raw Material to Finished Component &mdash; Complete Manufacturing Solutions as per Customer Requirements.
+          </p>
+          <div style="margin-top:14px;display:inline-flex;align-items:center;gap:10px;padding:8px 12px;background:var(--slate-50);border:1px solid var(--border);border-left:3px solid var(--cobalt);">
+            <svg width="34" height="34" style="width:34px;height:34px;" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ISO 9001:2015 Certified">
+              <circle cx="20" cy="20" r="18" fill="#041638" stroke="#009FE3" stroke-width="1.5"/>
+              <circle cx="20" cy="20" r="14" fill="none" stroke="#0066B3" stroke-width="1" stroke-dasharray="2 2"/>
+              <text x="20" y="17" text-anchor="middle" fill="#00B4F0" font-family="Plus Jakarta Sans, sans-serif" font-size="8" font-weight="800">ISO</text>
+              <text x="20" y="25" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="6.2" font-weight="700">9001:2015</text>
+              <path d="M14 29 L18 32 L26 26" stroke="#00B4F0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+            <div style="line-height:1.25;">
+              <div style="font-size:11.5px;font-weight:700;color:var(--navy);letter-spacing:0.04em;">ISO 9001:2015 CERTIFIED</div>
+              <div style="font-size:10px;color:var(--muted);">Quality Management System</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Quick Links</div>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="products.html" aria-current="page" style="color:var(--cobalt);font-weight:700;">Products</a></li>
+            <li><a href="facilities.html">Manufacturing Facilities</a></li>
+            <li><a href="industries.html">Industries We Serve</a></li>
+            <li><a href="quality.html">Quality &amp; Inspection</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Services</div>
+          <ul class="footer-links">
+            <li><a href="cnc-machining.html">CNC Machining</a></li>
+            <li><a href="sheet-metal.html">Sheet Metal Fabrication</a></li>
+            <li><a href="forging.html">Forging</a></li>
+            <li><a href="al-pressure-die-casting.html">Aluminium Pressure Die Casting</a></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Contact &amp; RFQ</div>
+          <p style="font-size:12.5px;color:var(--muted);margin:10px 0 6px 0;">Email: <a href="mailto:sales@aatulyatechnova.com" style="color:var(--cobalt);font-weight:600;">sales@aatulyatechnova.com</a></p>
+          <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px 0;">Domain: aatulyatechnova.com</p>
+          <p style="font-size:12px;color:var(--muted);margin:0 0 14px 0;line-height:1.55;"><strong style="color:var(--navy);">AATULYA TECHNOVA PRIVATE LIMITED</strong><br />118, VIBRANT INDUSTRIAL PARK, Behind Odhav GIDC, Odhav, Ahmadabad City, Ahmedabad- 382415, Gujarat, India</p>
+          <a href="contact.html" class="btn-cobalt" style="padding:8px 16px;font-size:13px;">Request a Quote</a>
+        </div>
+      </div>
+      <div style="margin-top:32px;padding-top:20px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:11.5px;color:var(--muted);">
+        <div>&copy; 2026 Aatulya Technova. All rights reserved.</div>
+        <div>All grades, capacities, treatments, and certifications are subject to customer specification and order confirmation. Only surface treatment and heat treatment are outsourced.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMobileNav() {
+      var el = document.getElementById('mobile-nav');
+      if (el) el.classList.toggle('open');
+    }
+
+    // Progress line under the header, same as the other pages
+    (function initScroll() {
+      var fillEl = document.getElementById('scroll-progress-fill');
+      function onScroll() {
+        var top = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var maxScroll = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        var ratio = maxScroll > 0 ? Math.min(1, Math.max(0.03, top / maxScroll)) : 0.04;
+        if (fillEl) fillEl.style.transform = 'scaleX(' + ratio + ')';
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+
+    // Main product: draw the lines and values when the section comes into view
+    (function revealData() {
+      var stage = document.querySelector('.data-stage');
+      if (!window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      stage.classList.add('is-waiting');
+      new IntersectionObserver(function (entries, observer) {
+        if (!entries[0].isIntersecting) return;
+        stage.classList.remove('is-waiting');
+        observer.disconnect();
+      }, { threshold: 0.3 }).observe(stage);
+    })();
+  </script>
+</body>
+</html>

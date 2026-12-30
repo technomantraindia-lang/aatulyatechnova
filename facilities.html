@@ -103,6 +103,13 @@
     @media (min-width: 1180px) { .nav-links { display: flex; } }
     .nav-links a { padding: 6px 0; border-bottom: 2px solid transparent; transition: color 0.15s ease, border-color 0.15s ease; }
     .nav-links a:hover, .nav-links a.active { color: var(--cobalt); border-bottom-color: var(--cobalt); }
+    .nav-dropdown { position: relative; }
+    .nav-dropdown-panel { display: none; position: absolute; top: 100%; left: 0; width: 320px; background-color: var(--white); border: 1px solid var(--border); box-shadow: 0 12px 26px rgba(4, 22, 56, 0.08); z-index: 70; }
+    .nav-dropdown:hover .nav-dropdown-panel,
+    .nav-dropdown:focus-within .nav-dropdown-panel { display: block; }
+    .nav-dropdown-panel a { display: block; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+    .nav-dropdown-panel a:last-child { border-bottom: none; }
+    .nav-dropdown-panel a:hover { background-color: var(--slate-100); }
 
     .header-right { display: flex; align-items: center; gap: 10px; }
 
@@ -174,40 +181,10 @@
     .sec-h2 { font-family: var(--font-display); font-size: clamp(30px, 4vw, 46px); font-weight: 700; color: var(--navy); text-transform: uppercase; line-height: 1.04; margin: 6px 0 0 0; }
     .sec-intro { font-size: 14.5px; color: var(--muted); max-width: 760px; margin: 10px 0 0 0; }
 
-    /* CNC Floor Tour */
-    .tour-layout { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
-    @media (min-width: 1024px) { .tour-layout { grid-template-columns: 4fr 8fr; } }
-    .station-rail { background-color: var(--white); border: 1px solid var(--border); }
-    .station-btn {
-      width: 100%; text-align: left; padding: 15px 18px; background-color: var(--white);
-      color: var(--navy); border: none; border-bottom: 1px solid var(--border); cursor: pointer; display: block;
-      transition: background-color 0.15s ease;
-    }
-    .station-btn:last-child { border-bottom: none; }
-    .station-btn:hover { background-color: var(--slate-100); }
-    .station-btn.active { background-color: var(--navy); color: var(--white); }
-    .station-panel { background-color: var(--white); border: 1px solid var(--border); padding: 24px; }
-    @media (min-width: 640px) { .station-panel { padding: 30px; } }
-    .spec-grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 16px; }
-    @media (min-width: 640px) { .spec-grid-2 { grid-template-columns: repeat(2, 1fr); } }
-    .spec-box { padding: 14px; background-color: var(--slate-50); border: 1px solid var(--border); }
-    .spec-box-lbl { font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: var(--cobalt); text-transform: uppercase; margin-bottom: 4px; }
-
-    /* Millimeter Envelope Fit-Checker */
-    .fit-box { background-color: var(--white); border: 1px solid var(--border); border-top: 4px solid var(--cobalt); padding: 28px; }
-    .fit-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: start; }
-    @media (min-width: 1024px) { .fit-grid { grid-template-columns: 5fr 7fr; } }
+    /* Material Route Switch */
     .mode-switch { display: inline-flex; border: 1px solid var(--navy); background-color: var(--white); }
     .mode-btn { padding: 9px 16px; font-family: var(--font-display); font-size: 14px; font-weight: 700; text-transform: uppercase; background-color: var(--white); color: var(--navy); border: none; cursor: pointer; }
     .mode-btn.active { background-color: var(--navy); color: var(--white); }
-    .input-field { width: 100%; padding: 10px 12px; background-color: var(--white); border: 1px solid var(--border); font-family: var(--font-mono); font-size: 14px; color: var(--navy); }
-    .input-field:focus { outline: none; border-color: var(--cobalt); }
-    .field-lbl { display: block; font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
-    .fit-results { display: grid; grid-template-columns: 1fr; gap: 12px; }
-    @media (min-width: 640px) { .fit-results { grid-template-columns: repeat(2, 1fr); } }
-    .fit-res-card { padding: 14px 16px; border: 1px solid var(--border); background-color: var(--slate-50); }
-    .fit-res-card.pass { background-color: #ECFDF5; border-color: #A7F3D0; border-left: 4px solid var(--emerald); }
-    .fit-res-card.fail { background-color: var(--slate-50); border-color: var(--border); border-left: 4px solid #CBD5E1; opacity: 0.85; }
 
     /* Sheet Metal Fabrication Bay */
     .fab-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
@@ -264,6 +241,10 @@
     .lightbox-overlay.open { display: flex; }
     .lightbox-dialog { background-color: var(--white); border: 1px solid var(--border); max-width: 580px; width: 100%; box-shadow: 0 20px 44px rgba(4, 22, 56, 0.22); }
   </style>
+  <link rel="stylesheet" href="machine-list.css" />
+  <link rel="stylesheet" href="forge-shop.css" />
+  <link rel="stylesheet" href="die-cast-details.css" />
+  <link rel="stylesheet" href="sheet-shop.css" />
 </head>
 <body>
 
@@ -294,7 +275,28 @@
       </a>
       <nav class="nav-links" aria-label="Main Navigation">
         <a href="index.html">Home</a>
-        <a href="services.html">Services</a>
+        <div class="nav-dropdown">
+          <a href="services.html">Services &#9662;</a>
+          <div class="nav-dropdown-panel">
+            <a href="cnc-machining.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">CNC Machining</strong>
+              <span style="font-size:11px;color:var(--muted);">Turning, VMC (3000&times;2000&times;700), VTL, Multi-Axis, Gun Drilling</span>
+            </a>
+            <a href="sheet-metal.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Sheet Metal Fabrication</strong>
+              <span style="font-size:11px;color:var(--muted);">Laser Cutting, Waterjet Cutting, CNC Bending (MS &amp; SS)</span>
+            </a>
+            <a href="forging.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Forging</strong>
+              <span style="font-size:11px;color:var(--muted);">Open Die, Closed Die &amp; Ring Forging</span>
+            </a>
+            <a href="al-pressure-die-casting.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Aluminium Pressure Die Casting</strong>
+              <span style="font-size:11px;color:var(--muted);">Per Customer Drawings &amp; Samples</span>
+            </a>
+          </div>
+        </div>
+        <a href="products.html">Products</a>
         <a href="facilities.html" class="active">Manufacturing Facilities</a>
         <a href="industries.html">Industries We Serve</a>
         <a href="quality.html">Quality</a>
@@ -310,6 +312,7 @@
     <div id="mobile-nav" class="mobile-nav">
       <a href="index.html" onclick="toggleMobileNav()">Home</a>
       <a href="services.html" onclick="toggleMobileNav()">Services</a>
+      <a href="products.html" onclick="toggleMobileNav()">Products</a>
       <a href="facilities.html" onclick="toggleMobileNav()" style="color:var(--cobalt);">Manufacturing Facilities</a>
       <a href="industries.html" onclick="toggleMobileNav()">Industries We Serve</a>
       <a href="quality.html" onclick="toggleMobileNav()">Quality</a>
@@ -343,8 +346,7 @@
           From compact 10&times;10&times;10 mm parts up to 3000&times;2000&times;700 mm VMC plates, &Oslash;1500 mm VTL rings, and 2500 mm deep-hole gun drilling &mdash; combined with Sheet Metal Fabrication, Forging, Container Corner Blocks, Aluminium Pressure Die Casting &amp; in-house CMM inspection.
         </p>
         <div class="hero-actions">
-          <a href="#sec-tour" class="btn-cobalt">Explore CNC Floor Tour &rarr;</a>
-          <a href="#sec-fitcheck" class="btn-outline-navy">Open Envelope Fit-Checker</a>
+          <a href="#sec-machines" class="btn-cobalt">View Machine List &rarr;</a>
         </div>
       </div>
 
@@ -355,7 +357,7 @@
             <span>FACILITY PLATE</span>
           </div>
           <div class="img-16-10">
-            <img src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=1000&q=80" onerror="this.src='https://placehold.co/800x500/F4F7FA/041638?text=Manufacturing+Facilities'" alt="Manufacturing Facilities" />
+            <img src="https://images.unsplash.com/photo-1740209475472-aa7d280f7452?auto=format&fit=crop&w=1000&q=80" onerror="this.src='https://placehold.co/800x500/F4F7FA/041638?text=Manufacturing+Facilities'" alt="Manufacturing Facilities" />
           </div>
         </div>
       </div>
@@ -389,83 +391,170 @@
     </div>
   </section>
 
-  <!-- 4. INTERACTIVE CNC FLOOR TOUR -->
-  <section id="sec-tour" data-label="CNC TOUR" class="sec-pad bg-slate">
+  <!-- MACHINE LIST (cards are built by machine-list.js) -->
+  <section id="sec-machines" data-label="MACHINES" class="sec-pad bg-slate">
     <div class="container">
       <div class="sec-head">
-        <div class="sec-tag">Interactive CNC Floor Tour</div>
-        <h2 class="sec-h2">Core CNC Machining Envelopes &amp; Stations</h2>
+        <div class="sec-tag">Our Machines</div>
+        <h2 class="sec-h2">Machine List &amp; Working Sizes</h2>
         <p class="sec-intro">
-          Select any station below to inspect machine capacity, representative machined components, compatible alloys, and shop-floor plate visuals.
+          VMC, CNC, lathe, drilling, cutting and finishing machines, with the size each one can handle.
         </p>
       </div>
-      <div class="tour-layout">
-        <div id="station-rail" class="station-rail"></div>
-        <div id="station-panel" class="station-panel"></div>
-      </div>
+      <div id="ml-tabs" class="ml-tabs" role="group" aria-label="Filter machines by type"></div>
+      <div id="ml-groups"></div>
+      <p class="ml-note">Photos and drawings show the type of machine, not the actual unit.</p>
+      <details class="ml-credits">
+        <summary>Photo credits</summary>
+        <ul>
+          <li><a href="https://www.flickr.com/photos/50294398@N04/13463959015" target="_blank" rel="noopener">Vertical machining center_centro mecanizado vertical_FagorAutomation</a> &mdash; Fagor Automation, CC BY-ND 2.0</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:TGFT25_Fadal_CNC_machines_-_Taylor_Guitar_Factory.jpg" target="_blank" rel="noopener">TGFT25 Fadal CNC machines - Taylor Guitar Factory.jpg</a> &mdash; Marcin Wichary, CC BY 2.0</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:DeckelMaho-DMU50e-MachiningCenter.jpg" target="_blank" rel="noopener">DeckelMaho-DMU50e-MachiningCenter.jpg</a> &mdash; unknown, CC BY-SA 2.0</li>
+          <li><a href="https://www.flickr.com/photos/50294398@N04/12115343545" target="_blank" rel="noopener">Vertical machining center_centro mecanizado vertical_FagorAutomation</a> &mdash; Fagor Automation, CC BY-ND 2.0</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Cnc_lathe.png" target="_blank" rel="noopener">Cnc lathe.png</a> &mdash; Somesomething243, CC BY-SA 4.0</li>
+          <li><a href="https://www.flickr.com/photos/26209464@N00/288972451" target="_blank" rel="noopener">Wasino CNC lathe</a> &mdash; simonov, CC BY-SA 2.0</li>
+          <li><a href="https://www.flickr.com/photos/72472539@N00/302426687" target="_blank" rel="noopener">CNC Turning Center</a> &mdash; spangineer, CC BY-SA 2.0</li>
+          <li><a href="https://www.flickr.com/photos/85473033@N00/463746822" target="_blank" rel="noopener">Lathe 2</a> &mdash; AMagill, CC BY 2.0</li>
+          <li><a href="https://www.flickr.com/photos/83699771@N00/39703989524" target="_blank" rel="noopener">Metal Lathe Machine</a> &mdash; PunkToad, CC BY 2.0</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Fotothek_df_n-15_0000669_Zerspannungsfacharbeiter.jpg" target="_blank" rel="noopener">Fotothek df n-15 0000669 Zerspannungsfacharbeiter.jpg</a> &mdash; Eugen Nosko, CC BY-SA 3.0 de</li>
+          <li><a href="https://www.flickr.com/photos/61132483@N00/2258512509" target="_blank" rel="noopener">Radial arm drill</a> &mdash; Elsie esq., CC BY 2.0</li>
+          <li><a href="https://www.flickr.com/photos/129143611@N03/15651007993" target="_blank" rel="noopener">FMB FMB Titan Bandsaw Gravity Feed</a> &mdash; Kitmondo.com, CC BY 2.0</li>
+          <li><a href="https://www.flickr.com/photos/14053006@N08/1422610469" target="_blank" rel="noopener">Toyoda Cylindrical Grinding Machine</a> &mdash; NVT Technology Pte Ltd, CC BY-SA 2.0</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Drillpress.jpg" target="_blank" rel="noopener">Drillpress.jpg</a> &mdash; LHOON, CC BY-SA 2.5</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Mes_en_groef_van_een_kantbank.jpg" target="_blank" rel="noopener">Mes en groef van een kantbank.jpg</a> &mdash; Contour, CC0</li>
+        </ul>
+      </details>
     </div>
   </section>
+  <script src="machine-list.js"></script>
 
-  <!-- 5. LIVE MILLIMETER ENVELOPE FIT-CHECKER -->
-  <section id="sec-fitcheck" data-label="FIT-CHECKER" class="sec-pad bg-white">
+  <!-- FORGING SHOP & FURNACES -->
+  <section id="sec-forge-shop" data-label="FORGING SHOP" class="sec-pad bg-white">
     <div class="container">
       <div class="sec-head">
-        <div class="sec-tag">Interactive Engineering Utility</div>
-        <h2 class="sec-h2">Live Millimeter Envelope Fit-Checker</h2>
+        <div class="sec-tag">Heavy Forging</div>
+        <h2 class="sec-h2">Forging Shop &amp; Furnaces</h2>
         <p class="sec-intro">
-          Enter your component dimensions in millimeters to immediately check compatibility across our CNC Turning, VMC, VTL, Multi-Axis, and Gun Drilling envelopes.
+          Hydraulic forging presses with manipulators, and gas fired furnaces for heating up to 1400 &deg;C.
         </p>
       </div>
-
-      <div class="fit-box">
-        <div class="fit-grid">
-          <div>
-            <div class="mode-switch" style="margin-bottom:18px;">
-              <button type="button" id="fit-mode-cyl" class="mode-btn active" onclick="setFitMode('cyl')">Cylindrical (&Oslash; &times; L)</button>
-              <button type="button" id="fit-mode-box" class="mode-btn" onclick="setFitMode('box')">Prismatic (X &times; Y &times; Z)</button>
+      <div class="fs-presses">
+        <figure class="fs-press">
+          <img src="machine-forge-press-1.jpg" alt="5000 Ton hydraulic forging press" loading="lazy" />
+          <figcaption>
+            <span class="fs-ton">5000<small>Ton</small></span>
+            <h3>Hydraulic Forging Press</h3>
+            <dl>
+              <div><dt>Manipulator</dt><dd>30 Ton Meter</dd></div>
+              <div><dt>Make</dt><dd>General (England)</dd></div>
+              <div><dt>Quantity</dt><dd>01</dd></div>
+            </dl>
+          </figcaption>
+        </figure>
+        <figure class="fs-press">
+          <img src="machine-forge-press-2.jpg" alt="1500 Ton hydraulic forging press" loading="lazy" />
+          <figcaption>
+            <span class="fs-ton">1500<small>Ton</small></span>
+            <h3>Hydraulic Forging Press</h3>
+            <dl>
+              <div><dt>Manipulator</dt><dd>10 Ton Meter</dd></div>
+              <div><dt>Make</dt><dd>General (England)</dd></div>
+              <div><dt>Quantity</dt><dd>01</dd></div>
+            </dl>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="fs-furnaces">
+        <div class="fs-photos">
+          <div><img src="machine-furnace-bogie.jpg" alt="Hot castings on a furnace bogie" loading="lazy" /></div>
+          <div><img src="machine-furnace-box.jpg" alt="Hot steel in a forging shop" loading="lazy" /></div>
+        </div>
+        <div class="fs-list">
+          <h3>Furnaces</h3>
+          <p>Width &times; height &times; length. Bars compare furnace length.</p>
+          <div class="fs-row">
+            <div class="fs-row-head">
+              <span class="fs-type">Bogie Type Furnace</span>
+              <span class="fs-size">2.5 &times; 2.5 &times; 8 <small>m</small></span>
             </div>
-
-            <div id="fit-inputs-cyl" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
-              <div>
-                <label class="field-lbl" for="fit-dia">Diameter &Oslash; (mm)</label>
-                <input type="number" id="fit-dia" class="input-field" value="220" min="1" oninput="runFitCheck()" />
-              </div>
-              <div>
-                <label class="field-lbl" for="fit-len">Length L (mm)</label>
-                <input type="number" id="fit-len" class="input-field" value="850" min="1" oninput="runFitCheck()" />
-              </div>
-            </div>
-
-            <div id="fit-inputs-box" style="display:none;grid-template-columns:1fr 1fr 1fr;gap:12px;">
-              <div>
-                <label class="field-lbl" for="fit-x">Length X (mm)</label>
-                <input type="number" id="fit-x" class="input-field" value="350" min="1" oninput="runFitCheck()" />
-              </div>
-              <div>
-                <label class="field-lbl" for="fit-y">Width Y (mm)</label>
-                <input type="number" id="fit-y" class="input-field" value="280" min="1" oninput="runFitCheck()" />
-              </div>
-              <div>
-                <label class="field-lbl" for="fit-z">Height Z (mm)</label>
-                <input type="number" id="fit-z" class="input-field" value="180" min="1" oninput="runFitCheck()" />
-              </div>
-            </div>
-
-            <p style="font-size:12px;color:var(--muted);margin:14px 0 0 0;">
-              <strong>Note:</strong> Final machine routing and clamping feasibility are confirmed during CAD drawing review prior to order acceptance.
-            </p>
+            <div class="fs-bar" style="--len:8" aria-hidden="true"><i></i></div>
+            <div class="fs-meta">Gas fired &bull; Up to 1400 &deg;C &bull; Multi-zone temperature measurement &bull; Qty 01</div>
           </div>
-
-          <div>
-            <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:var(--cobalt);text-transform:uppercase;margin-bottom:10px;">
-              Compatibility Readout
+          <div class="fs-row">
+            <div class="fs-row-head">
+              <span class="fs-type">Bogie Type Furnace</span>
+              <span class="fs-size">2.5 &times; 2.5 &times; 6.5 <small>m</small></span>
             </div>
-            <div id="fit-results" class="fit-results"></div>
+            <div class="fs-bar" style="--len:6.5" aria-hidden="true"><i></i></div>
+            <div class="fs-meta">Gas fired &bull; Up to 1400 &deg;C &bull; Multi-zone temperature measurement &bull; Qty 01</div>
+          </div>
+          <div class="fs-row">
+            <div class="fs-row-head">
+              <span class="fs-type">Box Type Furnace</span>
+              <span class="fs-size">2.5 &times; 2.5 &times; 5 <small>m</small></span>
+            </div>
+            <div class="fs-bar" style="--len:5" aria-hidden="true"><i></i></div>
+            <div class="fs-meta">Gas fired &bull; Up to 1400 &deg;C &bull; Multi-zone temperature measurement &bull; Qty 01</div>
           </div>
         </div>
       </div>
+      <p class="ml-note">Photos show the type of equipment, not the actual unit.</p>
+      <details class="ml-credits">
+        <summary>Photo credits</summary>
+        <ul>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Forging_Press.jpg" target="_blank" rel="noopener">Forging Press.jpg</a> &mdash; Supersonic0714, CC BY-SA 3.0</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Schmiede_in_der_Henrichsh%C3%BCtte_Hattingen.jpg" target="_blank" rel="noopener">Schmiede in der Henrichshütte Hattingen.jpg</a> &mdash; Bernd.Brincken, CC BY-SA 3.0 de</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Castings_fresh_from_the_heat_treatment_furnace.jpg" target="_blank" rel="noopener">Castings fresh from the heat treatment furnace.jpg</a> &mdash; Goodwin Steel Castings, CC BY-SA 2.0</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Finkl_Factory_Chicago_(5154220265).jpg" target="_blank" rel="noopener">Finkl Factory Chicago</a> &mdash; Seth Tisue, CC BY-SA 2.0</li>
+        </ul>
+      </details>
     </div>
   </section>
+
+  <!-- MACHINES FOR AL PRESSURE DIE CASTING -->
+  <section id="sec-dc-machines" data-label="DIE CASTING" class="sec-pad dm-sec">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-tag">Machine Line-Up</div>
+        <h2 class="sec-h2">Machines for Al Pressure Die Casting</h2>
+        <p class="sec-intro">Five cold chamber die casting machines, from 120 Ton to 350 Ton.</p>
+      </div>
+      <figure class="dm-photo">
+        <img src="machine-die-casting.jpg" alt="Cold chamber die casting machine" loading="lazy" />
+      </figure>
+      <ul class="dm-list">
+        <li class="dm-card">
+          <span class="dm-ton">350<small>Ton</small></span>
+          <h3>Cold Chamber Die Casting Machine</h3>
+          <div class="dm-qty"><span>Quantity</span><b>1 No</b></div>
+        </li>
+        <li class="dm-card">
+          <span class="dm-ton">180<small>Ton</small></span>
+          <h3>Cold Chamber Die Casting Machine</h3>
+          <div class="dm-qty"><span>Quantity</span><b>2 Nos</b></div>
+        </li>
+        <li class="dm-card">
+          <span class="dm-ton">120<small>Ton</small></span>
+          <h3>Cold Chamber Die Casting Machine</h3>
+          <div class="dm-qty"><span>Quantity</span><b>2 Nos</b></div>
+        </li>
+      </ul>
+      <p class="dm-note">Photo shows the type of machine, not the actual unit. Source: <a href="https://commons.wikimedia.org/wiki/File:Diecasting_machine_cold_chamber.jpg" target="_blank" rel="noopener">PlugPray, public domain</a>.</p>
+    </div>
+  </section>
+
+  <!-- SHEET METAL MACHINES (built by sheet-shop.js) -->
+  <section id="sec-sm-machines" data-label="SHEET METAL MACHINES" class="sec-pad bg-white">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-tag">Sheet Metal Machines</div>
+        <h2 class="sec-h2">Laser, Waterjet &amp; Bending Machines</h2>
+        <p class="sec-intro">Make, working size and thickness range of each cutting and bending machine.</p>
+      </div>
+      <div id="sheet-shop"></div>
+    </div>
+  </section>
+  <script src="sheet-shop.js"></script>
 
   <!-- 6. SHEET METAL FABRICATION BAY -->
   <section id="sec-fab" data-label="FABRICATION" class="sec-pad bg-slate">
@@ -483,7 +572,7 @@
           <div class="fig-plate" style="border:none;border-bottom:1px solid var(--border);">
             <div class="fig-plate-bar"><span>LASER &amp; WATERJET</span><span>CUTTING</span></div>
             <div class="img-16-10">
-              <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/640x400/F4F7FA/041638?text=Laser+%26+Waterjet'" alt="Laser and Waterjet Cutting" />
+              <img src="https://images.unsplash.com/photo-1593106422057-24da4259b3c1?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/640x400/F4F7FA/041638?text=Laser+%26+Waterjet'" alt="Laser and Waterjet Cutting" />
             </div>
           </div>
           <div style="padding:18px;">
@@ -496,7 +585,7 @@
           <div class="fig-plate" style="border:none;border-bottom:1px solid var(--border);">
             <div class="fig-plate-bar"><span>PRESS BRAKE</span><span>BENDING</span></div>
             <div class="img-16-10">
-              <img src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/640x400/F4F7FA/041638?text=CNC+Bending'" alt="CNC Bending" />
+              <img src="facility-press-brake.jpg" onerror="this.src='https://placehold.co/640x400/F4F7FA/041638?text=CNC+Bending'" alt="CNC Bending" />
             </div>
           </div>
           <div style="padding:18px;">
@@ -609,7 +698,7 @@
         <article class="fig-plate">
           <div class="fig-plate-bar"><span>DIMENSIONAL GAUGES</span><span>HAND METROLOGY</span></div>
           <div class="img-16-10">
-            <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/640x400/F4F7FA/041638?text=Hand+Metrology'" alt="Hand Metrology" />
+            <img src="https://images.unsplash.com/photo-1745571479548-7e8c708c4eb0?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/640x400/F4F7FA/041638?text=Hand+Metrology'" alt="Hand Metrology" />
           </div>
           <div style="padding:16px;">
             <div style="font-family:var(--font-display);font-size:21px;font-weight:700;color:var(--navy);text-transform:uppercase;margin-bottom:4px;">Calipers, Micrometers &amp; Gauges</div>
@@ -620,7 +709,7 @@
         <article class="fig-plate">
           <div class="fig-plate-bar"><span>IN-HOUSE CMM</span><span>METROLOGY</span></div>
           <div class="img-16-10">
-            <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/640x400/F4F7FA/041638?text=In-House+CMM+Inspection'" alt="CMM Inspection" />
+            <img src="https://images.unsplash.com/photo-1712850342263-24317669a5c4?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/640x400/F4F7FA/041638?text=In-House+CMM+Inspection'" alt="CMM Inspection" />
           </div>
           <div style="padding:16px;">
             <div style="font-family:var(--font-display);font-size:21px;font-weight:700;color:var(--navy);text-transform:uppercase;margin-bottom:4px;">In-House CMM Inspection</div>
@@ -631,7 +720,7 @@
         <article class="fig-plate">
           <div class="fig-plate-bar"><span>ISO 9001:2015</span><span>MTC RECORDS</span></div>
           <div class="img-16-10">
-            <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/640x400/F4F7FA/041638?text=MTC+Traceability'" alt="MTC Traceability" />
+            <img src="https://images.unsplash.com/photo-1763926026024-2b294669e255?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/640x400/F4F7FA/041638?text=MTC+Traceability'" alt="MTC Traceability" />
           </div>
           <div style="padding:16px;">
             <div style="font-family:var(--font-display);font-size:21px;font-weight:700;color:var(--navy);text-transform:uppercase;margin-bottom:4px;">Material Test Certificates (MTC)</div>
@@ -678,6 +767,27 @@
         </p>
       </div>
       <div id="gallery-8-grid" class="gallery-8-grid"></div>
+
+      <h3 class="ml-subhead">Measuring Instruments</h3>
+      <ul id="instrument-list" class="ml-cards ml-cards-4"></ul>
+      <p class="ml-note">Photos show the type of instrument, not the actual unit. The ring gauge picture is cropped from the thread gauge photo.</p>
+      <details class="ml-credits">
+        <summary>Photo credits</summary>
+        <ul>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Mahr_Micromar_40A_0%E2%80%9325_mm_Micrometer.jpg" target="_blank" rel="noopener">Mahr Micromar 40A 0–25 mm Micrometer.jpg</a> &mdash; Lucasbosch, CC BY-SA 3.0</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Mahr_MarCal_16_N_vernier_caliper.png" target="_blank" rel="noopener">Mahr MarCal 16 N vernier caliper.png</a> &mdash; Lucasbosch, CC BY-SA 3.0</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Dial_Indicator_Gauge.jpg" target="_blank" rel="noopener">Dial Indicator Gauge.jpg</a> &mdash; Solaris2006, CC BY-SA 3.0</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Thread_Gauge.JPG" target="_blank" rel="noopener">Thread Gauge.JPG</a> &mdash; Christoph Baumgartinger, CC BY-SA 2.5</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:GaugePlugSpecialGoNoGo.jpg" target="_blank" rel="noopener">GaugePlugSpecialGoNoGo.jpg</a> &mdash; Glenn McKechnie, CC BY-SA 3.0</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:SmallHoleSet.jpg" target="_blank" rel="noopener">SmallHoleSet.jpg</a> &mdash; unknown, CC BY-SA 2.0</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:TelescopicGauges155-905.jpg" target="_blank" rel="noopener">TelescopicGauges155-905.jpg</a> &mdash; unknown, CC BY-SA 2.0</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Measuring_saltmarsh_sparrow_(50237104216).jpg" target="_blank" rel="noopener">Measuring saltmarsh sparrow (50237104216).jpg</a> &mdash; U.S. Fish and Wildlife Service Northeast Region, Public domain</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:GaugeHeightVernier-Electronic.jpg" target="_blank" rel="noopener">GaugeHeightVernier-Electronic.jpg</a> &mdash; unknown, CC BY-SA 2.5</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Mejagranit.jpg" target="_blank" rel="noopener">Mejagranit.jpg</a> &mdash; Blue tooth7, CC BY-SA 3.0</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:VernierHeightGauge-ElectronicCloseUp.jpg" target="_blank" rel="noopener">VernierHeightGauge-ElectronicCloseUp.jpg</a> &mdash; unknown, CC BY-SA 2.5</li>
+        </ul>
+      </details>
+      <script src="instrument-list.js"></script>
     </div>
   </section>
 
@@ -732,22 +842,24 @@
           </div>
         </div>
         <div>
-          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Capabilities</div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Quick Links</div>
           <ul class="footer-links">
-            <li><a href="#sec-tour">CNC Machining</a></li>
-            <li><a href="#sec-fab">Sheet Metal Fabrication</a></li>
-            <li><a href="#sec-forming">Forging</a></li>
-            <li><a href="#sec-forming">Container Corner Blocks</a></li>
-            <li><a href="#sec-forming">Al Pressure Die Casting</a></li>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="facilities.html" aria-current="page" style="color:var(--cobalt);font-weight:700;">Manufacturing Facilities</a></li>
+            <li><a href="industries.html">Industries We Serve</a></li>
+            <li><a href="quality.html">Quality &amp; Inspection</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
           </ul>
         </div>
         <div>
-          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Navigation</div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Services</div>
           <ul class="footer-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="facilities.html" style="color:var(--cobalt);font-weight:700;">Manufacturing Facilities</a></li>
-            <li><a href="industries.html">Industries We Serve</a></li>
-            <li><a href="quality.html">Quality &amp; Inspection</a></li>
+            <li><a href="cnc-machining.html">CNC Machining</a></li>
+            <li><a href="sheet-metal.html">Sheet Metal Fabrication</a></li>
+            <li><a href="forging.html">Forging</a></li>
+            <li><a href="al-pressure-die-casting.html">Aluminium Pressure Die Casting</a></li>
           </ul>
         </div>
         <div>
@@ -797,129 +909,6 @@
       if (e.key === 'Escape') closeFacModal();
     });
 
-    // CNC Floor Tour
-    var stations = [
-      {
-        name: 'CNC Turning Center', capacity: 'Ø5 – 600 mm × up to 1200 mm',
-        img: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=80',
-        desc: 'High-precision CNC turning for shafts, spindles, bushings, sleeves, and flanges across steels, stainless steels, aluminium, copper, brass, and nickel alloys.',
-        parts: 'Shafts, Spindles, Pins, Bushings, Sleeves, Hubs',
-        alloys: 'EN8, EN19, EN24, SS 304/316, Al 6061, Brass, Copper, Inconel'
-      },
-      {
-        name: 'CNC VMC Machining', capacity: '10×10×10 mm to 3000×2000×700 mm',
-        img: 'https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=900&q=80',
-        desc: 'Wide-envelope vertical machining centers covering compact precision blocks up to heavy 3-meter structural plates, dies, and industrial housings.',
-        parts: 'Base Plates, Manifold Blocks, Housings, Brackets, Fixtures',
-        alloys: 'IS 2062, ASTM A36, SS 304/316, Al 6061/7075, P20, D2, H13'
-      },
-      {
-        name: 'CNC Vertical Turning (VTL)', capacity: 'Max Ø1500 mm × up to 1000 mm',
-        img: 'https://images.unsplash.com/photo-1533106497176-45ae19e68ba2?auto=format&fit=crop&w=900&q=80',
-        desc: 'Heavy-duty vertical turning lathes engineered for large-diameter rings, turbine spacers, gear blanks, and flanged housings.',
-        parts: 'Large Flanges, Rings, Gear Blanks, Valve Bodies, Drums',
-        alloys: 'ASTM A105, ASTM A216 WCB, EN24, SS 316L, 34CrNiMo6'
-      },
-      {
-        name: 'CNC Multi-Axis Machining', capacity: 'Max 400 × 400 × 400 mm',
-        img: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&q=80',
-        desc: 'Complex simultaneous multi-axis machining for intricate angular features, compound pockets, and single-setup tight-tolerance parts.',
-        parts: 'Complex Fittings, Multi-Port Manifolds, Precision Housings',
-        alloys: '17-4 PH, Al 2024/7075, Inconel 625/718, Tool Steels'
-      },
-      {
-        name: 'Gun Drilling', capacity: 'Drilling length up to 2500 mm',
-        img: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=900&q=80',
-        desc: 'Deep-hole gun drilling delivering high straightness and fine bore finish across long shafts, oil-gas sleeves, and hydraulic manifolds.',
-        parts: 'Long Drilled Shafts, Cooling Channels, Nozzles, Sleeves',
-        alloys: 'EN19/42CrMo4, EN24, SS 316/316L, Nickel Alloys'
-      }
-    ];
-
-    var activeStation = 0;
-
-    function buildStations() {
-      var rail = document.getElementById('station-rail');
-      if (!rail) return;
-      rail.innerHTML = stations.map(function (s, i) {
-        var act = i === activeStation;
-        return '<button type="button" class="station-btn ' + (act ? 'active' : '') + '" onclick="pickStation(' + i + ')">' +
-          '<div style="font-family:var(--font-display);font-size:21px;font-weight:700;text-transform:uppercase;">' + s.name + '</div>' +
-          '<div style="font-family:var(--font-mono);font-size:11px;opacity:0.85;margin-top:2px;">' + s.capacity + '</div>' +
-        '</button>';
-      }).join('');
-      renderStationPanel(activeStation);
-    }
-
-    function pickStation(idx) {
-      activeStation = idx;
-      buildStations();
-    }
-
-    function renderStationPanel(idx) {
-      var s = stations[idx];
-      var panel = document.getElementById('station-panel');
-      if (!s || !panel) return;
-      var fb = 'https://placehold.co/800x500/F4F7FA/041638?text=' + encodeURIComponent(s.name);
-      panel.innerHTML =
-        '<div class="fig-plate" style="margin-bottom:18px;">' +
-          '<div class="fig-plate-bar"><span>' + s.name.toUpperCase() + '</span><span>CNC STATION</span></div>' +
-          '<div class="img-16-10"><img src="' + s.img + '" data-fallback="' + fb + '" onerror="this.onerror=null;this.src=this.dataset.fallback;" alt="' + s.name + '" /></div>' +
-        '</div>' +
-        '<h3 style="font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:0 0 6px 0;">' + s.name + '</h3>' +
-        '<div style="font-family:var(--font-mono);font-size:12.5px;font-weight:700;color:var(--cobalt);margin-bottom:10px;">' + s.capacity + '</div>' +
-        '<p style="font-size:14px;color:var(--ink);margin:0;line-height:1.6;">' + s.desc + '</p>' +
-        '<div class="spec-grid-2">' +
-          '<div class="spec-box"><div class="spec-box-lbl">Typical Components</div><div style="font-size:12.5px;color:var(--navy);font-weight:600;">' + s.parts + '</div></div>' +
-          '<div class="spec-box"><div class="spec-box-lbl">Applicable Alloys</div><div style="font-size:12.5px;color:var(--muted);font-family:var(--font-mono);">' + s.alloys + '</div></div>' +
-        '</div>';
-    }
-
-    // Millimeter Envelope Fit-Checker
-    var fitMode = 'cyl';
-
-    function setFitMode(mode) {
-      fitMode = mode;
-      document.getElementById('fit-mode-cyl').classList.toggle('active', mode === 'cyl');
-      document.getElementById('fit-mode-box').classList.toggle('active', mode === 'box');
-      document.getElementById('fit-inputs-cyl').style.display = mode === 'cyl' ? 'grid' : 'none';
-      document.getElementById('fit-inputs-box').style.display = mode === 'box' ? 'grid' : 'none';
-      runFitCheck();
-    }
-
-    function runFitCheck() {
-      var resEl = document.getElementById('fit-results');
-      if (!resEl) return;
-      var checks = [];
-      if (fitMode === 'cyl') {
-        var dia = parseFloat(document.getElementById('fit-dia').value) || 0;
-        var len = parseFloat(document.getElementById('fit-len').value) || 0;
-        checks = [
-          { name: 'CNC Turning', ok: dia >= 5 && dia <= 600 && len > 0 && len <= 1200, spec: 'Ø5–600 × 1200 mm' },
-          { name: 'CNC VTL', ok: dia > 0 && dia <= 1500 && len > 0 && len <= 1000, spec: 'Max Ø1500 × 1000 mm' },
-          { name: 'Gun Drilling', ok: len > 0 && len <= 2500, spec: 'Length up to 2500 mm' }
-        ];
-      } else {
-        var x = parseFloat(document.getElementById('fit-x').value) || 0;
-        var y = parseFloat(document.getElementById('fit-y').value) || 0;
-        var z = parseFloat(document.getElementById('fit-z').value) || 0;
-        var dims = [x, y, z].sort(function (a, b) { return b - a; });
-        var vmcOk = dims[0] >= 10 && dims[1] >= 10 && dims[2] >= 10 && dims[0] <= 3000 && dims[1] <= 2000 && dims[2] <= 700;
-        var multiOk = dims[0] > 0 && dims[0] <= 400 && dims[1] <= 400 && dims[2] <= 400;
-        checks = [
-          { name: 'CNC VMC Machining', ok: vmcOk, spec: '10×10×10 to 3000×2000×700 mm' },
-          { name: 'CNC Multi-Axis', ok: multiOk, spec: 'Max 400×400×400 mm' }
-        ];
-      }
-      resEl.innerHTML = checks.map(function (c) {
-        return '<div class="fit-res-card ' + (c.ok ? 'pass' : 'fail') + '">' +
-          '<div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:' + (c.ok ? 'var(--emerald)' : 'var(--muted)') + ';">' + (c.ok ? 'WITHIN ENVELOPE' : 'OUTSIDE ENVELOPE') + '</div>' +
-          '<div style="font-family:var(--font-display);font-size:19px;font-weight:700;color:var(--navy);text-transform:uppercase;">' + c.name + '</div>' +
-          '<div style="font-family:var(--font-mono);font-size:11px;color:var(--muted);">' + c.spec + '</div>' +
-        '</div>';
-      }).join('');
-    }
-
     // Strict Route-Based Material Compatibility Switcher
     var matRoutes = {
       cnc: [
@@ -954,10 +943,10 @@
 
     // Forming, Hardware & Finishing Capabilities
     var formingItems = [
-      { code: 'FORGING', title: 'Forging Facilities', desc: 'Open Die, Closed Die & Ring Forging to customer drawings and specifications.', img: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=700&q=80' },
-      { code: 'CORNER BLOCKS', title: 'Container Corner Blocks', desc: 'Manufacturing / sourcing of container corner blocks per specifications.', img: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=700&q=80' },
-      { code: 'DIE CASTING', title: 'Al Pressure Die Casting', desc: 'Custom aluminium pressure die castings per drawings & samples.', img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80' },
-      { code: 'FINISHING & CMM', title: 'Surface Treatment & CMM', desc: 'Plating, anodizing, heat treatment & in-house CMM inspection.', img: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=700&q=80' }
+      { code: 'FORGING', title: 'Forging Facilities', desc: 'Open Die, Closed Die & Ring Forging to customer drawings and specifications.', img: 'https://images.unsplash.com/photo-1567353275733-1be871b8fe3f?auto=format&fit=crop&w=700&q=80' },
+      { code: 'CORNER BLOCKS', title: 'Container Corner Blocks', desc: 'Manufacturing / sourcing of container corner blocks per specifications.', img: 'https://images.unsplash.com/photo-1625752044828-fbfaa6a7d8ce?auto=format&fit=crop&w=700&q=80' },
+      { code: 'DIE CASTING', title: 'Al Pressure Die Casting', desc: 'Custom aluminium pressure die castings per drawings & samples.', img: 'https://images.unsplash.com/photo-1625465104346-1ec72f86a54b?auto=format&fit=crop&w=700&q=80' },
+      { code: 'FINISHING & CMM', title: 'Surface Treatment & CMM', desc: 'Plating, anodizing, heat treatment & in-house CMM inspection.', img: 'https://images.unsplash.com/photo-1642797735471-3e90055c5ff9?auto=format&fit=crop&w=700&q=80' }
     ];
 
     function buildForming() {
@@ -991,14 +980,14 @@
 
     // Facility Gallery & Lightbox
     var galItems = [
-      { tag: 'VMC BAY', title: 'Large-Envelope VMC Machining', img: 'https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=800&q=80', desc: 'Machining components from 10×10×10 mm up to 3000×2000×700 mm.' },
-      { tag: 'TURNING', title: 'Precision CNC Turning', img: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80', desc: 'Turning diameters from 5 mm minimum to 600 mm maximum; length up to 1200 mm.' },
-      { tag: 'SHEET METAL', title: 'Laser & Waterjet Cutting', img: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=800&q=80', desc: 'Mild Steel (MS) and Stainless Steel (SS) cutting, bending, and fabrication.' },
-      { tag: 'VTL BAY', title: 'Vertical Turning (CNC VTL)', img: 'https://images.unsplash.com/photo-1533106497176-45ae19e68ba2?auto=format&fit=crop&w=800&q=80', desc: 'Large-diameter rings and housings up to Ø1500 mm × 1000 mm length.' },
-      { tag: 'FORGING', title: 'Forging', img: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80', desc: 'Open die, closed die, and ring forging per customer specifications.' },
-      { tag: 'LOGISTICS', title: 'Container Corner Blocks', img: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80', desc: 'Container corner blocks and related hardware per customer specifications.' },
-      { tag: 'DIE CASTING', title: 'Al Pressure Die Casting', img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80', desc: 'Custom aluminium pressure die castings per drawings & samples.' },
-      { tag: 'QUALITY LAB', title: 'Metrology & In-House CMM', img: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=80', desc: 'Calipers, micrometers, bore/height gauges, in-house CMM & MTC.' }
+      { tag: 'VMC BAY', title: 'Large-Envelope VMC Machining', img: 'https://images.unsplash.com/photo-1740209475472-aa7d280f7452?auto=format&fit=crop&w=800&q=80', desc: 'Machining components from 10×10×10 mm up to 3000×2000×700 mm.' },
+      { tag: 'TURNING', title: 'Precision CNC Turning', img: 'https://images.unsplash.com/photo-1666618090858-fbcee636bd3e?auto=format&fit=crop&w=800&q=80', desc: 'Turning diameters from 5 mm minimum to 600 mm maximum; length up to 1200 mm.' },
+      { tag: 'SHEET METAL', title: 'Laser & Waterjet Cutting', img: 'https://images.unsplash.com/photo-1593106422057-24da4259b3c1?auto=format&fit=crop&w=800&q=80', desc: 'Mild Steel (MS) and Stainless Steel (SS) cutting, bending, and fabrication.' },
+      { tag: 'VTL BAY', title: 'Vertical Turning (CNC VTL)', img: 'https://images.unsplash.com/photo-1687858477667-d5dc55100409?auto=format&fit=crop&w=800&q=80', desc: 'Large-diameter rings and housings up to Ø1500 mm × 1000 mm length.' },
+      { tag: 'FORGING', title: 'Forging', img: 'https://images.unsplash.com/photo-1567353275733-1be871b8fe3f?auto=format&fit=crop&w=800&q=80', desc: 'Open die, closed die, and ring forging per customer specifications.' },
+      { tag: 'LOGISTICS', title: 'Container Corner Blocks', img: 'https://images.unsplash.com/photo-1625752044828-fbfaa6a7d8ce?auto=format&fit=crop&w=800&q=80', desc: 'Container corner blocks and related hardware per customer specifications.' },
+      { tag: 'DIE CASTING', title: 'Al Pressure Die Casting', img: 'https://images.unsplash.com/photo-1625465104346-1ec72f86a54b?auto=format&fit=crop&w=800&q=80', desc: 'Custom aluminium pressure die castings per drawings & samples.' },
+      { tag: 'QUALITY LAB', title: 'Metrology & In-House CMM', img: 'https://images.unsplash.com/photo-1712850342263-24317669a5c4?auto=format&fit=crop&w=800&q=80', desc: 'Calipers, micrometers, bore/height gauges, in-house CMM & MTC.' }
     ];
 
     function buildGallery8() {
@@ -1033,8 +1022,6 @@
       document.getElementById('fac-modal').classList.remove('open');
     }
 
-    buildStations();
-    runFitCheck();
     switchMatRoute('cnc');
     buildForming();
     buildGallery8();

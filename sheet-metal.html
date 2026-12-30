@@ -11,6 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
+  <link href="process-stack.css" rel="stylesheet" />
+  <link href="sheet-shop.css" rel="stylesheet" />
   <style>
     /* =====================================================================
        1. DESIGN SYSTEM & STRICT LIGHT-THEME INDUSTRIAL PALETTE
@@ -105,6 +107,13 @@
     @media (min-width: 1180px) { .nav-links { display: flex; } }
     .nav-links a { padding: 6px 0; border-bottom: 2px solid transparent; transition: color 0.15s ease, border-color 0.15s ease; }
     .nav-links a:hover, .nav-links a.active { color: var(--cobalt); border-bottom-color: var(--cobalt); }
+    .nav-dropdown { position: relative; }
+    .nav-dropdown-panel { display: none; position: absolute; top: 100%; left: 0; width: 320px; background-color: var(--white); border: 1px solid var(--border); box-shadow: 0 12px 26px rgba(4, 22, 56, 0.08); z-index: 70; }
+    .nav-dropdown:hover .nav-dropdown-panel,
+    .nav-dropdown:focus-within .nav-dropdown-panel { display: block; }
+    .nav-dropdown-panel a { display: block; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+    .nav-dropdown-panel a:last-child { border-bottom: none; }
+    .nav-dropdown-panel a:hover { background-color: var(--slate-100); }
 
     .header-right { display: flex; align-items: center; gap: 10px; }
 
@@ -188,25 +197,6 @@
     .data-table td:first-child { font-weight: 700; color: var(--navy); background-color: var(--slate-50); }
     .pill-tag { display: inline-block; padding: 4px 10px; background: var(--slate-100); border: 1px solid var(--border); font-size: 11px; font-weight: 700; color: var(--navy); margin-right: 6px; }
 
-    /* Interactive 3-Process Explorer */
-    .proc-layout { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
-    @media (min-width: 1024px) { .proc-layout { grid-template-columns: 4fr 8fr; } }
-    .proc-rail { background-color: var(--white); border: 1px solid var(--border); }
-    .proc-btn {
-      width: 100%; text-align: left; padding: 16px 18px; background-color: var(--white);
-      color: var(--navy); border: none; border-bottom: 1px solid var(--border); cursor: pointer; display: block;
-      transition: background-color 0.15s ease;
-    }
-    .proc-btn:last-child { border-bottom: none; }
-    .proc-btn:hover { background-color: var(--slate-100); }
-    .proc-btn.active { background-color: var(--navy); color: var(--white); }
-    .proc-panel { background-color: var(--white); border: 1px solid var(--border); padding: 24px; }
-    @media (min-width: 640px) { .proc-panel { padding: 30px; } }
-    .spec-grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 16px; }
-    @media (min-width: 640px) { .spec-grid-2 { grid-template-columns: repeat(2, 1fr); } }
-    .spec-box { padding: 14px; background-color: var(--slate-50); border: 1px solid var(--border); }
-    .spec-box-lbl { font-size: 10.5px; font-weight: 700; color: var(--cobalt); text-transform: uppercase; margin-bottom: 4px; letter-spacing: 0.04em; }
-
     /* Strictly Separated Fabrication Materials */
     .mat-board { display: grid; grid-template-columns: 1fr; gap: 20px; }
     @media (min-width: 1024px) { .mat-board { grid-template-columns: repeat(3, 1fr); } }
@@ -278,7 +268,28 @@
       </a>
       <nav class="nav-links" aria-label="Main Navigation">
         <a href="index.html">Home</a>
-        <a href="services.html" class="active">Services</a>
+        <div class="nav-dropdown">
+          <a href="services.html" class="active">Services &#9662;</a>
+          <div class="nav-dropdown-panel">
+            <a href="cnc-machining.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">CNC Machining</strong>
+              <span style="font-size:11px;color:var(--muted);">Turning, VMC (3000&times;2000&times;700), VTL, Multi-Axis, Gun Drilling</span>
+            </a>
+            <a href="sheet-metal.html" aria-current="page">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Sheet Metal Fabrication</strong>
+              <span style="font-size:11px;color:var(--muted);">Laser Cutting, Waterjet Cutting, CNC Bending (MS &amp; SS)</span>
+            </a>
+            <a href="forging.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Forging</strong>
+              <span style="font-size:11px;color:var(--muted);">Open Die, Closed Die &amp; Ring Forging</span>
+            </a>
+            <a href="al-pressure-die-casting.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Aluminium Pressure Die Casting</strong>
+              <span style="font-size:11px;color:var(--muted);">Per Customer Drawings &amp; Samples</span>
+            </a>
+          </div>
+        </div>
+        <a href="products.html">Products</a>
         <a href="facilities.html">Manufacturing Facilities</a>
         <a href="industries.html">Industries We Serve</a>
         <a href="quality.html">Quality</a>
@@ -294,6 +305,7 @@
     <div id="mobile-nav" class="mobile-nav">
       <a href="index.html" onclick="toggleMobileNav()">Home</a>
       <a href="services.html" onclick="toggleMobileNav()" style="color:var(--cobalt);">Services</a>
+      <a href="products.html" onclick="toggleMobileNav()">Products</a>
       <a href="facilities.html" onclick="toggleMobileNav()">Manufacturing Facilities</a>
       <a href="industries.html" onclick="toggleMobileNav()">Industries We Serve</a>
       <a href="quality.html" onclick="toggleMobileNav()">Quality</a>
@@ -371,6 +383,19 @@
     </div>
   </section>
 
+  <!-- SHEET METAL MACHINES (built by sheet-shop.js) -->
+  <section id="sec-sm-machines" class="sec-pad bg-white">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-tag">Our Machines</div>
+        <h2 class="sec-h2">Laser, Waterjet &amp; Bending Machines</h2>
+        <p class="sec-intro">Make, working size and thickness range of each cutting and bending machine.</p>
+      </div>
+      <div id="sheet-shop"></div>
+    </div>
+  </section>
+  <script src="sheet-shop.js"></script>
+
   <!-- 4. OFFICIAL SHEET METAL PROCESS SCHEDULE -->
   <section id="sec-matrix" class="sec-pad bg-slate">
     <div class="container">
@@ -413,20 +438,17 @@
     </div>
   </section>
 
-  <!-- 5. INTERACTIVE 3-PROCESS EXPLORER -->
+  <!-- 5. INTERACTIVE 4-PROCESS EXPLORER -->
   <section id="sec-explorer" class="sec-pad bg-white">
     <div class="container">
       <div class="sec-head">
         <div class="sec-tag">Interactive Process Explorer</div>
         <h2 class="sec-h2">Inspect Cutting, Bending &amp; Fabrication</h2>
         <p class="sec-intro">
-          Select any process from the left index to inspect capabilities, typical fabricated components, and applicable steel grades.
+          Scroll through each process to inspect capabilities, typical fabricated components, and applicable steel grades.
         </p>
       </div>
-      <div class="proc-layout">
-        <div id="sm-rail" class="proc-rail"></div>
-        <div id="sm-panel" class="proc-panel"></div>
-      </div>
+      <ol id="proc-stack" class="proc-stack"></ol>
     </div>
   </section>
 
@@ -594,22 +616,24 @@
           </div>
         </div>
         <div>
-          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Sheet Metal</div>
-          <ul class="footer-links">
-            <li><a href="#sec-explorer" onclick="pickSmProc(0)">Laser &amp; Waterjet Cutting</a></li>
-            <li><a href="#sec-explorer" onclick="pickSmProc(1)">CNC Bending</a></li>
-            <li><a href="#sec-explorer" onclick="pickSmProc(2)">MS &amp; SS Fabrication</a></li>
-          </ul>
-        </div>
-        <div>
-          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Navigation</div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Quick Links</div>
           <ul class="footer-links">
             <li><a href="index.html">Home</a></li>
             <li><a href="services.html">Services</a></li>
-            <li><a href="cnc-machining.html">CNC Machining</a></li>
-            <li><a href="sheet-metal.html" style="color:var(--cobalt);font-weight:700;">Sheet Metal Fabrication</a></li>
+            <li><a href="products.html">Products</a></li>
             <li><a href="facilities.html">Manufacturing Facilities</a></li>
+            <li><a href="industries.html">Industries We Serve</a></li>
             <li><a href="quality.html">Quality &amp; Inspection</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Services</div>
+          <ul class="footer-links">
+            <li><a href="cnc-machining.html">CNC Machining</a></li>
+            <li><a href="sheet-metal.html" aria-current="page" style="color:var(--cobalt);font-weight:700;">Sheet Metal Fabrication</a></li>
+            <li><a href="forging.html">Forging</a></li>
+            <li><a href="al-pressure-die-casting.html">Aluminium Pressure Die Casting</a></li>
           </ul>
         </div>
         <div>
@@ -648,6 +672,7 @@
     </div>
   </div>
 
+  <script src="process-stack.js"></script>
   <script>
     function toggleMobileNav() {
       var el = document.getElementById('mobile-nav');
@@ -656,17 +681,25 @@
 
     var smProcs = [
       {
-        tag: 'CUTTING', name: 'Sheet Metal Cutting (Laser & Waterjet)',
-        spec: 'CNC Laser Cutting & Waterjet Cutting',
-        img: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=900&q=80',
-        desc: 'Precision CNC Laser Cutting and Waterjet Cutting for Mild Steel (MS) and Stainless Steel (SS) profiles directly from customer CAD files (DXF, DWG, STEP, PDF).',
-        parts: 'Flanges, Base Plates, Brackets, Panels, Gussets, Blanks',
+        tag: 'CUTTING', name: 'Laser Cutting',
+        spec: 'CNC Laser Cutting',
+        img: 'https://images.unsplash.com/photo-1593106422057-24da4259b3c1?auto=format&fit=crop&w=900&q=80',
+        desc: 'Precision CNC laser cutting of Mild Steel (MS) and Stainless Steel (SS) sheet profiles directly from customer CAD files (DXF, DWG, STEP, PDF).',
+        parts: 'Brackets, Panels, Gussets, Blanks, Covers',
+        grades: 'IS 2062 E250/E350/E410, ASTM A36, IS 1079, IS 5986, SS 304/316'
+      },
+      {
+        tag: 'CUTTING', name: 'Waterjet Cutting',
+        spec: 'CNC Waterjet Cutting',
+        img: 'waterjet-cutting.jpg',
+        desc: 'Cold cutting with no heat-affected zone, for thick and heat-sensitive Mild Steel (MS) and Stainless Steel (SS) plate profiles from customer CAD files.',
+        parts: 'Flanges, Base Plates, Thick Plate Profiles',
         grades: 'IS 2062 E250/E350/E410, ASTM A36, IS 1079, IS 5986, SS 304/316'
       },
       {
         tag: 'BENDING', name: 'CNC Bending',
         spec: 'Precision Bending per Customer Drawings',
-        img: 'https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=900&q=80',
+        img: 'https://images.unsplash.com/photo-1695603414659-4d573962b517?auto=format&fit=crop&w=900&q=80',
         desc: 'Accurate CNC press-brake bending ensuring repeatable bend angles, flange dimensions, and drawing compliance across small and medium fabricated parts.',
         parts: 'Channels, Enclosures, Brackets, Covers, Guards, Trays',
         grades: 'MS / Carbon Steel Sheet & Stainless Steel Sheet'
@@ -674,59 +707,29 @@
       {
         tag: 'FABRICATION', name: 'Sheet Metal Fabrication (MS & SS)',
         spec: 'Custom Parts, Structures & Assemblies',
-        img: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=900&q=80',
+        img: 'https://images.unsplash.com/photo-1668140736531-d23950307b3c?auto=format&fit=crop&w=900&q=80',
         desc: 'End-to-end Mild Steel (MS) and Stainless Steel (SS) fabricated parts, structures, and custom assemblies paired with substrate-compatible surface treatments.',
         parts: 'Machine Guards, Structural Frames, Skids, Cabinets, Hoppers',
         grades: 'IS 2062, ASTM A36, SS 304/304L, SS 316/316L, SS 321, SS 310/430/904L'
       }
     ];
 
-    var activeSmIdx = 0;
+    var procStack = createProcStack('proc-stack');
+    procStack.render(smProcs.map(function (p) {
+      return {
+        name: p.name, tag: p.tag, status: 'IN-HOUSE', cap: p.spec, desc: p.desc, img: p.img,
+        facts: [['Typical Parts & Structures', p.parts], ['Applicable Grades', p.grades]]
+      };
+    }));
 
-    function buildSmProcs() {
-      var rail = document.getElementById('sm-rail');
-      if (!rail) return;
-      rail.innerHTML = smProcs.map(function (p, i) {
-        var act = i === activeSmIdx;
-        return '<button type="button" class="proc-btn ' + (act ? 'active' : '') + '" onclick="pickSmProc(' + i + ')">' +
-          '<div style="display:flex;justify-content:space-between;font-size:10.5px;">' +
-            '<span style="color:' + (act ? 'var(--cyan)' : 'var(--cobalt)') + ';font-weight:700;">' + p.tag + '</span>' +
-            '<span style="opacity:0.8;">IN-HOUSE</span>' +
-          '</div>' +
-          '<div style="font-family:var(--font-display);font-size:21px;font-weight:700;text-transform:uppercase;margin-top:2px;">' + p.name + '</div>' +
-          '<div style="font-size:11.5px;opacity:0.85;margin-top:2px;">' + p.spec + '</div>' +
-        '</button>';
-      }).join('');
-      renderSmPanel(activeSmIdx);
-    }
-
+    // Footer links
     function pickSmProc(idx) {
-      activeSmIdx = idx;
-      buildSmProcs();
-    }
-
-    function renderSmPanel(idx) {
-      var p = smProcs[idx];
-      var panel = document.getElementById('sm-panel');
-      if (!p || !panel) return;
-      var fb = 'https://placehold.co/800x500/F4F7FA/041638?text=' + encodeURIComponent(p.name);
-      panel.innerHTML =
-        '<div class="fig-plate" style="margin-bottom:18px;">' +
-          '<div class="fig-plate-bar"><span>' + p.name.toUpperCase() + '</span><span>' + p.tag + '</span></div>' +
-          '<div class="img-16-10"><img src="' + p.img + '" data-fallback="' + fb + '" onerror="this.onerror=null;this.src=this.dataset.fallback;" alt="' + p.name + '" /></div>' +
-        '</div>' +
-        '<h3 style="font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:0 0 6px 0;">' + p.name + '</h3>' +
-        '<div style="font-size:13px;font-weight:700;color:var(--cobalt);margin-bottom:10px;">' + p.spec + '</div>' +
-        '<p style="font-size:14px;color:var(--ink);margin:0;line-height:1.6;">' + p.desc + '</p>' +
-        '<div class="spec-grid-2">' +
-          '<div class="spec-box"><div class="spec-box-lbl">Typical Parts &amp; Structures</div><div style="font-size:12.5px;color:var(--navy);font-weight:600;">' + p.parts + '</div></div>' +
-          '<div class="spec-box"><div class="spec-box-lbl">Applicable Grades</div><div style="font-size:12.5px;color:var(--muted);font-weight:500;">' + p.grades + '</div></div>' +
-        '</div>';
+      procStack.goTo(idx);
     }
 
     var smGallery = [
       { tag: 'LASER CUT', title: 'Laser Cut MS & SS Profiles', img: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=800&q=80', desc: 'Clean, accurate profile cutting per customer CAD files.' },
-      { tag: 'WATERJET', title: 'Waterjet Cut Plates', img: 'https://images.unsplash.com/photo-1533106497176-45ae19e68ba2?auto=format&fit=crop&w=800&q=80', desc: 'Cold-cutting precision for thick and heat-sensitive steel plates.' },
+      { tag: 'WATERJET', title: 'Waterjet Cut Plates', img: 'waterjet-cutting.jpg', desc: 'Cold-cutting precision for thick and heat-sensitive steel plates.' },
       { tag: 'CNC BENDING', title: 'Precision Bent Enclosures', img: 'https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=800&q=80', desc: 'Accurate angles and flanges formed per engineering drawings.' },
       { tag: 'FABRICATION', title: 'MS & SS Custom Assemblies', img: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80', desc: 'Welded and finished Mild Steel & Stainless Steel structures.' }
     ];
@@ -763,7 +766,6 @@
       document.getElementById('sm-modal').classList.remove('open');
     }
 
-    buildSmProcs();
     buildSmGallery();
 
     (function initScroll() {

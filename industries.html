@@ -292,6 +292,41 @@
       border-bottom-color: var(--cobalt);
     }
 
+    .nav-dropdown {
+      position: relative;
+    }
+
+    .nav-dropdown-panel {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 320px;
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 26px rgba(4, 22, 56, 0.08);
+      z-index: 70;
+    }
+
+    .nav-dropdown:hover .nav-dropdown-panel,
+    .nav-dropdown:focus-within .nav-dropdown-panel {
+      display: block;
+    }
+
+    .nav-dropdown-panel a {
+      display: block;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-dropdown-panel a:last-child {
+      border-bottom: none;
+    }
+
+    .nav-dropdown-panel a:hover {
+      background-color: var(--slate-100);
+    }
+
     .header-right {
       display: flex;
       align-items: center;
@@ -577,101 +612,78 @@
     }
 
     /* =====================================================================
-       6. INTERACTIVE SECTOR DIRECTORY & ENGINEERING DOSSIER
+       6. INDUSTRY PHOTO TILES, BANNER & PRODUCTION FLOW
        ===================================================================== */
-    .dossier-layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
-      align-items: start;
-    }
+    .ind-tiles { display: flex; gap: 10px; overflow-x: auto; margin: 0 -20px 14px; padding: 3px 20px 6px; scrollbar-width: none; }
+    .ind-tiles::-webkit-scrollbar { display: none; }
+    .ind-tile { position: relative; flex: 0 0 156px; height: 88px; padding: 0; border: none; background-color: var(--navy); overflow: hidden; cursor: pointer; text-align: left; }
+    .ind-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .ind-tile:hover img { transform: scale(1.06); }
+    .ind-tile::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(4, 22, 56, 0) 0%, rgba(4, 22, 56, 0.12) 30%, rgba(4, 22, 56, 0.86) 82%); }
+    .ind-tile span { position: absolute; left: 11px; right: 8px; bottom: 9px; z-index: 2; font-family: var(--font-display); font-size: 16.5px; font-weight: 700; line-height: 1.08; letter-spacing: 0.02em; word-spacing: 0.08em; text-transform: uppercase; color: #FFFFFF; text-shadow: 0 1px 5px rgba(4, 22, 56, 0.75); }
+    .ind-tile[aria-selected="true"] { box-shadow: 0 0 0 3px var(--cobalt); }
+    .ind-tile[aria-selected="true"]::before { background: linear-gradient(180deg, rgba(0, 102, 179, 0.3), rgba(0, 88, 158, 0.96) 72%); }
+    .ind-tile:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
 
+    .ind-card { background-color: var(--white); border: 1px solid var(--border); overflow: hidden; }
+    .ind-card:focus { outline: none; }
+    .ind-banner { position: relative; background-color: var(--navy); overflow: hidden; }
+    .ind-photo { position: relative; height: 210px; overflow: hidden; background-color: var(--slate-100); }
+    .ind-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.05); transition: opacity 0.45s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+    .ind-photo img.on { opacity: 1; transform: none; }
+    .ind-plate { position: relative; padding: 22px 20px 24px; color: #FFFFFF; }
+    .ind-kind { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #7CCBF3; }
+    .ind-kind.cond { color: #FCD34D; }
+    .ind-name { font-family: var(--font-display); font-size: clamp(32px, 3.5vw, 48px); font-weight: 700; line-height: 1; text-transform: uppercase; color: #FFFFFF; margin: 8px 0 10px; text-wrap: balance; }
+    .ind-sum { font-size: 14.5px; line-height: 1.6; color: #DCE5F0; margin: 0; }
+    .ind-note { font-size: 13px; line-height: 1.5; color: #FDE68A; margin: 8px 0 0; }
+    .ind-plate .btn-cobalt { margin-top: 18px; }
+
+    .ind-flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+    .ind-flow > li { min-width: 0; }
+    .ind-step { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 9px 20px; background-color: var(--tone); color: #FFFFFF; font-size: 13.5px; font-weight: 700; line-height: 1.3; }
+    .ind-step svg { flex: none; width: 30px; height: 30px; }
+    .ind-items { list-style: none; margin: 0; padding: 14px 20px 18px; display: flex; flex-wrap: wrap; gap: 6px 20px; }
+    .ind-items li { position: relative; padding-left: 15px; font-size: 14.5px; font-weight: 600; line-height: 1.45; color: var(--navy); }
+    .ind-items li::before { content: ''; position: absolute; left: 0; top: 0.52em; width: 6px; height: 6px; background-color: var(--cyan); }
+    .ind-foot { padding: 12px 20px; border-top: 1px solid var(--border); background-color: var(--slate-50); font-size: 12.5px; color: var(--muted); }
+
+    .ind-in { animation: indIn 0.45s ease-out backwards; }
+    .ind-flow > li:nth-child(2) .ind-in { animation-delay: 0.08s; }
+    .ind-flow > li:nth-child(3) .ind-in { animation-delay: 0.16s; }
+    .ind-flow > li:nth-child(4) .ind-in { animation-delay: 0.24s; }
+    @keyframes indIn { from { opacity: 0; transform: translateX(-14px); } }
+
+    @media (min-width: 640px) {
+      .ind-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ind-items { display: block; padding: 14px 20px 18px 22px; }
+      .ind-items li { padding-top: 3px; padding-bottom: 3px; }
+      .ind-items li::before { top: 0.72em; }
+      /* Arrow shapes: each point sits in the notch of the next step */
+      .ind-step { position: relative; z-index: 2; margin-right: -17px; padding-right: 30px; clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 0 100%); }
+      .ind-flow > li:nth-child(even) .ind-step { z-index: 1; margin-right: 0; padding-left: 36px; padding-right: 16px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 20px 50%); }
+      .ind-flow > li:nth-child(even) .ind-items { padding-left: 38px; }
+    }
+    @media (min-width: 768px) {
+      .ind-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 16px; padding: 0; overflow: visible; }
+      .ind-tile { height: 90px; }
+      .ind-banner { min-height: 292px; display: flex; align-items: stretch; }
+      .ind-photo { position: absolute; top: 0; bottom: 0; right: 0; left: 44%; height: auto; }
+      .ind-plate { width: 58%; margin: -1px 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 28px 90px 28px 32px; background-color: var(--navy); clip-path: polygon(0 0, 100% 0, calc(100% - 64px) 100%, 0 100%); }
+    }
     @media (min-width: 1024px) {
-      .dossier-layout {
-        grid-template-columns: 4fr 8fr;
-      }
+      .ind-tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .ind-flow { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .ind-flow > li:nth-child(1) .ind-step { z-index: 4; }
+      .ind-flow > li:nth-child(2) .ind-step { z-index: 3; }
+      .ind-flow > li:nth-child(3) .ind-step { z-index: 2; }
+      .ind-flow > li:nth-child(2) .ind-step, .ind-flow > li:nth-child(3) .ind-step { margin-right: -17px; padding-left: 36px; padding-right: 30px; clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 0 100%, 20px 50%); }
+      .ind-flow > li:nth-child(3) .ind-items { padding-left: 38px; }
+      .ind-items { min-height: 194px; }
     }
-
-    .sector-list {
-      background-color: var(--white);
-      border: 1px solid var(--border);
-      max-height: 680px;
-      overflow-y: auto;
-    }
-
-    .sector-btn {
-      width: 100%;
-      text-align: left;
-      padding: 13px 16px;
-      background-color: var(--white);
-      color: var(--navy);
-      border: none;
-      border-bottom: 1px solid var(--border);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      transition: background-color 0.15s ease;
-    }
-
-    .sector-btn:last-child { border-bottom: none; }
-    .sector-btn:hover { background-color: var(--slate-100); }
-    .sector-btn.active { background-color: var(--navy); color: var(--white); }
-
-    .sector-dossier-pane {
-      background-color: var(--white);
-      border: 1px solid var(--border);
-      padding: 24px;
-    }
-
-    @media (min-width: 640px) {
-      .sector-dossier-pane {
-        padding: 30px;
-      }
-    }
-
-    .dossier-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      margin: 18px 0;
-    }
-
-    @media (min-width: 640px) {
-      .dossier-grid-2 {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .dossier-box {
-      padding: 14px;
-      background-color: var(--slate-50);
-      border: 1px solid var(--border);
-    }
-
-    .dossier-box-lbl {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--cobalt);
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .spec-tag {
-      padding: 4px 8px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      background-color: var(--white);
-      border: 1px solid var(--border);
-      color: var(--navy);
+    @media (prefers-reduced-motion: reduce) {
+      .ind-tile img, .ind-photo img { transition: none; }
+      .ind-in { animation: none; }
     }
 
     /* =====================================================================
@@ -832,6 +844,12 @@
       .mosaic-grid {
         grid-template-columns: 1.15fr 1fr;
       }
+
+      /* The big card is as tall as the cards beside it: its photo fills the spare height */
+      .mosaic-grid > .mosaic-card { display: flex; flex-direction: column; }
+      .mosaic-grid > .mosaic-card .fig-plate { flex: 1; }
+      .mosaic-grid > .mosaic-card .img-16-10 { flex: 1; aspect-ratio: auto; min-height: 360px; }
+      .mosaic-grid > .mosaic-card .img-16-10 img { position: absolute; inset: 0; object-position: 12% 50%; }
     }
 
     .mosaic-sub-grid {
@@ -1065,7 +1083,28 @@
 
       <nav class="nav-links" aria-label="Main Navigation">
         <a href="index.html">Home</a>
-        <a href="services.html">Services</a>
+        <div class="nav-dropdown">
+          <a href="services.html">Services &#9662;</a>
+          <div class="nav-dropdown-panel">
+            <a href="cnc-machining.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">CNC Machining</strong>
+              <span style="font-size:11px;color:var(--muted);">Turning, VMC (3000&times;2000&times;700), VTL, Multi-Axis, Gun Drilling</span>
+            </a>
+            <a href="sheet-metal.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Sheet Metal Fabrication</strong>
+              <span style="font-size:11px;color:var(--muted);">Laser Cutting, Waterjet Cutting, CNC Bending (MS &amp; SS)</span>
+            </a>
+            <a href="forging.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Forging</strong>
+              <span style="font-size:11px;color:var(--muted);">Open Die, Closed Die &amp; Ring Forging</span>
+            </a>
+            <a href="al-pressure-die-casting.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Aluminium Pressure Die Casting</strong>
+              <span style="font-size:11px;color:var(--muted);">Per Customer Drawings &amp; Samples</span>
+            </a>
+          </div>
+        </div>
+        <a href="products.html">Products</a>
         <a href="facilities.html">Manufacturing Facilities</a>
         <a href="industries.html" class="active">Industries We Serve</a>
         <a href="quality.html">Quality</a>
@@ -1083,6 +1122,7 @@
     <div id="mobile-nav" class="mobile-nav">
       <a href="index.html" onclick="toggleMobileNav()">Home</a>
       <a href="services.html" onclick="toggleMobileNav()">Services</a>
+      <a href="products.html" onclick="toggleMobileNav()">Products</a>
       <a href="facilities.html" onclick="toggleMobileNav()">Manufacturing Facilities</a>
       <a href="industries.html" onclick="toggleMobileNav()" style="color:var(--cobalt);">Industries We Serve</a>
       <a href="quality.html" onclick="toggleMobileNav()">Quality</a>
@@ -1133,7 +1173,7 @@
             <span>ENGINEERING PLATE</span>
           </div>
           <div class="img-16-10">
-            <img src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=1000&q=80" onerror="this.src='https://placehold.co/800x500/F4F7FA/041638?text=Industries+We+Serve'" alt="Precision Industrial Manufacturing" />
+            <img src="https://images.unsplash.com/photo-1666618090858-fbcee636bd3e?auto=format&fit=crop&w=1200&q=80" onerror="this.src='https://placehold.co/800x500/F4F7FA/041638?text=Industries+We+Serve'" alt="CNC lathe turning a precision steel shaft" />
           </div>
         </div>
       </div>
@@ -1176,9 +1216,15 @@
         </p>
       </div>
 
-      <div class="dossier-layout">
-        <div id="sector-list-rail" class="sector-list"></div>
-        <div id="sector-dossier-pane" class="sector-dossier-pane"></div>
+      <div id="sector-list-rail" class="ind-tiles" role="tablist" aria-label="Industry sectors"></div>
+
+      <div id="sector-dossier-pane" class="ind-card" role="tabpanel">
+        <div class="ind-banner">
+          <div class="ind-photo" id="sector-photo"></div>
+          <div class="ind-plate" id="sector-plate"></div>
+        </div>
+        <ol class="ind-flow" id="sector-flow"></ol>
+        <div class="ind-foot">Grades &amp; processes subject to drawing, stock &amp; order confirmation.</div>
       </div>
     </div>
   </section>
@@ -1291,7 +1337,7 @@
               <span>AUTOMOTIVE &bull; OIL &amp; GAS</span>
             </div>
             <div class="img-16-10">
-              <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=80" onerror="this.src='https://placehold.co/800x500/F4F7FA/041638?text=Precision+Shafts+%26+Flanges'" alt="Precision Shafts and Flanges" />
+              <img src="https://images.unsplash.com/photo-1651713396955-1e1230cc31f6?auto=format&fit=crop&w=1200&q=80" onerror="this.src='https://placehold.co/800x500/F4F7FA/041638?text=Precision+Shafts+%26+Flanges'" alt="Machined steel drive shafts with splined ends" />
             </div>
           </div>
           <div style="padding:20px;">
@@ -1314,7 +1360,7 @@
                   <span>MS &amp; SS FAB</span>
                 </div>
                 <div class="img-16-10">
-                  <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/640x400/F4F7FA/041638?text=Fabricated+Structures'" alt="Heavy Fabricated Structures" />
+                  <img src="https://images.unsplash.com/photo-1569616758526-23def508da5a?auto=format&fit=crop&w=900&q=80" onerror="this.src='https://placehold.co/640x400/F4F7FA/041638?text=Fabricated+Structures'" alt="Stacked fabricated steel frames" />
                 </div>
               </div>
               <div style="padding:14px;">
@@ -1332,7 +1378,7 @@
                   <span>ALLOYS</span>
                 </div>
                 <div class="img-16-10">
-                  <img src="https://images.unsplash.com/photo-1533106497176-45ae19e68ba2?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/640x400/F4F7FA/041638?text=Marine+%26+Energy+Parts'" alt="Marine and Energy Components" />
+                  <img src="https://images.unsplash.com/photo-1642797735471-3e90055c5ff9?auto=format&fit=crop&w=900&q=80" onerror="this.src='https://placehold.co/640x400/F4F7FA/041638?text=Marine+%26+Energy+Parts'" alt="Stainless steel pipes and bronze valve bodies" />
                 </div>
               </div>
               <div style="padding:14px;">
@@ -1351,7 +1397,7 @@
                 <span>CUSTOM SPECS</span>
               </div>
               <div class="img-16-10">
-                <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80" onerror="this.src='https://placehold.co/800x500/F4F7FA/041638?text=Container+Corner+Blocks'" alt="Container Corner Blocks and Castings" />
+                <img src="corner-block-die-casting.webp" onerror="this.src='https://placehold.co/800x500/F4F7FA/041638?text=Container+Corner+Blocks'" alt="Container corner block and an aluminium die-cast housing" />
               </div>
             </div>
             <div style="padding:16px;">
@@ -1371,7 +1417,7 @@
           <div class="fig-plate" style="border:none;">
             <div class="fig-plate-bar"><span>CNC VMC</span><span>VMC BLOCKS</span></div>
             <div class="img-16-10">
-              <img src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/640x400/F4F7FA/041638?text=VMC+Machined+Blocks'" alt="Large VMC Machined Blocks" />
+              <img src="https://images.unsplash.com/photo-1624841970647-87dce8628d72?auto=format&fit=crop&w=900&q=80" onerror="this.src='https://placehold.co/640x400/F4F7FA/041638?text=VMC+Machined+Blocks'" alt="Large machined aluminium block" />
             </div>
           </div>
           <div style="padding:14px;">
@@ -1384,7 +1430,7 @@
           <div class="fig-plate" style="border:none;">
             <div class="fig-plate-bar"><span>FORGING</span><span>OPEN / CLOSED / RING</span></div>
             <div class="img-16-10">
-              <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/640x400/F4F7FA/041638?text=Forged+Rings+%26+Blanks'" alt="Open, Closed and Ring Forgings" />
+              <img src="https://images.unsplash.com/photo-1567353275733-1be871b8fe3f?auto=format&fit=crop&w=900&q=80" onerror="this.src='https://placehold.co/640x400/F4F7FA/041638?text=Forged+Rings+%26+Blanks'" alt="Forged steel ring heated in a fire" />
             </div>
           </div>
           <div style="padding:14px;">
@@ -1397,7 +1443,7 @@
           <div class="fig-plate" style="border:none;">
             <div class="fig-plate-bar"><span>DIE CASTING</span><span>ALUMINIUM</span></div>
             <div class="img-16-10">
-              <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/640x400/F4F7FA/041638?text=Al+Die+Castings'" alt="Aluminium Pressure Die Castings" />
+              <img src="https://images.unsplash.com/photo-1723632670536-e3104577a19c?auto=format&fit=crop&w=900&q=80" onerror="this.src='https://placehold.co/640x400/F4F7FA/041638?text=Al+Die+Castings'" alt="Aluminium die-cast housings" />
             </div>
           </div>
           <div style="padding:14px;">
@@ -1410,7 +1456,7 @@
           <div class="fig-plate" style="border:none;">
             <div class="fig-plate-bar"><span>QC / CMM</span><span>IN-HOUSE</span></div>
             <div class="img-16-10">
-              <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/640x400/F4F7FA/041638?text=CMM+%26+Metrology'" alt="CMM and Dimensional Inspection" />
+              <img src="https://images.unsplash.com/photo-1712850342263-24317669a5c4?auto=format&fit=crop&w=900&q=80" onerror="this.src='https://placehold.co/640x400/F4F7FA/041638?text=CMM+%26+Metrology'" alt="Measuring probe checking a machined metal block" />
             </div>
           </div>
           <div style="padding:14px;">
@@ -1483,7 +1529,7 @@
             <a href="contact.html" class="btn-cobalt" style="width:100%;padding:14px 24px;font-size:16px;">
               Request a Quote (RFQ) &rarr;
             </a>
-            <a href="index.html#sec-capabilities" class="btn-outline-navy" style="width:100%;padding:13px 24px;">
+            <a href="services.html" class="btn-outline-navy" style="width:100%;padding:13px 24px;">
               View CNC Machining &amp; Fabrication
             </a>
             <a href="quality.html" class="btn-outline-navy" style="width:100%;padding:13px 24px;border-color:var(--border);color:var(--cobalt);">
@@ -1539,24 +1585,25 @@
         </div>
 
         <div>
-          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Capabilities</div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Quick Links</div>
           <ul class="footer-links">
-            <li><a href="index.html#cap-cnc">CNC Machining</a></li>
-            <li><a href="index.html#cap-fab">Sheet Metal Fabrication</a></li>
-            <li><a href="index.html#cap-forging">Forging</a></li>
-            <li><a href="index.html#cap-corner">Container Corner Blocks</a></li>
-            <li><a href="index.html#cap-diecast">Aluminium Pressure Die Casting</a></li>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="facilities.html">Manufacturing Facilities</a></li>
+            <li><a href="industries.html" aria-current="page" style="color:var(--cobalt);font-weight:700;">Industries We Serve</a></li>
+            <li><a href="quality.html">Quality &amp; Inspection</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
           </ul>
         </div>
 
         <div>
-          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Navigation</div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Services</div>
           <ul class="footer-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="index.html#sec-materials">Materials &amp; Standards</a></li>
-            <li><a href="index.html#sec-treatments">Surface Treatment</a></li>
-            <li><a href="industries.html" style="color:var(--cobalt);font-weight:700;">Industries We Serve</a></li>
-            <li><a href="quality.html">Quality &amp; Inspection</a></li>
+            <li><a href="cnc-machining.html">CNC Machining</a></li>
+            <li><a href="sheet-metal.html">Sheet Metal Fabrication</a></li>
+            <li><a href="forging.html">Forging</a></li>
+            <li><a href="al-pressure-die-casting.html">Aluminium Pressure Die Casting</a></li>
           </ul>
         </div>
 
@@ -1615,7 +1662,7 @@
     var sectorsData = [
       {
         name: 'Automotive & Auto Components', conditional: false,
-        img: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=80',
+        img: 'https://images.unsplash.com/photo-1785575152310-ea47b0e0f95d?auto=format&fit=crop&w=900&q=80',
         summary: 'Precision turned, milled, forged, and die-cast components engineered for repeatable dimensional accuracy and high-volume consistency.',
         parts: ['Drive Shafts', 'Flanges & Hubs', 'Brackets', 'Bushings', 'Die-Cast Housings'],
         processes: ['CNC Turning', 'CNC VMC', 'Multi-Axis', 'Forging', 'Al Die Casting'],
@@ -1624,7 +1671,7 @@
       },
       {
         name: 'Industrial Machinery & Equipment', conditional: false,
-        img: 'https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=900&q=80',
+        img: 'https://images.unsplash.com/photo-1667543554914-dd88af0dee28?auto=format&fit=crop&w=900&q=80',
         summary: 'Large-envelope VMC blocks, turned spindles, and custom fabricated machine guards and frames per OEM drawings.',
         parts: ['Machine Frames', 'Spindles', 'Bearing Housings', 'Manifolds', 'Sheet Guards'],
         processes: ['CNC VMC (3000×2000)', 'CNC Turning', 'Sheet Metal Fab', 'Gun Drilling'],
@@ -1633,7 +1680,7 @@
       },
       {
         name: 'Oil & Gas', conditional: false,
-        img: 'https://images.unsplash.com/photo-1533106497176-45ae19e68ba2?auto=format&fit=crop&w=900&q=80',
+        img: 'https://images.unsplash.com/photo-1721554146444-379243d27942?auto=format&fit=crop&w=900&q=80',
         summary: 'Corrosion-resistant valves, flanges, manifolds, and deep-hole gun-drilled components for demanding operating conditions.',
         parts: ['Valve Bodies', 'Weld-Neck Flanges', 'Nozzles', 'Long Sleeves', 'Manifold Blocks'],
         processes: ['CNC VTL (Ø1500)', 'CNC Turning', 'Gun Drilling (2500 mm)', 'Forging'],
@@ -1642,7 +1689,7 @@
       },
       {
         name: 'Heavy Engineering', conditional: false,
-        img: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=900&q=80',
+        img: 'https://images.unsplash.com/photo-1474674556023-efef886fa147?auto=format&fit=crop&w=900&q=80',
         summary: 'Large-diameter VTL rings, heavy VMC structural plates, and welded MS/SS assemblies built to customer specifications.',
         parts: ['Large Rings', 'Gear Blanks', 'Base Plates', 'Structural Weldments', 'Trunnions'],
         processes: ['CNC VTL', 'CNC VMC', 'Sheet Metal Fab', 'Forging'],
@@ -1651,7 +1698,7 @@
       },
       {
         name: 'Construction Equipment', conditional: false,
-        img: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=900&q=80',
+        img: 'https://images.unsplash.com/photo-1580901369227-308f6f40bdeb?auto=format&fit=crop&w=900&q=80',
         summary: 'High-strength pins, bushes, forged linkages, and heavy fabricated brackets engineered for wear and impact loads.',
         parts: ['Pivot Pins', 'Hardened Bushes', 'Boom Brackets', 'Couplings', 'Heavy Plates'],
         processes: ['CNC Turning', 'CNC VMC', 'Sheet Metal Fab', 'Forging'],
@@ -1660,7 +1707,7 @@
       },
       {
         name: 'Agricultural Equipment', conditional: false,
-        img: 'https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=900&q=80',
+        img: 'https://images.unsplash.com/photo-1655048406853-b852e43a14e6?auto=format&fit=crop&w=900&q=80',
         summary: 'Durable shafts, hubs, sheet-metal covers, and forged implements for reliable field performance.',
         parts: ['PTO Shafts', 'Wheel Hubs', 'Sheet Covers', 'Mounting Brackets', 'Forged Arms'],
         processes: ['CNC Turning', 'Sheet Metal Fab', 'Forging'],
@@ -1669,7 +1716,7 @@
       },
       {
         name: 'Marine & Shipbuilding', conditional: false,
-        img: 'https://images.unsplash.com/photo-1533106497176-45ae19e68ba2?auto=format&fit=crop&w=900&q=80',
+        img: 'https://images.unsplash.com/photo-1704110826560-cb9d3772c04c?auto=format&fit=crop&w=900&q=80',
         summary: 'Marine-grade stainless steel, bronze/brass, copper, and aluminium components built for saline environments.',
         parts: ['Deck Fittings', 'Valve Trim', 'Marine Flanges', 'Sleeves', 'Pipe Clamps'],
         processes: ['CNC Turning', 'CNC VTL', 'Sheet Metal Fab (SS)'],
@@ -1678,7 +1725,7 @@
       },
       {
         name: 'Power & Energy', conditional: false,
-        img: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&q=80',
+        img: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80',
         summary: 'Precision turbine, generator, and switchgear components in alloy steels, copper, and high-temperature nickel alloys.',
         parts: ['Busbars', 'Turbine Spacers', 'Rings', 'Switchgear Brackets', 'Housings'],
         processes: ['CNC VMC', 'CNC VTL', 'Multi-Axis', 'Sheet Metal Fab'],
@@ -1687,7 +1734,7 @@
       },
       {
         name: 'Railway & Transportation', conditional: false,
-        img: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=900&q=80',
+        img: 'https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=900&q=80',
         summary: 'Machined axle components, heavy brackets, fabricated panels, and forged rings per drawing tolerances.',
         parts: ['Axle Collars', 'Suspension Brackets', 'Enclosures', 'Coupler Parts', 'Flanges'],
         processes: ['CNC VMC', 'CNC Turning', 'Sheet Metal Fab', 'Forging'],
@@ -1696,7 +1743,7 @@
       },
       {
         name: 'Container & Logistics', conditional: false,
-        img: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80',
+        img: 'https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=900&q=80',
         summary: 'Container corner blocks and associated heavy-duty structural hardware manufactured per customer specifications.',
         parts: ['Container Corner Blocks', 'Twistlock Hardware', 'Structural Brackets', 'Base Frames'],
         processes: ['Container Corner Blocks', 'Sheet Metal Fab', 'CNC VMC'],
@@ -1705,7 +1752,7 @@
       },
       {
         name: 'General Engineering', conditional: false,
-        img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80',
+        img: 'https://images.unsplash.com/photo-1625464733746-f884014c73bc?auto=format&fit=crop&w=900&q=80',
         summary: 'Complete job-shop and batch manufacturing of custom turned, milled, bent, forged, and die-cast components.',
         parts: ['Custom Turned Parts', 'Milled Plates', 'Fabricated Cabinets', 'Die-Cast Covers'],
         processes: ['CNC Turning', 'CNC VMC', 'Multi-Axis', 'Sheet Metal Fab', 'Al Die Casting'],
@@ -1714,7 +1761,7 @@
       },
       {
         name: 'Aerospace & Defence', conditional: true,
-        img: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&q=80',
+        img: 'https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=900&q=80',
         summary: 'Only where relevant approvals, qualifications and customer requirements are met. Multi-axis machining and specialty alloy sourcing evaluated on a per-enquiry basis.',
         parts: ['Precision Fittings', 'Custom Housings', 'Specialty Alloy Parts (Conditional)'],
         processes: ['Multi-Axis (400×400×400)', 'CNC VMC', 'In-House CMM Inspection'],
@@ -1724,97 +1771,124 @@
     ];
 
     var activeSectorIdx = 0;
+    var sectorPhotoTurn = 0;
+
+    // The four data groups in production order: bar stock, cutting tool, finished flange, coating
+    var sectorFlow = [
+      { key: 'materials', label: 'Recommended Material Families', tone: '#0A2A5C', icon: '<circle cx="10" cy="22" r="5"/><circle cx="22" cy="22" r="5"/><circle cx="16" cy="11.6" r="5"/>' },
+      { key: 'processes', label: 'Applicable Manufacturing Processes', tone: '#064583', icon: '<path d="M11 4h10v7H11zM13 11h6v11l-3 5-3-5zM13 16.5l6-3M13 21.5l6-3M4 28h6M22 28h6"/>' },
+      { key: 'parts', label: 'Typical Machined / Fabricated Components', tone: '#00589E', icon: '<circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="4.5"/><circle cx="16" cy="7.6" r="1.4"/><circle cx="16" cy="24.4" r="1.4"/><circle cx="7.6" cy="16" r="1.4"/><circle cx="24.4" cy="16" r="1.4"/>' },
+      { key: 'treatments', label: 'Relevant Surface Treatments', tone: '#0070BE', icon: '<path d="M16 4c3.6 4.4 5.4 7.2 5.4 9.6a5.4 5.4 0 0 1-10.8 0C10.6 11.2 12.4 8.4 16 4zM4 23h24M4 28h24"/>' }
+    ];
 
     function buildSectorDirectory() {
       var rail = document.getElementById('sector-list-rail');
       if (!rail) return;
       rail.innerHTML = sectorsData.map(function (s, idx) {
-        var active = idx === activeSectorIdx;
-        return '<button type="button" class="sector-btn ' + (active ? 'active' : '') + '" onclick="selectSector(' + idx + ')">' +
-          '<div style="display:flex;align-items:center;gap:10px;">' +
-            '<span style="font-family:var(--font-display);font-size:19px;font-weight:700;text-transform:uppercase;">' + s.name + (s.conditional ? '*' : '') + '</span>' +
-          '</div>' +
-          '<span style="font-family:var(--font-mono);font-size:11px;opacity:0.7;">&rarr;</span>' +
-        '</button>';
+        return '<button type="button" class="ind-tile" role="tab" id="sector-tab-' + idx + '" aria-controls="sector-dossier-pane" onclick="selectSector(' + idx + ')">' +
+          '<img src="' + s.img.replace('w=900', 'w=420') + '" alt="" onerror="this.remove()" />' +
+          '<span>' + s.name + (s.conditional ? '*' : '') + '</span></button>';
       }).join('');
-      renderSectorDossier(activeSectorIdx);
+
+      rail.addEventListener('keydown', function (e) {
+        var last = sectorsData.length - 1, i = activeSectorIdx, to = -1;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') to = i === last ? 0 : i + 1;
+        else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') to = i === 0 ? last : i - 1;
+        else if (e.key === 'Home') to = 0;
+        else if (e.key === 'End') to = last;
+        if (to < 0) return;
+        e.preventDefault();
+        selectSector(to);
+        document.getElementById('sector-tab-' + to).focus({ preventScroll: true });
+      });
+
+      selectSector(activeSectorIdx);
     }
 
     function selectSector(idx) {
+      var rail = document.getElementById('sector-list-rail');
       activeSectorIdx = idx;
-      buildSectorDirectory();
+      for (var i = 0; i < sectorsData.length; i++) {
+        var tab = document.getElementById('sector-tab-' + i);
+        tab.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+        tab.tabIndex = i === idx ? 0 : -1;
+      }
+      document.getElementById('sector-dossier-pane').setAttribute('aria-labelledby', 'sector-tab-' + idx);
+      // On phones the tiles are one sliding row: bring the chosen tile to the middle
+      if (rail.scrollWidth > rail.clientWidth) {
+        var t = document.getElementById('sector-tab-' + idx);
+        rail.scrollTo({ left: t.offsetLeft - rail.offsetLeft - (rail.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });
+      }
+      showSectorPhoto(sectorsData[idx]);
+      renderSectorDossier(idx);
+    }
+
+    // The old photo stays until the new one is ready, then they cross-fade
+    function showSectorPhoto(s) {
+      var box = document.getElementById('sector-photo');
+      var turn = ++sectorPhotoTurn;
+      var img = new Image();
+      img.alt = s.name;
+      img.onload = function () {
+        if (turn !== sectorPhotoTurn) return;
+        box.appendChild(img);
+        img.getBoundingClientRect();
+        img.className = 'on';
+        setTimeout(function () {
+          while (img.parentNode === box && box.firstChild !== img) box.removeChild(box.firstChild);
+        }, 500);
+      };
+      img.onerror = function () {
+        img.onerror = null;
+        img.src = 'https://placehold.co/900x500/F4F7FA/041638?text=' + encodeURIComponent(s.name);
+      };
+      img.src = s.img;
     }
 
     function renderSectorDossier(idx) {
       var s = sectorsData[idx];
-      var pane = document.getElementById('sector-dossier-pane');
-      if (!s || !pane) return;
+      if (!s) return;
 
-      var condBanner = s.conditional
-        ? '<div style="margin:12px 0;padding:12px 14px;background:#FEF3C7;border-left:4px solid var(--amber);font-size:12.5px;color:#78350F;"><strong>Conditional Sector Note:</strong> Served only where relevant approvals, qualifications and customer requirements are met.</div>'
-        : '';
+      document.getElementById('sector-plate').innerHTML =
+        '<div class="ind-kind' + (s.conditional ? ' cond' : '') + '">' + (s.conditional ? 'Conditional Scope' : 'Core Industrial Sector') + '</div>' +
+        '<h3 class="ind-name ind-in">' + s.name + '</h3>' +
+        '<p class="ind-sum ind-in">' + s.summary + '</p>' +
+        (s.conditional ? '<p class="ind-note"><strong>Conditional Sector Note:</strong> Served only where relevant approvals, qualifications and customer requirements are met.</p>' : '') +
+        '<a href="contact.html" class="btn-cobalt">Quote for ' + s.name + ' &rarr;</a>';
 
-      var partsHtml = s.parts.map(function (p) { return '<span class="spec-tag">' + p + '</span>'; }).join('');
-      var procHtml = s.processes.map(function (p) { return '<span class="spec-tag">' + p + '</span>'; }).join('');
-      var matHtml = s.materials.map(function (m) { return '<span class="spec-tag">' + m + '</span>'; }).join('');
-      var treatHtml = s.treatments.map(function (t) { return '<span class="spec-tag">' + t + '</span>'; }).join('');
-      var fallbackUrl = 'https://placehold.co/800x500/F4F7FA/041638?text=' + encodeURIComponent(s.name);
-
-      pane.innerHTML =
-        '<div>' +
-          '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">' +
-            '<span style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);">ENGINEERING DOSSIER</span>' +
-            '<span style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;padding:3px 9px;' + (s.conditional ? 'background:#FEF3C7;color:var(--amber);border:1px solid var(--amber);' : 'background:var(--slate-100);color:var(--navy);border:1px solid var(--border);') + '">' +
-              (s.conditional ? 'CONDITIONAL SCOPE' : 'CORE INDUSTRIAL SECTOR') +
-            '</span>' +
-          '</div>' +
-          '<div class="fig-plate" style="margin-bottom:16px;">' +
-            '<div class="fig-plate-bar"><span>' + s.name.toUpperCase() + '</span><span>SECTOR PLATE</span></div>' +
-            '<div class="img-16-10" style="max-height:240px;">' +
-              '<img src="' + s.img + '" data-fallback="' + fallbackUrl + '" onerror="this.onerror=null;this.src=this.dataset.fallback;" alt="' + s.name + '" />' +
-            '</div>' +
-          '</div>' +
-          '<h3 style="font-family:var(--font-display);font-size:32px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:6px 0 8px 0;">' + s.name + '</h3>' +
-          '<p style="font-size:14.5px;color:var(--muted);margin:0;line-height:1.6;">' + s.summary + '</p>' +
-          condBanner +
-          '<div class="dossier-grid-2">' +
-            '<div class="dossier-box"><div class="dossier-box-lbl">Typical Machined / Fabricated Components</div><div class="tag-row">' + partsHtml + '</div></div>' +
-            '<div class="dossier-box"><div class="dossier-box-lbl">Applicable Manufacturing Processes</div><div class="tag-row">' + procHtml + '</div></div>' +
-            '<div class="dossier-box"><div class="dossier-box-lbl">Recommended Material Families</div><div class="tag-row">' + matHtml + '</div></div>' +
-            '<div class="dossier-box"><div class="dossier-box-lbl">Relevant Surface Treatments</div><div class="tag-row">' + treatHtml + '</div></div>' +
-          '</div>' +
-        '</div>' +
-        '<div style="padding-top:16px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">' +
-          '<span style="font-size:12px;color:var(--muted);">Grades &amp; processes subject to drawing, stock &amp; order confirmation.</span>' +
-          '<a href="contact.html" class="btn-cobalt">Quote for ' + s.name + ' &rarr;</a>' +
-        '</div>';
+      document.getElementById('sector-flow').innerHTML = sectorFlow.map(function (f) {
+        return '<li><div class="ind-step" style="--tone:' + f.tone + '">' +
+            '<svg fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 32 32" aria-hidden="true">' + f.icon + '</svg>' +
+            '<span>' + f.label + '</span></div>' +
+          '<ul class="ind-items ind-in">' + s[f.key].map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></li>';
+      }).join('');
     }
 
     var crosswalkRoutes = [
       {
         code: 'CNC MACHINING', title: 'CNC Machining', tag: 'CORE ROUTE',
         desc: 'Turning (Ø5–600×1200 mm), VMC (3000×2000×700 mm), VTL (Ø1500 mm), Multi-Axis (400 mm) & Gun Drilling (2500 mm).',
-        img: 'https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=700&q=80'
+        img: 'https://images.unsplash.com/photo-1602664876866-d3b33b77756b?auto=format&fit=crop&w=700&q=80'
       },
       {
         code: 'SHEET METAL', title: 'Sheet Metal Fabrication', tag: 'MS & SS GRADES',
         desc: 'CNC Laser Cutting, Waterjet Cutting, CNC Bending & custom Mild Steel / Stainless Steel fabricated assemblies.',
-        img: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=700&q=80'
+        img: 'https://images.unsplash.com/photo-1593106422057-24da4259b3c1?auto=format&fit=crop&w=700&q=80'
       },
       {
         code: 'FORGING', title: 'Forging', tag: 'OPEN / CLOSED / RING',
         desc: 'Open Die Forging, Closed Die Forging & Ring Forging to customer drawings and specifications.',
-        img: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=700&q=80'
+        img: 'https://images.unsplash.com/photo-1727504172739-67b1dbf7e3ee?auto=format&fit=crop&w=700&q=80'
       },
       {
         code: 'LOGISTICS', title: 'Container Corner Blocks', tag: 'ISO HARDWARE',
         desc: 'Manufacturing / sourcing of container corner blocks and related structural components per specifications.',
-        img: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=700&q=80'
+        img: 'corner-block-set.webp'
       },
       {
         code: 'DIE CASTING', title: 'Al Pressure Die Casting', tag: 'CUSTOM PARTS',
         desc: 'Custom aluminium pressure die-cast components per customer drawings, samples & specifications.',
-        img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80'
+        img: 'https://images.unsplash.com/photo-1625465104346-1ec72f86a54b?auto=format&fit=crop&w=700&q=80'
       }
     ];
 
@@ -1899,49 +1973,49 @@
       {
         code: 'PRECISION SHAFTS & FLANGES',
         title: 'High-Load Drive Shafts, Valve Flanges & Bored Housings',
-        img: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=80',
+        img: 'https://images.unsplash.com/photo-1651713396955-1e1230cc31f6?auto=format&fit=crop&w=1200&q=80',
         desc: 'CNC turned, VTL machined, and deep-hole gun-drilled shafts, flanges, and sleeves for Automotive, Oil & Gas, Heavy Engineering, and Construction Equipment.'
       },
       {
         code: 'SHEET METAL FABRICATION',
         title: 'Heavy Fabricated MS & SS Structures',
-        img: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=800&q=80',
+        img: 'https://images.unsplash.com/photo-1569616758526-23def508da5a?auto=format&fit=crop&w=900&q=80',
         desc: 'Laser-cut, waterjet-cut, CNC bent, and welded Mild Steel & Stainless Steel assemblies for Industrial Machinery, Agriculture, and Railways.'
       },
       {
         code: 'MARINE & ENERGY',
         title: 'Marine & Power Generation Components',
-        img: 'https://images.unsplash.com/photo-1533106497176-45ae19e68ba2?auto=format&fit=crop&w=800&q=80',
+        img: 'https://images.unsplash.com/photo-1642797735471-3e90055c5ff9?auto=format&fit=crop&w=900&q=80',
         desc: 'Corrosion-resistant SS 316L, aluminium, brass, copper, and nickel alloy rings, connectors, and manifolds for Marine and Power & Energy.'
       },
       {
         code: 'CORNER BLOCKS & DIE CASTINGS',
         title: 'Container Corner Blocks & Al Pressure Die Castings',
-        img: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80',
+        img: 'corner-block-die-casting.webp',
         desc: 'Container corner blocks and custom aluminium pressure die-cast components supplied per customer drawings, samples, and specifications.'
       },
       {
         code: 'VMC MACHINING',
         title: 'Large VMC Machined Blocks & Plates',
-        img: 'https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=900&q=80',
+        img: 'https://images.unsplash.com/photo-1624841970647-87dce8628d72?auto=format&fit=crop&w=900&q=80',
         desc: 'Heavy industrial blocks, plates, and housings machined across CNC VMC envelopes from 10×10×10 mm up to 3000×2000×700 mm.'
       },
       {
         code: 'FORGING',
         title: 'Open, Closed & Ring Forgings',
-        img: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=900&q=80',
+        img: 'https://images.unsplash.com/photo-1567353275733-1be871b8fe3f?auto=format&fit=crop&w=900&q=80',
         desc: 'Open die, closed die, and ring forgings manufactured to customer specifications for heavy engineering and oil & gas.'
       },
       {
         code: 'DIE CASTING',
         title: 'Aluminium Pressure Die Castings',
-        img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80',
+        img: 'https://images.unsplash.com/photo-1723632670536-e3104577a19c?auto=format&fit=crop&w=900&q=80',
         desc: 'Custom aluminium pressure die-cast housings and covers produced as per customer drawings, samples, and specifications.'
       },
       {
         code: 'QUALITY & METROLOGY',
         title: 'CMM & Dimensional QC Verification',
-        img: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&q=80',
+        img: 'https://images.unsplash.com/photo-1712850342263-24317669a5c4?auto=format&fit=crop&w=900&q=80',
         desc: 'Inspection using Vernier calipers, micrometers, bore/height gauges, in-house CMM inspection, and MTC records.'
       }
     ];

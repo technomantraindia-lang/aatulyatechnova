@@ -11,6 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
+  <link href="process-stack.css" rel="stylesheet" />
+  <link href="die-cast-details.css" rel="stylesheet" />
   <style>
     /* =====================================================================
        1. DESIGN SYSTEM & STRICT LIGHT-THEME INDUSTRIAL PALETTE
@@ -105,6 +107,13 @@
     @media (min-width: 1180px) { .nav-links { display: flex; } }
     .nav-links a { padding: 6px 0; border-bottom: 2px solid transparent; transition: color 0.15s ease, border-color 0.15s ease; }
     .nav-links a:hover, .nav-links a.active { color: var(--cobalt); border-bottom-color: var(--cobalt); }
+    .nav-dropdown { position: relative; }
+    .nav-dropdown-panel { display: none; position: absolute; top: 100%; left: 0; width: 320px; background-color: var(--white); border: 1px solid var(--border); box-shadow: 0 12px 26px rgba(4, 22, 56, 0.08); z-index: 70; }
+    .nav-dropdown:hover .nav-dropdown-panel,
+    .nav-dropdown:focus-within .nav-dropdown-panel { display: block; }
+    .nav-dropdown-panel a { display: block; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+    .nav-dropdown-panel a:last-child { border-bottom: none; }
+    .nav-dropdown-panel a:hover { background-color: var(--slate-100); }
 
     .header-right { display: flex; align-items: center; gap: 10px; }
 
@@ -174,25 +183,6 @@
     .sec-tag { font-size: 12px; font-weight: 700; color: var(--cobalt); text-transform: uppercase; letter-spacing: 0.1em; }
     .sec-h2 { font-family: var(--font-display); font-size: clamp(30px, 4vw, 46px); font-weight: 700; color: var(--navy); text-transform: uppercase; line-height: 1.04; margin: 6px 0 0 0; }
     .sec-intro { font-size: 14.5px; color: var(--muted); max-width: 780px; margin: 10px 0 0 0; }
-
-    /* Interactive 3-Pillar Explorer */
-    .proc-layout { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
-    @media (min-width: 1024px) { .proc-layout { grid-template-columns: 4fr 8fr; } }
-    .proc-rail { background-color: var(--white); border: 1px solid var(--border); }
-    .proc-btn {
-      width: 100%; text-align: left; padding: 17px 18px; background-color: var(--white);
-      color: var(--navy); border: none; border-bottom: 1px solid var(--border); cursor: pointer; display: block;
-      transition: background-color 0.15s ease;
-    }
-    .proc-btn:last-child { border-bottom: none; }
-    .proc-btn:hover { background-color: var(--slate-100); }
-    .proc-btn.active { background-color: var(--navy); color: var(--white); }
-    .proc-panel { background-color: var(--white); border: 1px solid var(--border); padding: 24px; }
-    @media (min-width: 640px) { .proc-panel { padding: 30px; } }
-    .spec-grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 16px; }
-    @media (min-width: 640px) { .spec-grid-2 { grid-template-columns: repeat(2, 1fr); } }
-    .spec-box { padding: 14px; background-color: var(--slate-50); border: 1px solid var(--border); }
-    .spec-box-lbl { font-size: 10.5px; font-weight: 700; color: var(--cobalt); text-transform: uppercase; margin-bottom: 4px; letter-spacing: 0.04em; }
 
     /* Searchable Die-Cast Product Range */
     .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
@@ -277,7 +267,28 @@
       </a>
       <nav class="nav-links" aria-label="Main Navigation">
         <a href="index.html">Home</a>
-        <a href="services.html" class="active">Services</a>
+        <div class="nav-dropdown">
+          <a href="services.html" class="active">Services &#9662;</a>
+          <div class="nav-dropdown-panel">
+            <a href="cnc-machining.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">CNC Machining</strong>
+              <span style="font-size:11px;color:var(--muted);">Turning, VMC (3000&times;2000&times;700), VTL, Multi-Axis, Gun Drilling</span>
+            </a>
+            <a href="sheet-metal.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Sheet Metal Fabrication</strong>
+              <span style="font-size:11px;color:var(--muted);">Laser Cutting, Waterjet Cutting, CNC Bending (MS &amp; SS)</span>
+            </a>
+            <a href="forging.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Forging</strong>
+              <span style="font-size:11px;color:var(--muted);">Open Die, Closed Die &amp; Ring Forging</span>
+            </a>
+            <a href="al-pressure-die-casting.html" aria-current="page">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Aluminium Pressure Die Casting</strong>
+              <span style="font-size:11px;color:var(--muted);">Per Customer Drawings &amp; Samples</span>
+            </a>
+          </div>
+        </div>
+        <a href="products.html">Products</a>
         <a href="facilities.html">Manufacturing Facilities</a>
         <a href="industries.html">Industries We Serve</a>
         <a href="quality.html">Quality</a>
@@ -293,6 +304,7 @@
     <div id="mobile-nav" class="mobile-nav">
       <a href="index.html" onclick="toggleMobileNav()">Home</a>
       <a href="services.html" onclick="toggleMobileNav()" style="color:var(--cobalt);">Services</a>
+      <a href="products.html" onclick="toggleMobileNav()">Products</a>
       <a href="facilities.html" onclick="toggleMobileNav()">Manufacturing Facilities</a>
       <a href="industries.html" onclick="toggleMobileNav()">Industries We Serve</a>
       <a href="quality.html" onclick="toggleMobileNav()">Quality</a>
@@ -340,7 +352,7 @@
             <span>ADC12 / LM6</span>
           </div>
           <div class="img-16-10">
-            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80" onerror="this.src='https://placehold.co/800x500/F4F7FA/041638?text=Al+Pressure+Die+Casting'" alt="Aluminium Pressure Die Casting" />
+            <img src="https://images.unsplash.com/photo-1625465104346-1ec72f86a54b?auto=format&fit=crop&w=1000&q=80" onerror="this.src='https://placehold.co/800x500/F4F7FA/041638?text=Al+Pressure+Die+Casting'" alt="Aluminium Pressure Die Casting" />
           </div>
         </div>
       </div>
@@ -370,6 +382,72 @@
     </div>
   </section>
 
+  <!-- ALUMINIUM PRESSURE DIE CASTING DETAILS -->
+  <section id="sec-details" class="sec-pad bg-white">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-tag">Specifications</div>
+        <h2 class="sec-h2">Details for Aluminium Pressure Die Casting</h2>
+      </div>
+      <dl class="dc-figures">
+        <div><dt>Capacity</dt><dd>~100 T / month</dd></div>
+        <div><dt>Part Weight</dt><dd>10 g &ndash; 5 kg</dd></div>
+        <div><dt>Max Part Size</dt><dd>400 &times; 400 &times; 150 mm</dd></div>
+      </dl>
+      <div class="dc-body">
+        <figure class="dc-photo">
+          <img src="https://images.unsplash.com/photo-1625465104346-1ec72f86a54b?auto=format&fit=crop&w=900&q=80" alt="Aluminium die-cast housing" loading="lazy" />
+        </figure>
+        <div class="dc-text">
+          <div class="dc-item">
+            <h3>Process</h3>
+            <p>High-pressure injection into a steel die for thin-walled, complex aluminium parts.</p>
+          </div>
+          <div class="dc-item">
+            <h3>Alloys</h3>
+            <ul class="dc-chips"><li>ADC12</li><li>A380</li></ul>
+          </div>
+          <div class="dc-item">
+            <h3>Best For</h3>
+            <ul class="dc-chips"><li>Housings</li><li>Covers</li><li>Brackets</li><li>Heat Sinks</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MACHINES FOR AL PRESSURE DIE CASTING -->
+  <section id="sec-dc-machines" class="sec-pad dm-sec">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-tag">Machine Line-Up</div>
+        <h2 class="sec-h2">Machines for Al Pressure Die Casting</h2>
+        <p class="sec-intro">Five cold chamber die casting machines, from 120 Ton to 350 Ton.</p>
+      </div>
+      <figure class="dm-photo">
+        <img src="machine-die-casting.jpg" alt="Cold chamber die casting machine" loading="lazy" />
+      </figure>
+      <ul class="dm-list">
+        <li class="dm-card">
+          <span class="dm-ton">350<small>Ton</small></span>
+          <h3>Cold Chamber Die Casting Machine</h3>
+          <div class="dm-qty"><span>Quantity</span><b>1 No</b></div>
+        </li>
+        <li class="dm-card">
+          <span class="dm-ton">180<small>Ton</small></span>
+          <h3>Cold Chamber Die Casting Machine</h3>
+          <div class="dm-qty"><span>Quantity</span><b>2 Nos</b></div>
+        </li>
+        <li class="dm-card">
+          <span class="dm-ton">120<small>Ton</small></span>
+          <h3>Cold Chamber Die Casting Machine</h3>
+          <div class="dm-qty"><span>Quantity</span><b>2 Nos</b></div>
+        </li>
+      </ul>
+      <p class="dm-note">Photo shows the type of machine, not the actual unit. Source: <a href="https://commons.wikimedia.org/wiki/File:Diecasting_machine_cold_chamber.jpg" target="_blank" rel="noopener">PlugPray, public domain</a>.</p>
+    </div>
+  </section>
+
   <!-- 4. INTERACTIVE 3-PILLAR EXPLORER -->
   <section id="sec-explorer" class="sec-pad bg-slate">
     <div class="container">
@@ -381,10 +459,7 @@
         </p>
       </div>
 
-      <div class="proc-layout">
-        <div id="dc-rail" class="proc-rail"></div>
-        <div id="dc-panel" class="proc-panel"></div>
-      </div>
+      <ol id="proc-stack" class="proc-stack"></ol>
     </div>
   </section>
 
@@ -519,23 +594,24 @@
           </div>
         </div>
         <div>
-          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Die Casting</div>
-          <ul class="footer-links">
-            <li><a href="#sec-explorer" onclick="pickDcProc(0)">Aluminium Pressure Die Casting</a></li>
-            <li><a href="#sec-explorer" onclick="pickDcProc(1)">Gravity Die Casting</a></li>
-            <li><a href="#sec-explorer" onclick="pickDcProc(2)">Aluminium Die Mould Tooling</a></li>
-            <li><a href="#sec-products">Motor Bodies &amp; Enclosures</a></li>
-          </ul>
-        </div>
-        <div>
-          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Navigation</div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Quick Links</div>
           <ul class="footer-links">
             <li><a href="index.html">Home</a></li>
             <li><a href="services.html">Services</a></li>
-            <li><a href="cnc-machining.html">CNC Machining</a></li>
-            <li><a href="forging.html">Forging</a></li>
-            <li><a href="al-pressure-die-casting.html" style="color:var(--cobalt);font-weight:700;">Al Pressure Die Casting</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="facilities.html">Manufacturing Facilities</a></li>
+            <li><a href="industries.html">Industries We Serve</a></li>
             <li><a href="quality.html">Quality &amp; Inspection</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Services</div>
+          <ul class="footer-links">
+            <li><a href="cnc-machining.html">CNC Machining</a></li>
+            <li><a href="sheet-metal.html">Sheet Metal Fabrication</a></li>
+            <li><a href="forging.html">Forging</a></li>
+            <li><a href="al-pressure-die-casting.html" aria-current="page" style="color:var(--cobalt);font-weight:700;">Aluminium Pressure Die Casting</a></li>
           </ul>
         </div>
         <div>
@@ -574,6 +650,7 @@
     </div>
   </div>
 
+  <script src="process-stack.js"></script>
   <script>
     function toggleMobileNav() {
       var el = document.getElementById('mobile-nav');
@@ -584,7 +661,7 @@
       {
         tag: 'PRESSURE DIE CAST', name: 'Aluminium Pressure Die Casting',
         spec: 'High-Volume, Thin-Wall, Precision Castings',
-        img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80',
+        img: 'https://images.unsplash.com/photo-1625465104346-1ec72f86a54b?auto=format&fit=crop&w=900&q=80',
         desc: 'Pressure die casting for motor bodies, endseal covers, terminal boxes, FLP junction boxes, LED light housings, and industrial brackets with consistent dimensional accuracy.',
         parts: '63/71/80 Frame Motor Bodies, Endseal Covers, Terminal Boxes, LED Housings',
         alloys: 'ADC12, LM6 & customer-specified aluminium alloys'
@@ -592,7 +669,7 @@
       {
         tag: 'GRAVITY DIE CAST', name: 'Gravity Die Casting',
         spec: 'Dense, Heavy-Section Aluminium Parts',
-        img: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=900&q=80',
+        img: 'https://images.unsplash.com/photo-1682587627351-b40273a5d11b?auto=format&fit=crop&w=900&q=80',
         desc: 'Gravity die casting suited for heavier-walled industrial housings, bell housings, pump covers, flanges, and impellers requiring sound internal metallurgical structure.',
         parts: 'Bell Housings, Flanges, Pump Covers, Impellers, Gear Boxes',
         alloys: 'LM6, ADC12 & wrought/cast aluminium grades as specified'
@@ -600,54 +677,24 @@
       {
         tag: 'DIE MOULD & CNC', name: 'Aluminium Die Mould & Finish CNC',
         spec: 'Custom Tooling + Integrated Machining',
-        img: 'https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=900&q=80',
+        img: 'https://images.unsplash.com/photo-1676646606766-f8325cac7faf?auto=format&fit=crop&w=900&q=80',
         desc: 'Custom die mould development alongside precision CNC machining of aluminium die-cast parts to deliver ready-to-assemble components per drawing tolerances.',
         parts: 'Custom Die Moulds, CNC-Machined Motor Frames & Precision Flanges',
         alloys: 'Tool Steels (H13 / P20) for Dies; Al Alloys for Castings'
       }
     ];
 
-    var activeDcIdx = 0;
+    var procStack = createProcStack('proc-stack');
+    procStack.render(dcProcs.map(function (p) {
+      return {
+        name: p.name, tag: p.tag, status: 'CAPABILITY', cap: p.spec, desc: p.desc, img: p.img,
+        facts: [['Representative Components', p.parts], ['Alloys & Tooling', p.alloys]]
+      };
+    }));
 
-    function buildDcProcs() {
-      var rail = document.getElementById('dc-rail');
-      if (!rail) return;
-      rail.innerHTML = dcProcs.map(function (p, i) {
-        var act = i === activeDcIdx;
-        return '<button type="button" class="proc-btn ' + (act ? 'active' : '') + '" onclick="pickDcProc(' + i + ')">' +
-          '<div style="display:flex;justify-content:space-between;font-size:10.5px;">' +
-            '<span style="color:' + (act ? 'var(--cyan)' : 'var(--cobalt)') + ';font-weight:700;">' + p.tag + '</span>' +
-            '<span style="opacity:0.8;">CAPABILITY</span>' +
-          '</div>' +
-          '<div style="font-family:var(--font-display);font-size:21px;font-weight:700;text-transform:uppercase;margin-top:2px;">' + p.name + '</div>' +
-          '<div style="font-size:11.5px;opacity:0.85;margin-top:2px;">' + p.spec + '</div>' +
-        '</button>';
-      }).join('');
-      renderDcPanel(activeDcIdx);
-    }
-
+    // Footer links
     function pickDcProc(idx) {
-      activeDcIdx = idx;
-      buildDcProcs();
-    }
-
-    function renderDcPanel(idx) {
-      var p = dcProcs[idx];
-      var panel = document.getElementById('dc-panel');
-      if (!p || !panel) return;
-      var fb = 'https://placehold.co/800x500/F4F7FA/041638?text=' + encodeURIComponent(p.name);
-      panel.innerHTML =
-        '<div class="fig-plate" style="margin-bottom:18px;">' +
-          '<div class="fig-plate-bar"><span>' + p.name.toUpperCase() + '</span><span>' + p.tag + '</span></div>' +
-          '<div class="img-16-10"><img src="' + p.img + '" data-fallback="' + fb + '" onerror="this.onerror=null;this.src=this.dataset.fallback;" alt="' + p.name + '" /></div>' +
-        '</div>' +
-        '<h3 style="font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:0 0 6px 0;">' + p.name + '</h3>' +
-        '<div style="font-size:13px;font-weight:700;color:var(--cobalt);margin-bottom:10px;">' + p.spec + '</div>' +
-        '<p style="font-size:14px;color:var(--ink);margin:0;line-height:1.6;">' + p.desc + '</p>' +
-        '<div class="spec-grid-2">' +
-          '<div class="spec-box"><div class="spec-box-lbl">Representative Components</div><div style="font-size:12.5px;color:var(--navy);font-weight:600;">' + p.parts + '</div></div>' +
-          '<div class="spec-box"><div class="spec-box-lbl">Alloys &amp; Tooling</div><div style="font-size:12.5px;color:var(--muted);font-weight:500;">' + p.alloys + '</div></div>' +
-        '</div>';
+      procStack.goTo(idx);
     }
 
     var dcProducts = [
@@ -705,7 +752,7 @@
     }
 
     var dcGallery = [
-      { tag: 'MOTOR BODY', title: 'Al Die-Cast Motor Housings', img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80', desc: '63, 71 & 80 frame motor bodies, foot mounts, flanges & endseal covers.' },
+      { tag: 'MOTOR BODY', title: 'Al Die-Cast Motor Housings', img: 'https://images.unsplash.com/photo-1625465104346-1ec72f86a54b?auto=format&fit=crop&w=800&q=80', desc: '63, 71 & 80 frame motor bodies, foot mounts, flanges & endseal covers.' },
       { tag: 'BOXES / FLP', title: 'Terminal & FLP Junction Boxes', img: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80', desc: 'Flameproof junction boxes, control stations & terminal covers.' },
       { tag: 'FINISH CNC', title: 'CNC-Machined Castings', img: 'https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=800&q=80', desc: 'Post-casting CNC Turning & VMC machining for precision tolerances.' },
       { tag: 'QUALITY / QC', title: 'Dimensional Inspection', img: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=80', desc: 'Calipers, micrometers, bore gauges & in-house CMM verification.' }
@@ -743,7 +790,6 @@
       document.getElementById('dc-modal').classList.remove('open');
     }
 
-    buildDcProcs();
     filterProducts('all');
     buildDcGallery();
 

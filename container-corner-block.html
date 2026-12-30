@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
+  <link href="process-stack.css" rel="stylesheet" />
   <style>
     /* =====================================================================
        1. DESIGN SYSTEM & STRICT LIGHT-THEME INDUSTRIAL PALETTE
@@ -105,6 +106,13 @@
     @media (min-width: 1180px) { .nav-links { display: flex; } }
     .nav-links a { padding: 6px 0; border-bottom: 2px solid transparent; transition: color 0.15s ease, border-color 0.15s ease; }
     .nav-links a:hover, .nav-links a.active { color: var(--cobalt); border-bottom-color: var(--cobalt); }
+    .nav-dropdown { position: relative; }
+    .nav-dropdown-panel { display: none; position: absolute; top: 100%; left: 0; width: 320px; background-color: var(--white); border: 1px solid var(--border); box-shadow: 0 12px 26px rgba(4, 22, 56, 0.08); z-index: 70; }
+    .nav-dropdown:hover .nav-dropdown-panel,
+    .nav-dropdown:focus-within .nav-dropdown-panel { display: block; }
+    .nav-dropdown-panel a { display: block; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+    .nav-dropdown-panel a:last-child { border-bottom: none; }
+    .nav-dropdown-panel a:hover { background-color: var(--slate-100); }
 
     .header-right { display: flex; align-items: center; gap: 10px; }
 
@@ -187,25 +195,6 @@
     .variant-btn.active { background-color: var(--navy); border-color: var(--navy); color: var(--white); }
     .variant-detail { background-color: var(--white); border: 1px solid var(--border); border-left: 4px solid var(--cobalt); padding: 24px; }
 
-    /* Dual Casting Technologies (Lost Foam vs Replica Investment) */
-    .proc-layout { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
-    @media (min-width: 1024px) { .proc-layout { grid-template-columns: 4fr 8fr; } }
-    .proc-rail { background-color: var(--white); border: 1px solid var(--border); }
-    .proc-btn {
-      width: 100%; text-align: left; padding: 18px; background-color: var(--white);
-      color: var(--navy); border: none; border-bottom: 1px solid var(--border); cursor: pointer; display: block;
-      transition: background-color 0.15s ease;
-    }
-    .proc-btn:last-child { border-bottom: none; }
-    .proc-btn:hover { background-color: var(--slate-100); }
-    .proc-btn.active { background-color: var(--navy); color: var(--white); }
-    .proc-panel { background-color: var(--white); border: 1px solid var(--border); padding: 24px; }
-    @media (min-width: 640px) { .proc-panel { padding: 30px; } }
-    .spec-grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 16px; }
-    @media (min-width: 640px) { .spec-grid-2 { grid-template-columns: repeat(2, 1fr); } }
-    .spec-box { padding: 14px; background-color: var(--slate-50); border: 1px solid var(--border); }
-    .spec-box-lbl { font-size: 10.5px; font-weight: 700; color: var(--cobalt); text-transform: uppercase; margin-bottom: 4px; letter-spacing: 0.04em; }
-
     /* Capacity & Quality Lab Table */
     .data-table-wrap { width: 100%; overflow-x: auto; background-color: var(--white); border: 1px solid var(--border); }
     .data-table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 640px; }
@@ -286,7 +275,28 @@
       </a>
       <nav class="nav-links" aria-label="Main Navigation">
         <a href="index.html">Home</a>
-        <a href="services.html" class="active">Services</a>
+        <div class="nav-dropdown">
+          <a href="services.html" class="active">Services &#9662;</a>
+          <div class="nav-dropdown-panel">
+            <a href="cnc-machining.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">CNC Machining</strong>
+              <span style="font-size:11px;color:var(--muted);">Turning, VMC (3000&times;2000&times;700), VTL, Multi-Axis, Gun Drilling</span>
+            </a>
+            <a href="sheet-metal.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Sheet Metal Fabrication</strong>
+              <span style="font-size:11px;color:var(--muted);">Laser Cutting, Waterjet Cutting, CNC Bending (MS &amp; SS)</span>
+            </a>
+            <a href="forging.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Forging</strong>
+              <span style="font-size:11px;color:var(--muted);">Open Die, Closed Die &amp; Ring Forging</span>
+            </a>
+            <a href="al-pressure-die-casting.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Aluminium Pressure Die Casting</strong>
+              <span style="font-size:11px;color:var(--muted);">Per Customer Drawings &amp; Samples</span>
+            </a>
+          </div>
+        </div>
+        <a href="products.html">Products</a>
         <a href="facilities.html">Manufacturing Facilities</a>
         <a href="industries.html">Industries We Serve</a>
         <a href="quality.html">Quality</a>
@@ -302,6 +312,7 @@
     <div id="mobile-nav" class="mobile-nav">
       <a href="index.html" onclick="toggleMobileNav()">Home</a>
       <a href="services.html" onclick="toggleMobileNav()" style="color:var(--cobalt);">Services</a>
+      <a href="products.html" onclick="toggleMobileNav()">Products</a>
       <a href="facilities.html" onclick="toggleMobileNav()">Manufacturing Facilities</a>
       <a href="industries.html" onclick="toggleMobileNav()">Industries We Serve</a>
       <a href="quality.html" onclick="toggleMobileNav()">Quality</a>
@@ -428,10 +439,7 @@
         </p>
       </div>
 
-      <div class="proc-layout">
-        <div id="cc-rail" class="proc-rail"></div>
-        <div id="cc-panel" class="proc-panel"></div>
-      </div>
+      <ol id="proc-stack" class="proc-stack"></ol>
     </div>
   </section>
 
@@ -605,23 +613,24 @@
           </div>
         </div>
         <div>
-          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Corner Castings</div>
-          <ul class="footer-links">
-            <li><a href="#sec-variants" onclick="pickVariant(0)">Top Left (TL) &mdash; ISO 1161</a></li>
-            <li><a href="#sec-variants" onclick="pickVariant(1)">Top Right (TR) &mdash; ISO 1161</a></li>
-            <li><a href="#sec-variants" onclick="pickVariant(2)">Bottom Left (BL) &mdash; ISO 1161</a></li>
-            <li><a href="#sec-variants" onclick="pickVariant(3)">Bottom Right (BR) &mdash; ISO 1161</a></li>
-          </ul>
-        </div>
-        <div>
-          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Navigation</div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Quick Links</div>
           <ul class="footer-links">
             <li><a href="index.html">Home</a></li>
             <li><a href="services.html">Services</a></li>
-            <li><a href="forging.html">Forging</a></li>
-            <li><a href="container-corner-block.html" style="color:var(--cobalt);font-weight:700;">Container Corner Block</a></li>
+            <li><a href="products.html">Products</a></li>
             <li><a href="facilities.html">Manufacturing Facilities</a></li>
+            <li><a href="industries.html">Industries We Serve</a></li>
             <li><a href="quality.html">Quality &amp; Inspection</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Services</div>
+          <ul class="footer-links">
+            <li><a href="cnc-machining.html">CNC Machining</a></li>
+            <li><a href="sheet-metal.html">Sheet Metal Fabrication</a></li>
+            <li><a href="forging.html">Forging</a></li>
+            <li><a href="al-pressure-die-casting.html">Aluminium Pressure Die Casting</a></li>
           </ul>
         </div>
         <div>
@@ -660,6 +669,7 @@
     </div>
   </div>
 
+  <script src="process-stack.js"></script>
   <script>
     function toggleMobileNav() {
       var el = document.getElementById('mobile-nav');
@@ -691,7 +701,7 @@
       {
         tag: 'LOST FOAM', name: 'Lost Foam Casting',
         spec: 'No Sand Cores • No Draft Angles • Near-Net-Shape',
-        img: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80',
+        img: 'https://images.unsplash.com/photo-1625752044828-fbfaa6a7d8ce?auto=format&fit=crop&w=900&q=80',
         desc: 'The primary process behind ISO 1161:2016 container corner fittings. Produces near-net-shape structural castings with superior dimensional accuracy and surface finish compared to conventional sand foundries.',
         parts: 'ISO 1161 Corner Fittings (TL, TR, BL, BR), Heavy Structural Castings',
         qc: '122–300 MT/mo capacity, 4 mould boxes/hr, Spectro, HT & NDT'
@@ -699,55 +709,20 @@
       {
         tag: 'INVESTMENT', name: 'Replica Investment Casting',
         spec: 'Wax Replica Patterns • Ceramic Shell Moulding',
-        img: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=900&q=80',
+        img: 'https://images.unsplash.com/photo-1682428606283-1b5fa429cc2b?auto=format&fit=crop&w=900&q=80',
         desc: 'Extends precision casting to complex, high-tolerance engineering components with an exceptional as-cast surface finish where Lost Foam is not suited.',
         parts: 'Pump & Valve Bodies, Railway Components, Automotive & Tractor Parts',
         qc: 'In-house CMM dimensional metrology, hardness testing, spectro & NDT per batch'
       }
     ];
 
-    var activeCcIdx = 0;
-
-    function buildCcProcs() {
-      var rail = document.getElementById('cc-rail');
-      if (!rail) return;
-      rail.innerHTML = ccProcs.map(function (p, i) {
-        var act = i === activeCcIdx;
-        return '<button type="button" class="proc-btn ' + (act ? 'active' : '') + '" onclick="pickCcProc(' + i + ')">' +
-          '<div style="display:flex;justify-content:space-between;font-size:10.5px;">' +
-            '<span style="color:' + (act ? 'var(--cyan)' : 'var(--cobalt)') + ';font-weight:700;">' + p.tag + '</span>' +
-            '<span style="opacity:0.8;">CASTING ROUTE</span>' +
-          '</div>' +
-          '<div style="font-family:var(--font-display);font-size:21px;font-weight:700;text-transform:uppercase;margin-top:2px;">' + p.name + '</div>' +
-          '<div style="font-size:11.5px;opacity:0.85;margin-top:2px;">' + p.spec + '</div>' +
-        '</button>';
-      }).join('');
-      renderCcPanel(activeCcIdx);
-    }
-
-    function pickCcProc(idx) {
-      activeCcIdx = idx;
-      buildCcProcs();
-    }
-
-    function renderCcPanel(idx) {
-      var p = ccProcs[idx];
-      var panel = document.getElementById('cc-panel');
-      if (!p || !panel) return;
-      var fb = 'https://placehold.co/800x500/F4F7FA/041638?text=' + encodeURIComponent(p.name);
-      panel.innerHTML =
-        '<div class="fig-plate" style="margin-bottom:18px;">' +
-          '<div class="fig-plate-bar"><span>' + p.name.toUpperCase() + '</span><span>' + p.tag + '</span></div>' +
-          '<div class="img-16-10"><img src="' + p.img + '" data-fallback="' + fb + '" onerror="this.onerror=null;this.src=this.dataset.fallback;" alt="' + p.name + '" /></div>' +
-        '</div>' +
-        '<h3 style="font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:0 0 6px 0;">' + p.name + '</h3>' +
-        '<div style="font-size:13px;font-weight:700;color:var(--cobalt);margin-bottom:10px;">' + p.spec + '</div>' +
-        '<p style="font-size:14px;color:var(--ink);margin:0;line-height:1.6;">' + p.desc + '</p>' +
-        '<div class="spec-grid-2">' +
-          '<div class="spec-box"><div class="spec-box-lbl">Primary Applications</div><div style="font-size:12.5px;color:var(--navy);font-weight:600;">' + p.parts + '</div></div>' +
-          '<div class="spec-box"><div class="spec-box-lbl">Capacity &amp; Lab Controls</div><div style="font-size:12.5px;color:var(--muted);font-weight:500;">' + p.qc + '</div></div>' +
-        '</div>';
-    }
+    var procStack = createProcStack('proc-stack');
+    procStack.render(ccProcs.map(function (p) {
+      return {
+        name: p.name, tag: p.tag, status: 'CASTING ROUTE', cap: p.spec, desc: p.desc, img: p.img,
+        facts: [['Primary Applications', p.parts], ['Capacity & Lab Controls', p.qc]]
+      };
+    }));
 
     var wfLabels = [
       'DESIGN',
@@ -808,7 +783,6 @@
     }
 
     pickVariant(0);
-    buildCcProcs();
     buildCcGallery();
 
     (function initScroll() {

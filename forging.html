@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
+  <link href="process-stack.css" rel="stylesheet" />
   <style>
     /* =====================================================================
        1. DESIGN SYSTEM & STRICT LIGHT-THEME INDUSTRIAL PALETTE
@@ -105,6 +106,13 @@
     @media (min-width: 1180px) { .nav-links { display: flex; } }
     .nav-links a { padding: 6px 0; border-bottom: 2px solid transparent; transition: color 0.15s ease, border-color 0.15s ease; }
     .nav-links a:hover, .nav-links a.active { color: var(--cobalt); border-bottom-color: var(--cobalt); }
+    .nav-dropdown { position: relative; }
+    .nav-dropdown-panel { display: none; position: absolute; top: 100%; left: 0; width: 320px; background-color: var(--white); border: 1px solid var(--border); box-shadow: 0 12px 26px rgba(4, 22, 56, 0.08); z-index: 70; }
+    .nav-dropdown:hover .nav-dropdown-panel,
+    .nav-dropdown:focus-within .nav-dropdown-panel { display: block; }
+    .nav-dropdown-panel a { display: block; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+    .nav-dropdown-panel a:last-child { border-bottom: none; }
+    .nav-dropdown-panel a:hover { background-color: var(--slate-100); }
 
     .header-right { display: flex; align-items: center; gap: 10px; }
 
@@ -175,25 +183,6 @@
     .sec-h2 { font-family: var(--font-display); font-size: clamp(30px, 4vw, 46px); font-weight: 700; color: var(--navy); text-transform: uppercase; line-height: 1.04; margin: 6px 0 0 0; }
     .sec-intro { font-size: 14.5px; color: var(--muted); max-width: 780px; margin: 10px 0 0 0; }
 
-    /* Interactive 3-Route Forging Explorer */
-    .proc-layout { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
-    @media (min-width: 1024px) { .proc-layout { grid-template-columns: 4fr 8fr; } }
-    .proc-rail { background-color: var(--white); border: 1px solid var(--border); }
-    .proc-btn {
-      width: 100%; text-align: left; padding: 17px 18px; background-color: var(--white);
-      color: var(--navy); border: none; border-bottom: 1px solid var(--border); cursor: pointer; display: block;
-      transition: background-color 0.15s ease;
-    }
-    .proc-btn:last-child { border-bottom: none; }
-    .proc-btn:hover { background-color: var(--slate-100); }
-    .proc-btn.active { background-color: var(--navy); color: var(--white); }
-    .proc-panel { background-color: var(--white); border: 1px solid var(--border); padding: 24px; }
-    @media (min-width: 640px) { .proc-panel { padding: 30px; } }
-    .spec-grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 16px; }
-    @media (min-width: 640px) { .spec-grid-2 { grid-template-columns: repeat(2, 1fr); } }
-    .spec-box { padding: 14px; background-color: var(--slate-50); border: 1px solid var(--border); }
-    .spec-box-lbl { font-size: 10.5px; font-weight: 700; color: var(--cobalt); text-transform: uppercase; margin-bottom: 4px; letter-spacing: 0.04em; }
-
     /* Capacity Table */
     .data-table-wrap { width: 100%; overflow-x: auto; background-color: var(--white); border: 1px solid var(--border); }
     .data-table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 640px; }
@@ -217,6 +206,23 @@
     .wf-card.active { border-color: var(--cobalt); border-top: 3px solid var(--cobalt); transform: translateY(-2px); }
 
     /* Industries & Gallery */
+    .fgp-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 640px) { .fgp-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .fgp-grid { grid-template-columns: repeat(3, 1fr); } }
+    .fgp-card { display: flex; flex-direction: column; background: var(--white); }
+    .fgp-pic { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #FFFFFF; }
+    .fgp-pic img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+    .fgp-whole img { object-fit: contain; }
+    .fgp-credits { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+    .fgp-credits summary { cursor: pointer; }
+    .fgp-credits a { text-decoration: underline; }
+    .fgp-name { flex: 1; margin: 0; padding: 14px 16px; border-top: 3px solid var(--cobalt); font-family: var(--font-display); font-size: 20px; font-weight: 700; line-height: 1.15; text-transform: uppercase; color: var(--navy); }
+    .fgp-specs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin: 0; background: var(--navy); }
+    .fgp-specs div { padding: 11px 8px 12px; text-align: center; }
+    .fgp-specs div + div { border-left: 1px solid rgba(255, 255, 255, 0.18); }
+    .fgp-specs dd { margin: 0; font-family: var(--font-display); font-size: 21px; font-weight: 700; line-height: 1.1; color: var(--white); white-space: nowrap; }
+    .fgp-specs dt { font-size: 10px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #9FD6F5; }
+    #fgm-img { object-fit: contain; background: #FFFFFF; }
     .ind-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
     .ind-pill { padding: 8px 14px; background-color: var(--white); border: 1px solid var(--border); font-size: 11.5px; font-weight: 700; color: var(--navy); }
     .gallery-grid-4 { display: grid; grid-template-columns: 1fr; gap: 20px; }
@@ -274,7 +280,28 @@
       </a>
       <nav class="nav-links" aria-label="Main Navigation">
         <a href="index.html">Home</a>
-        <a href="services.html" class="active">Services</a>
+        <div class="nav-dropdown">
+          <a href="services.html" class="active">Services &#9662;</a>
+          <div class="nav-dropdown-panel">
+            <a href="cnc-machining.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">CNC Machining</strong>
+              <span style="font-size:11px;color:var(--muted);">Turning, VMC (3000&times;2000&times;700), VTL, Multi-Axis, Gun Drilling</span>
+            </a>
+            <a href="sheet-metal.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Sheet Metal Fabrication</strong>
+              <span style="font-size:11px;color:var(--muted);">Laser Cutting, Waterjet Cutting, CNC Bending (MS &amp; SS)</span>
+            </a>
+            <a href="forging.html" aria-current="page">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Forging</strong>
+              <span style="font-size:11px;color:var(--muted);">Open Die, Closed Die &amp; Ring Forging</span>
+            </a>
+            <a href="al-pressure-die-casting.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Aluminium Pressure Die Casting</strong>
+              <span style="font-size:11px;color:var(--muted);">Per Customer Drawings &amp; Samples</span>
+            </a>
+          </div>
+        </div>
+        <a href="products.html">Products</a>
         <a href="facilities.html">Manufacturing Facilities</a>
         <a href="industries.html">Industries We Serve</a>
         <a href="quality.html">Quality</a>
@@ -290,6 +317,7 @@
     <div id="mobile-nav" class="mobile-nav">
       <a href="index.html" onclick="toggleMobileNav()">Home</a>
       <a href="services.html" onclick="toggleMobileNav()" style="color:var(--cobalt);">Services</a>
+      <a href="products.html" onclick="toggleMobileNav()">Products</a>
       <a href="facilities.html" onclick="toggleMobileNav()">Manufacturing Facilities</a>
       <a href="industries.html" onclick="toggleMobileNav()">Industries We Serve</a>
       <a href="quality.html" onclick="toggleMobileNav()">Quality</a>
@@ -374,14 +402,11 @@
         <div class="sec-tag">Interactive Forging Route Explorer</div>
         <h2 class="sec-h2">Open Forge, Close Forge &amp; Ring Forge</h2>
         <p class="sec-intro">
-          Select any forging process below to inspect typical forged shapes, post-forging heat treatment, and finish machining compatibility.
+          Scroll through each forging process below to inspect typical forged shapes, post-forging heat treatment, and finish machining compatibility.
         </p>
       </div>
 
-      <div class="proc-layout">
-        <div id="fg-rail" class="proc-rail"></div>
-        <div id="fg-panel" class="proc-panel"></div>
-      </div>
+      <ol id="proc-stack" class="proc-stack"></ol>
     </div>
   </section>
 
@@ -489,9 +514,9 @@
     <div class="container">
       <div class="sec-head-row">
         <div>
-          <div class="sec-tag">Applications &amp; Component Plates</div>
+          <div class="sec-tag">Manufacturing Range</div>
           <h2 class="sec-h2">Forged Products &amp; Target Industries</h2>
-          <p class="sec-intro">Serving OEMs across heavy industrial sectors with forged and finish-machined components.</p>
+          <p class="sec-intro">Forged components we supply to OEMs across heavy industrial sectors, with the maximum size and weight for each.</p>
         </div>
       </div>
 
@@ -505,7 +530,22 @@
         <span class="ind-pill">Oil &amp; Gas</span>
       </div>
 
-      <div id="fg-gallery" class="gallery-grid-4"></div>
+      <div id="fg-gallery" class="fgp-grid"></div>
+      <p style="font-size:12px;color:var(--muted);margin:24px 0 0;">Photos show the type of component, not our own production.</p>
+      <details class="fgp-credits">
+        <summary>Photo credits</summary>
+        <ul>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Aussenverzahnung_waelzgestossen.jpg" target="_blank" rel="noopener">Aussenverzahnung waelzgestossen.jpg</a> &mdash; Dirk Gräfe, CC BY 3.0</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Marine_Motor_Crankshaft.jpg" target="_blank" rel="noopener">Marine Motor Crankshaft.jpg</a> &mdash; Marco Bernardini, CC BY-SA 3.0</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Bar_square_steel.jpg" target="_blank" rel="noopener">Bar square steel.jpg</a> &mdash; Supersonic0714, CC BY-SA 3.0</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:412_DSP_WaterSupply_054_-_DPLA_-_9f9e304a1c7368d2c21f269931011e6c.jpg" target="_blank" rel="noopener">412 DSP WaterSupply 054 - DPLA - 9f9e304a1c7368d2c21f269931011e6c.jpg</a> &mdash; Environmental Protection Agency. 12/2/1970, Public domain</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Slewing_bearing.jpg" target="_blank" rel="noopener">Slewing bearing.jpg</a> &mdash; Dkluscious, CC BY-SA 4.0</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Tube_sheet_welding.JPG" target="_blank" rel="noopener">Tube sheet welding.JPG</a> &mdash; POLYSOUDE1, CC BY-SA 3.0</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:733_Coupled_shaft.jpg" target="_blank" rel="noopener">733 Coupled shaft.jpg</a> &mdash; Brinki, CC BY-SA 2.0</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:CMCGleitlager.jpg" target="_blank" rel="noopener">CMCGleitlager.jpg</a> &mdash; MT Aerospace AG, Augsburg, Germany, CC BY-SA 3.0</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Sicherheitskupplung_Typ_SIK.jpg" target="_blank" rel="noopener">Sicherheitskupplung Typ SIK.jpg</a> &mdash; VMA GmbH, CC BY-SA 3.0</li>
+        </ul>
+      </details>
     </div>
   </section>
 
@@ -559,22 +599,24 @@
           </div>
         </div>
         <div>
-          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Forging Routes</div>
-          <ul class="footer-links">
-            <li><a href="#sec-explorer" onclick="pickFgProc(0)">Open Die Forging (Open Forge)</a></li>
-            <li><a href="#sec-explorer" onclick="pickFgProc(1)">Closed Die Forging (Close Forge)</a></li>
-            <li><a href="#sec-explorer" onclick="pickFgProc(2)">Ring Forging (Ring Forge)</a></li>
-          </ul>
-        </div>
-        <div>
-          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Navigation</div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Quick Links</div>
           <ul class="footer-links">
             <li><a href="index.html">Home</a></li>
             <li><a href="services.html">Services</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="facilities.html">Manufacturing Facilities</a></li>
+            <li><a href="industries.html">Industries We Serve</a></li>
+            <li><a href="quality.html">Quality &amp; Inspection</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Services</div>
+          <ul class="footer-links">
             <li><a href="cnc-machining.html">CNC Machining</a></li>
             <li><a href="sheet-metal.html">Sheet Metal Fabrication</a></li>
-            <li><a href="forging.html" style="color:var(--cobalt);font-weight:700;">Forging</a></li>
-            <li><a href="quality.html">Quality &amp; Inspection</a></li>
+            <li><a href="forging.html" aria-current="page" style="color:var(--cobalt);font-weight:700;">Forging</a></li>
+            <li><a href="al-pressure-die-casting.html">Aluminium Pressure Die Casting</a></li>
           </ul>
         </div>
         <div>
@@ -613,6 +655,7 @@
     </div>
   </div>
 
+  <script src="process-stack.js"></script>
   <script>
     function toggleMobileNav() {
       var el = document.getElementById('mobile-nav');
@@ -623,7 +666,7 @@
       {
         tag: 'OPEN FORGE', name: 'Open Die Forging (Open Forge)',
         spec: 'Ref. up to 5000 Ton Hydraulic Press with Manipulator',
-        img: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=900&q=80',
+        img: 'https://images.unsplash.com/photo-1537557209696-c595cc42018d?auto=format&fit=crop&w=900&q=80',
         desc: 'Heavy open-die press, upset, and hammer forging to produce high-integrity shafts, stepped bars, blocks, and custom heavy blanks.',
         parts: 'Heavy Shafts, Stepped Spindles, Blocks, Crusher Shafts, Bars',
         grades: 'Carbon Steel, Alloy Steel (EN8, EN19, EN24), Stainless Steel'
@@ -631,7 +674,7 @@
       {
         tag: 'CLOSE FORGE', name: 'Closed Die Forging (Close Forge)',
         spec: 'Near-Net-Shape Custom Die Forgings',
-        img: 'https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=900&q=80',
+        img: 'https://images.unsplash.com/photo-1639616274004-989b1d018bed?auto=format&fit=crop&w=900&q=80',
         desc: 'Precision closed-die forged components shaped inside custom tooling to achieve superior grain flow, mechanical strength, and reduced finish-machining stock.',
         parts: 'Gear Blanks, Arms, Levers, Automotive & Machinery Forgings',
         grades: 'EN8/C45, EN19/42CrMo4, EN24, 16MnCr5, 20MnCr5, Alloy Steels'
@@ -639,54 +682,24 @@
       {
         tag: 'RING FORGE', name: 'Ring Forging (Ring Forge)',
         spec: 'Seamless Forged & Rolled Rings',
-        img: 'https://images.unsplash.com/photo-1533106497176-45ae19e68ba2?auto=format&fit=crop&w=900&q=80',
+        img: 'https://images.unsplash.com/photo-1687858477667-d5dc55100409?auto=format&fit=crop&w=900&q=80',
         desc: 'Seamless forged rings supplied as proof-machined or finish-machined parts for flanges, bearings, gears, cement kilns, power plants, and marine assemblies.',
         parts: 'Flanges, Bearing Rings, Gear Rings, Shells, Coupling Rings',
         grades: 'ASTM A105, EN24, 34CrNiMo6, SS 304/316L, Carbon & Alloy Steels'
       }
     ];
 
-    var activeFgIdx = 0;
+    var procStack = createProcStack('proc-stack');
+    procStack.render(fgProcs.map(function (p) {
+      return {
+        name: p.name, tag: p.tag, status: 'FORGING ROUTE', cap: p.spec, desc: p.desc, img: p.img,
+        facts: [['Typical Forged Products', p.parts], ['Common Alloy Grades', p.grades]]
+      };
+    }));
 
-    function buildFgProcs() {
-      var rail = document.getElementById('fg-rail');
-      if (!rail) return;
-      rail.innerHTML = fgProcs.map(function (p, i) {
-        var act = i === activeFgIdx;
-        return '<button type="button" class="proc-btn ' + (act ? 'active' : '') + '" onclick="pickFgProc(' + i + ')">' +
-          '<div style="display:flex;justify-content:space-between;font-size:10.5px;">' +
-            '<span style="color:' + (act ? 'var(--cyan)' : 'var(--cobalt)') + ';font-weight:700;">' + p.tag + '</span>' +
-            '<span style="opacity:0.8;">FORGING ROUTE</span>' +
-          '</div>' +
-          '<div style="font-family:var(--font-display);font-size:21px;font-weight:700;text-transform:uppercase;margin-top:2px;">' + p.name + '</div>' +
-          '<div style="font-size:11.5px;opacity:0.85;margin-top:2px;">' + p.spec + '</div>' +
-        '</button>';
-      }).join('');
-      renderFgPanel(activeFgIdx);
-    }
-
+    // Footer links
     function pickFgProc(idx) {
-      activeFgIdx = idx;
-      buildFgProcs();
-    }
-
-    function renderFgPanel(idx) {
-      var p = fgProcs[idx];
-      var panel = document.getElementById('fg-panel');
-      if (!p || !panel) return;
-      var fb = 'https://placehold.co/800x500/F4F7FA/041638?text=' + encodeURIComponent(p.name);
-      panel.innerHTML =
-        '<div class="fig-plate" style="margin-bottom:18px;">' +
-          '<div class="fig-plate-bar"><span>' + p.name.toUpperCase() + '</span><span>' + p.tag + '</span></div>' +
-          '<div class="img-16-10"><img src="' + p.img + '" data-fallback="' + fb + '" onerror="this.onerror=null;this.src=this.dataset.fallback;" alt="' + p.name + '" /></div>' +
-        '</div>' +
-        '<h3 style="font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:0 0 6px 0;">' + p.name + '</h3>' +
-        '<div style="font-size:13px;font-weight:700;color:var(--cobalt);margin-bottom:10px;">' + p.spec + '</div>' +
-        '<p style="font-size:14px;color:var(--ink);margin:0;line-height:1.6;">' + p.desc + '</p>' +
-        '<div class="spec-grid-2">' +
-          '<div class="spec-box"><div class="spec-box-lbl">Typical Forged Products</div><div style="font-size:12.5px;color:var(--navy);font-weight:600;">' + p.parts + '</div></div>' +
-          '<div class="spec-box"><div class="spec-box-lbl">Common Alloy Grades</div><div style="font-size:12.5px;color:var(--muted);font-weight:500;">' + p.grades + '</div></div>' +
-        '</div>';
+      procStack.goTo(idx);
     }
 
     var wfLabels = [
@@ -708,26 +721,27 @@
     }
 
     var fgGallery = [
-      { tag: 'OPEN FORGE', title: 'Heavy Forged Shafts', img: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80', desc: 'Open-die forged shafts, stepped bars & spindles up to 5000T press reference.' },
-      { tag: 'RING FORGE', title: 'Seamless Forged Rings', img: 'https://images.unsplash.com/photo-1533106497176-45ae19e68ba2?auto=format&fit=crop&w=800&q=80', desc: 'Forged rings for flanges, bearings, cement & power plant equipment.' },
-      { tag: 'FINISH CNC', title: 'Finish Machined Forgings', img: 'https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=800&q=80', desc: 'Ready-to-use CNC turned, VMC & VTL machined forged components.' },
-      { tag: 'TESTING / QC', title: 'MTC & Dimensional Inspection', img: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=80', desc: 'Heat-treatment, mechanical/chemical verification & in-house CMM inspection.' }
+      { title: 'Round Shafts / Rolls / Step Shafts', img: 'forged-shafts.jpg', specs: [['16,000 mm','Max length'],['2,000 mm','Max diameter'],['30 M.T.','Max weight']] },
+      { title: 'Crankshafts / Eccentric Shafts', img: 'forged-crankshafts.jpg', whole: true, specs: [['6,000 mm','Max length'],['1,500 mm','Max diameter'],['25 M.T.','Max weight']] },
+      { title: 'Square Blocks / Rectangular Shafts', img: 'forged-blocks.jpg', specs: [['12,000 mm','Max length'],['2,500 mm','Max width'],['30 M.T.','Max weight']] },
+      { title: 'Pipes / Hollow Shafts', img: 'forged-pipes.jpg', specs: [['1,500 mm','Max O.D.'],['1,000 mm','Max I.D.'],['10,000 mm','Max length'],['30 M.T.','Max weight']] },
+      { title: 'Rings', img: 'forged-rings.jpg', whole: true, specs: [['3,000 mm','Max diameter'],['25 M.T.','Max weight']] },
+      { title: 'Tube Sheets / Crane Wheels / Gear Blanks', img: 'forged-tube-sheets.jpg', specs: [['3,000 mm','Max diameter'],['30 M.T.','Max weight']] },
+      { title: 'Non-Standard Flanges', img: 'forged-flanges.jpg', specs: [['3,000 mm','Max diameter'],['25 M.T.','Max weight']] },
+      { title: 'Bushes / Rotors / Trunnions', img: 'forged-bushes.jpg', specs: [['25 M.T.','Max weight']] },
+      { title: 'Couplers / Hubs / Spindles', img: 'forged-couplers.jpg', whole: true, specs: [['25 M.T.','Max weight']] }
     ];
 
     function buildFgGallery() {
       var grid = document.getElementById('fg-gallery');
       if (!grid) return;
       grid.innerHTML = fgGallery.map(function (g, i) {
-        var fb = 'https://placehold.co/640x400/F4F7FA/041638?text=' + encodeURIComponent(g.tag);
-        return '<article class="gal-card" onclick="openFgModal(' + i + ')">' +
-          '<div class="fig-plate" style="border:none;border-bottom:1px solid var(--border);">' +
-            '<div class="fig-plate-bar"><span>FORGING</span><span>' + g.tag + '</span></div>' +
-            '<div class="img-16-10"><img src="' + g.img + '" data-fallback="' + fb + '" onerror="this.onerror=null;this.src=this.dataset.fallback;" alt="' + g.title + '" /></div>' +
-          '</div>' +
-          '<div style="padding:14px;">' +
-            '<div style="font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--navy);text-transform:uppercase;margin-bottom:4px;">' + g.title + '</div>' +
-            '<div style="font-size:12px;color:var(--muted);">' + g.desc + '</div>' +
-          '</div>' +
+        return '<article class="gal-card fgp-card" onclick="openFgModal(' + i + ')">' +
+          '<div class="fgp-pic' + (g.whole ? ' fgp-whole' : '') + '"><img src="' + g.img + '" alt="' + g.title + '" loading="lazy" /></div>' +
+          '<h3 class="fgp-name">' + g.title + '</h3>' +
+          '<dl class="fgp-specs">' + g.specs.map(function (s) {
+            return '<div><dd>' + s[0] + '</dd><dt>' + s[1] + '</dt></div>';
+          }).join('') + '</dl>' +
         '</article>';
       }).join('');
     }
@@ -735,10 +749,10 @@
     function openFgModal(idx) {
       var g = fgGallery[idx];
       if (!g) return;
-      document.getElementById('fgm-code').textContent = 'FORGING // ' + g.tag;
+      document.getElementById('fgm-code').textContent = 'FORGING // MANUFACTURING RANGE';
       document.getElementById('fgm-img').src = g.img;
       document.getElementById('fgm-title').textContent = g.title;
-      document.getElementById('fgm-desc').textContent = g.desc;
+      document.getElementById('fgm-desc').textContent = g.specs.map(function (s) { return s[1] + ': ' + s[0]; }).join('  |  ');
       document.getElementById('fg-modal').classList.add('open');
     }
 
@@ -746,7 +760,6 @@
       document.getElementById('fg-modal').classList.remove('open');
     }
 
-    buildFgProcs();
     buildFgGallery();
 
     (function initScroll() {

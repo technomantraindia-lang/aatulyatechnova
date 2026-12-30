@@ -1,0 +1,8 @@
+# OS & Office temp files
+~$*
+Thumbs.db
+.DS_Store
+
+# Local editor & agent configuration
+.vscode/
+.clinerules/

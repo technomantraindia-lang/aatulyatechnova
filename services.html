@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Services | Aatulya Technova — Precision Manufacturing Solutions</title>
-  <meta name="description" content="Explore all 7 Aatulya Technova services: CNC Machining, Sheet Metal Fabrication, Forging, Container Corner Blocks, Aluminium Pressure Die Casting, Material Grades & Standards, and Surface Treatment & Finishing." />
+  <meta name="description" content="Explore Aatulya Technova services: CNC Machining, Sheet Metal Fabrication, Forging, and Aluminium Pressure Die Casting." />
 
   <!-- Industrial Typography with Clean System Fallbacks -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -98,6 +98,13 @@
     @media (min-width: 1180px) { .nav-links { display: flex; } }
     .nav-links a { padding: 6px 0; border-bottom: 2px solid transparent; transition: color 0.15s ease, border-color 0.15s ease; }
     .nav-links a:hover, .nav-links a.active { color: var(--cobalt); border-bottom-color: var(--cobalt); }
+    .nav-dropdown { position: relative; }
+    .nav-dropdown-panel { display: none; position: absolute; top: 100%; left: 0; width: 320px; background-color: var(--white); border: 1px solid var(--border); box-shadow: 0 12px 26px rgba(4, 22, 56, 0.08); z-index: 70; }
+    .nav-dropdown:hover .nav-dropdown-panel,
+    .nav-dropdown:focus-within .nav-dropdown-panel { display: block; }
+    .nav-dropdown-panel a { display: block; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+    .nav-dropdown-panel a:last-child { border-bottom: none; }
+    .nav-dropdown-panel a:hover { background-color: var(--slate-100); }
 
     .header-right { display: flex; align-items: center; gap: 10px; }
 
@@ -161,7 +168,7 @@
       gap: 24px;
     }
     @media (min-width: 768px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 1120px) { .services-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 1340px) { .services-grid { grid-template-columns: repeat(4, 1fr); } }
 
     .svc-card {
       background-color: var(--white);
@@ -257,7 +264,28 @@
       </a>
       <nav class="nav-links" aria-label="Main Navigation">
         <a href="index.html">Home</a>
-        <a href="services.html" class="active">Services</a>
+        <div class="nav-dropdown">
+          <a href="services.html" class="active">Services &#9662;</a>
+          <div class="nav-dropdown-panel">
+            <a href="cnc-machining.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">CNC Machining</strong>
+              <span style="font-size:11px;color:var(--muted);">Turning, VMC (3000&times;2000&times;700), VTL, Multi-Axis, Gun Drilling</span>
+            </a>
+            <a href="sheet-metal.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Sheet Metal Fabrication</strong>
+              <span style="font-size:11px;color:var(--muted);">Laser Cutting, Waterjet Cutting, CNC Bending (MS &amp; SS)</span>
+            </a>
+            <a href="forging.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Forging</strong>
+              <span style="font-size:11px;color:var(--muted);">Open Die, Closed Die &amp; Ring Forging</span>
+            </a>
+            <a href="al-pressure-die-casting.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Aluminium Pressure Die Casting</strong>
+              <span style="font-size:11px;color:var(--muted);">Per Customer Drawings &amp; Samples</span>
+            </a>
+          </div>
+        </div>
+        <a href="products.html">Products</a>
         <a href="facilities.html">Manufacturing Facilities</a>
         <a href="industries.html">Industries We Serve</a>
         <a href="quality.html">Quality</a>
@@ -273,6 +301,7 @@
     <div id="mobile-nav" class="mobile-nav">
       <a href="index.html" onclick="toggleMobileNav()">Home</a>
       <a href="services.html" onclick="toggleMobileNav()" style="color:var(--cobalt);">Services</a>
+      <a href="products.html" onclick="toggleMobileNav()">Products</a>
       <a href="facilities.html" onclick="toggleMobileNav()">Manufacturing Facilities</a>
       <a href="industries.html" onclick="toggleMobileNav()">Industries We Serve</a>
       <a href="quality.html" onclick="toggleMobileNav()">Quality</a>
@@ -288,7 +317,7 @@
         <span style="margin:0 8px;">/</span>
         <span style="color:var(--navy);font-weight:700;">SERVICES</span>
       </div>
-      <div>MACHINING &bull; FABRICATION &bull; FORMING &bull; MATERIALS &bull; FINISHING</div>
+      <div>MACHINING &bull; FABRICATION &bull; FORGING &bull; DIE CASTING</div>
     </div>
   </div>
 
@@ -302,7 +331,7 @@
         Our Manufacturing <span>Services</span>
       </h1>
       <p class="hero-sub">
-        From Raw Material to Finished Component &mdash; concise overview of our manufacturing, material, and surface finishing service lines under ISO 9001:2015 quality control.
+        From Raw Material to Finished Component &mdash; concise overview of our manufacturing service lines under ISO 9001:2015 quality control.
       </p>
     </div>
   </section>
@@ -312,7 +341,7 @@
     <div class="container">
       <div class="sec-head">
         <div class="sec-tag">Complete Services Portfolio</div>
-        <h2 class="sec-h2">Manufacturing &amp; Finishing Service Lines</h2>
+        <h2 class="sec-h2">Manufacturing Service Lines</h2>
         <p class="sec-intro">
           Select any card to request a quote or inspect full technical specifications.
         </p>
@@ -402,39 +431,12 @@
           </a>
         </article>
 
-        <!-- Container Corner Blocks -->
-        <article id="svc-corner" class="svc-card">
-          <div>
-            <div class="fig-plate" style="border:none;border-bottom:1px solid var(--border);">
-              <div class="img-16-10">
-                <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x500/F4F7FA/041638?text=Container+Corner+Blocks'" alt="Container Corner Blocks" />
-              </div>
-            </div>
-            <div class="svc-card-body">
-              <div class="svc-card-meta">
-                <span class="svc-cat">CONTAINER HARDWARE</span>
-                <span class="core-badge">ISO Specifications</span>
-              </div>
-              <h3 class="svc-card-title">Container Corner Blocks</h3>
-              <p class="svc-card-desc">Manufacturing and sourcing of structural container hardware per customer specifications.</p>
-              <ul class="svc-card-list">
-                <li>Top &amp; Bottom Container Corner Blocks</li>
-                <li>Associated Logistics Fittings</li>
-                <li>Subject to drawing &amp; order confirmation</li>
-              </ul>
-            </div>
-          </div>
-          <a href="container-corner-block.html" class="svc-card-footer">
-            <span>View Corner Block Details</span><span>&rarr;</span>
-          </a>
-        </article>
-
         <!-- Aluminium Pressure Die Casting -->
         <article id="svc-diecast" class="svc-card">
           <div>
             <div class="fig-plate" style="border:none;border-bottom:1px solid var(--border);">
               <div class="img-16-10">
-                <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x500/F4F7FA/041638?text=Al+Pressure+Die+Casting'" alt="Aluminium Pressure Die Casting" />
+                <img src="https://images.unsplash.com/photo-1625465104346-1ec72f86a54b?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x500/F4F7FA/041638?text=Al+Pressure+Die+Casting'" alt="Aluminium Pressure Die Casting" />
               </div>
             </div>
             <div class="svc-card-body">
@@ -453,59 +455,6 @@
           </div>
           <a href="al-pressure-die-casting.html" class="svc-card-footer">
             <span>View Die Casting Details</span><span>&rarr;</span>
-          </a>
-        </article>
-
-        <!-- Material Grades & Standards -->
-        <article id="svc-materials" class="svc-card">
-          <div>
-            <div class="fig-plate" style="border:none;border-bottom:1px solid var(--border);">
-              <div class="img-16-10">
-                <img src="https://images.unsplash.com/photo-1533106497176-45ae19e68ba2?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x500/F4F7FA/041638?text=Material+Grades+%26+Standards'" alt="Material Grades and Standards" />
-              </div>
-            </div>
-            <div class="svc-card-body">
-              <div class="svc-card-meta">
-                <span class="svc-cat">METALLURGY</span>
-                <span class="core-badge">MTC Available</span>
-              </div>
-              <h3 class="svc-card-title">Material Grades &amp; Standards</h3>
-              <p class="svc-card-desc">Strictly separated material lists for CNC Machining vs. Sheet Metal Fabrication.</p>
-              <ul class="svc-card-list">
-                <li><strong>Machining:</strong> Carbon/Alloy, SS, Al, Cu, Brass, Ni Alloys &amp; Tool Steels</li>
-                <li><strong>Fabrication:</strong> MS &amp; SS Grades Only</li>
-              </ul>
-            </div>
-          </div>
-          <a href="material-grades.html" class="svc-card-footer">
-            <span>View Material Grades &amp; Standards</span><span>&rarr;</span>
-          </a>
-        </article>
-
-        <!-- Surface Treatment & Finishing -->
-        <article id="svc-surface" class="svc-card">
-          <div>
-            <div class="fig-plate" style="border:none;border-bottom:1px solid var(--border);">
-              <div class="img-16-10">
-                <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x500/F4F7FA/041638?text=Surface+Treatment+%26+Finishing'" alt="Surface Treatment and Finishing" />
-              </div>
-            </div>
-            <div class="svc-card-body">
-              <div class="svc-card-meta">
-                <span class="svc-cat">FINISHING &amp; HT</span>
-                <span class="core-badge">Surface &amp; Heat Treat</span>
-              </div>
-              <h3 class="svc-card-title">Surface Treatment &amp; Finishing</h3>
-              <p class="svc-card-desc">Substrate-compatible plating, coating, blasting, and heat treatment solutions.</p>
-              <ul class="svc-card-list">
-                <li>Plating, Anodizing &amp; Passivation</li>
-                <li>Powder, Epoxy &amp; PU Coatings</li>
-                <li>Induction, Case &amp; Through Hardening</li>
-              </ul>
-            </div>
-          </div>
-          <a href="surface-treatment.html" class="svc-card-footer">
-            <span>View Surface Treatment Details</span><span>&rarr;</span>
           </a>
         </article>
 
@@ -564,23 +513,24 @@
           </div>
         </div>
         <div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Quick Links</div>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html" aria-current="page" style="color:var(--cobalt);font-weight:700;">Services</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="facilities.html">Manufacturing Facilities</a></li>
+            <li><a href="industries.html">Industries We Serve</a></li>
+            <li><a href="quality.html">Quality &amp; Inspection</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
           <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Services</div>
           <ul class="footer-links">
             <li><a href="cnc-machining.html">CNC Machining</a></li>
             <li><a href="sheet-metal.html">Sheet Metal Fabrication</a></li>
             <li><a href="forging.html">Forging</a></li>
-            <li><a href="container-corner-block.html">Container Corner Blocks</a></li>
-            <li><a href="al-pressure-die-casting.html">Al Pressure Die Casting</a></li>
-          </ul>
-        </div>
-        <div>
-          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Navigation</div>
-          <ul class="footer-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="services.html" style="color:var(--cobalt);font-weight:700;">Services</a></li>
-            <li><a href="facilities.html">Manufacturing Facilities</a></li>
-            <li><a href="industries.html">Industries We Serve</a></li>
-            <li><a href="quality.html">Quality &amp; Inspection</a></li>
+            <li><a href="al-pressure-die-casting.html">Aluminium Pressure Die Casting</a></li>
           </ul>
         </div>
         <div>

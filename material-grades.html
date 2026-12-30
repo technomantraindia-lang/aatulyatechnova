@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
+  <link href="process-stack.css" rel="stylesheet" />
   <style>
     /* =====================================================================
        1. DESIGN SYSTEM & STRICT LIGHT-THEME INDUSTRIAL PALETTE
@@ -105,6 +106,13 @@
     @media (min-width: 1180px) { .nav-links { display: flex; } }
     .nav-links a { padding: 6px 0; border-bottom: 2px solid transparent; transition: color 0.15s ease, border-color 0.15s ease; }
     .nav-links a:hover, .nav-links a.active { color: var(--cobalt); border-bottom-color: var(--cobalt); }
+    .nav-dropdown { position: relative; }
+    .nav-dropdown-panel { display: none; position: absolute; top: 100%; left: 0; width: 320px; background-color: var(--white); border: 1px solid var(--border); box-shadow: 0 12px 26px rgba(4, 22, 56, 0.08); z-index: 70; }
+    .nav-dropdown:hover .nav-dropdown-panel,
+    .nav-dropdown:focus-within .nav-dropdown-panel { display: block; }
+    .nav-dropdown-panel a { display: block; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+    .nav-dropdown-panel a:last-child { border-bottom: none; }
+    .nav-dropdown-panel a:hover { background-color: var(--slate-100); }
 
     .header-right { display: flex; align-items: center; gap: 10px; }
 
@@ -189,28 +197,20 @@
     .input-field { width: 100%; padding: 9px 12px; background-color: var(--white); border: 1px solid var(--border); color: var(--ink); font-size: 13.5px; }
     .input-field:focus { outline: none; border-color: var(--cobalt); }
 
-    .mat-board { display: grid; grid-template-columns: 1fr; border: 1px solid var(--border); background-color: var(--white); }
-    @media (min-width: 1024px) { .mat-board { grid-template-columns: 3.2fr 5fr 3.8fr; } }
-    .mat-rail { border-bottom: 1px solid var(--border); background-color: var(--slate-50); }
-    @media (min-width: 1024px) { .mat-rail { border-bottom: none; border-right: 1px solid var(--border); } }
-    .fam-item-btn {
-      width: 100%; text-align: left; padding: 14px 16px; background: transparent;
-      border: none; border-bottom: 1px solid var(--border); color: var(--navy); cursor: pointer; display: block;
-    }
-    .fam-item-btn:last-child { border-bottom: none; }
-    .fam-item-btn:hover { background-color: var(--slate-100); }
-    .fam-item-btn.active { background-color: var(--navy); color: var(--white); }
-    .mat-grades-pane { padding: 22px; border-bottom: 1px solid var(--border); }
-    @media (min-width: 1024px) { .mat-grades-pane { border-bottom: none; border-right: 1px solid var(--border); } }
-    .grade-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .grade-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
     .g-pill {
-      padding: 7px 11px; font-size: 12px; font-weight: 600;
-      background-color: var(--slate-50); color: var(--navy);
-      border: 1px solid var(--border); cursor: pointer;
+      padding: 6px 10px; font-size: 12px; font-weight: 600;
+      background-color: transparent; color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.45); cursor: pointer;
     }
-    .g-pill:hover { border-color: var(--cobalt); }
-    .g-pill.selected { background-color: var(--cobalt); border-color: var(--cobalt); color: var(--white); font-weight: 700; }
-    .mat-detail-pane { padding: 22px; background-color: var(--slate-50); display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+    .g-pill:hover { border-color: var(--white); }
+    .g-pill.selected { background-color: var(--white); border-color: var(--white); color: var(--navy); font-weight: 700; }
+    .g-pill:focus-visible, .mat-quote a:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+    .mat-selected { font-family: var(--font-display); font-size: 22px; font-weight: 700; line-height: 1.15; }
+    .mat-quote .btn-outline-navy { width: 100%; padding: 11px 12px; border-color: var(--white); }
+    .mat-no-match { padding: 24px; background-color: var(--white); border: 1px solid var(--border); font-size: 14px; color: var(--muted); }
+    .mat-no-match:empty { display: none; }
+    @media (max-width: 639px) { .proc-specs { grid-template-columns: 1fr; } }
 
     /* International Standards Cross-Reference Table */
     .data-table-wrap { width: 100%; overflow-x: auto; background-color: var(--white); border: 1px solid var(--border); }
@@ -289,7 +289,28 @@
       </a>
       <nav class="nav-links" aria-label="Main Navigation">
         <a href="index.html">Home</a>
-        <a href="services.html" class="active">Services</a>
+        <div class="nav-dropdown">
+          <a href="services.html" class="active">Services &#9662;</a>
+          <div class="nav-dropdown-panel">
+            <a href="cnc-machining.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">CNC Machining</strong>
+              <span style="font-size:11px;color:var(--muted);">Turning, VMC (3000&times;2000&times;700), VTL, Multi-Axis, Gun Drilling</span>
+            </a>
+            <a href="sheet-metal.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Sheet Metal Fabrication</strong>
+              <span style="font-size:11px;color:var(--muted);">Laser Cutting, Waterjet Cutting, CNC Bending (MS &amp; SS)</span>
+            </a>
+            <a href="forging.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Forging</strong>
+              <span style="font-size:11px;color:var(--muted);">Open Die, Closed Die &amp; Ring Forging</span>
+            </a>
+            <a href="al-pressure-die-casting.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Aluminium Pressure Die Casting</strong>
+              <span style="font-size:11px;color:var(--muted);">Per Customer Drawings &amp; Samples</span>
+            </a>
+          </div>
+        </div>
+        <a href="products.html">Products</a>
         <a href="facilities.html">Manufacturing Facilities</a>
         <a href="industries.html">Industries We Serve</a>
         <a href="quality.html">Quality</a>
@@ -305,6 +326,7 @@
     <div id="mobile-nav" class="mobile-nav">
       <a href="index.html" onclick="toggleMobileNav()">Home</a>
       <a href="services.html" onclick="toggleMobileNav()" style="color:var(--cobalt);">Services</a>
+      <a href="products.html" onclick="toggleMobileNav()">Products</a>
       <a href="facilities.html" onclick="toggleMobileNav()">Manufacturing Facilities</a>
       <a href="industries.html" onclick="toggleMobileNav()">Industries We Serve</a>
       <a href="quality.html" onclick="toggleMobileNav()">Quality</a>
@@ -390,7 +412,7 @@
           <div class="sec-tag">Strictly Separated Alloy Reference</div>
           <h2 class="sec-h2">Machining vs. Fabrication Material Grades</h2>
           <p class="sec-intro">
-            Switch between <strong>CNC Machining (7 Alloy Families)</strong> and <strong>Sheet Metal Fabrication (Carbon/Mild Steel &amp; Stainless Steel Only)</strong>. Click any grade to inspect standard notes.
+            Switch between <strong>CNC Machining (7 Alloy Families)</strong> and <strong>Sheet Metal Fabrication (Carbon/Mild Steel &amp; Stainless Steel Only)</strong>. Scroll through each alloy family and click any grade to select it.
           </p>
         </div>
         <div class="mode-switch">
@@ -412,22 +434,8 @@
         <strong>Sheet Metal Fabrication Material Scope:</strong> Shows only applicable Carbon Steel / Mild Steel, Engineering Carbon/Alloy Steel (where fabrication is offered), and Stainless Steel grades. Aluminium, copper, brass, and nickel-alloy machining materials are excluded from the fabrication material list.
       </div>
 
-      <div class="mat-board">
-        <div id="mat-fam-rail" class="mat-rail"></div>
-        <div class="mat-grades-pane">
-          <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--border);">
-            <span id="mat-active-fam-title" style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--navy);text-transform:uppercase;">Carbon &amp; Alloy Steel</span>
-            <span id="mat-active-fam-count" style="font-size:11px;font-weight:700;color:var(--cobalt);">10 GRADES</span>
-          </div>
-          <div id="mat-grade-pills" class="grade-pills"></div>
-        </div>
-        <div class="mat-detail-pane">
-          <div id="mat-inspector-box"></div>
-          <div style="padding-top:14px;border-top:1px solid var(--border);">
-            <a href="contact.html" class="btn-cobalt" style="width:100%;">Quote This Grade in RFQ &rarr;</a>
-          </div>
-        </div>
-      </div>
+      <ol id="proc-stack" class="proc-stack"></ol>
+      <div id="mat-no-match" class="mat-no-match" role="status"></div>
     </div>
   </section>
 
@@ -574,23 +582,24 @@
           </div>
         </div>
         <div>
-          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Material Families</div>
-          <ul class="footer-links">
-            <li><a href="#sec-workbench" onclick="switchMatScope('machining');pickMatFamily(0)">Carbon &amp; Alloy Steel</a></li>
-            <li><a href="#sec-workbench" onclick="switchMatScope('machining');pickMatFamily(1)">Stainless Steel</a></li>
-            <li><a href="#sec-workbench" onclick="switchMatScope('machining');pickMatFamily(2)">Aluminium, Copper &amp; Brass</a></li>
-            <li><a href="#sec-workbench" onclick="switchMatScope('machining');pickMatFamily(5)">Special Nickel Alloys</a></li>
-            <li><a href="#sec-workbench" onclick="switchMatScope('fabrication')">Fabrication (MS &amp; SS Only)</a></li>
-          </ul>
-        </div>
-        <div>
-          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Navigation</div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Quick Links</div>
           <ul class="footer-links">
             <li><a href="index.html">Home</a></li>
             <li><a href="services.html">Services</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="facilities.html">Manufacturing Facilities</a></li>
+            <li><a href="industries.html">Industries We Serve</a></li>
+            <li><a href="quality.html">Quality &amp; Inspection</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Services</div>
+          <ul class="footer-links">
             <li><a href="cnc-machining.html">CNC Machining</a></li>
             <li><a href="sheet-metal.html">Sheet Metal Fabrication</a></li>
-            <li><a href="material-grades.html" style="color:var(--cobalt);font-weight:700;">Material Grades &amp; Standards</a></li>
+            <li><a href="forging.html">Forging</a></li>
+            <li><a href="al-pressure-die-casting.html">Aluminium Pressure Die Casting</a></li>
           </ul>
         </div>
         <div>
@@ -629,6 +638,7 @@
     </div>
   </div>
 
+  <script src="process-stack.js"></script>
   <script>
     function toggleMobileNav() {
       var el = document.getElementById('mobile-nav');
@@ -639,36 +649,43 @@
       machining: [
         {
           name: 'Carbon & Alloy Steel',
+          img: 'https://images.unsplash.com/photo-1763926026024-2b294669e255?auto=format&fit=crop&w=900&q=80',
           grades: ['IS 2062 E250/E350/E410', 'EN8/C45', 'EN9', 'EN19/42CrMo4', 'EN24/817M40', 'ASTM A36', 'ASTM A105', 'ASTM A216 WCB', 'IS 1079', 'IS 5986'],
           note: 'CNC machining across carbon & alloy steel grades subject to drawing, specification, stock availability and order confirmation.'
         },
         {
           name: 'Stainless Steel',
+          img: 'https://images.unsplash.com/photo-1671404910386-8c2a9ae40efd?auto=format&fit=crop&w=900&q=80',
           grades: ['SS 304/304L', '316/316L', '321', '310/310S', '410', '420', '430', '17-4 PH', '904L', '440C'],
           note: 'Austenitic, martensitic, ferritic, precipitation-hardening and super-austenitic stainless grades for precision CNC machining.'
         },
         {
           name: 'Aluminium',
+          img: 'https://images.unsplash.com/photo-1624841970647-87dce8628d72?auto=format&fit=crop&w=900&q=80',
           grades: ['1050', '1060', '1100', '2014', '2024', '3003', '5052', '5083', '6061', '6063', '6082', '7075', 'LM6', 'ADC12'],
           note: 'Wrought and cast aluminium alloys for CNC turning, VMC, multi-axis and post-casting machining.'
         },
         {
           name: 'Copper',
+          img: 'https://images.unsplash.com/photo-1613031595478-de64daa4b8f9?auto=format&fit=crop&w=900&q=80',
           grades: ['C11000 (ETP)', 'C10100', 'C10200', 'C12200', 'C14500'],
           note: 'Electrolytic tough pitch, oxygen-free, deoxidized and free-machining copper grades.'
         },
         {
           name: 'Brass',
+          img: 'https://images.unsplash.com/photo-1589870446935-ce8bc41685b8?auto=format&fit=crop&w=900&q=80',
           grades: ['CZ121/CW614N', 'CZ122 (confirm exact specification)', 'C26000', 'C26800', 'C36000', 'C46400', 'C48500'],
           note: 'Free-machining, forging, cartridge and naval brass grades (confirm exact specification where noted).'
         },
         {
           name: 'Special Nickel Alloys',
+          img: 'https://images.unsplash.com/photo-1645418245061-6490355fc74c?auto=format&fit=crop&w=900&q=80',
           grades: ['Inconel 600', '601', '625', '718', 'X-750', 'Monel 400', 'K-500', 'Hastelloy C-276', 'C-22', 'B-2'],
           note: 'High-temperature and corrosion-resistant nickel alloys processed subject to stock and order confirmation.'
         },
         {
           name: 'Other Engineering & Tool Steels',
+          img: 'https://images.unsplash.com/photo-1744302448183-b401c7bcaac6?auto=format&fit=crop&w=900&q=80',
           grades: ['EN31/100Cr6', 'EN36 / 655M13', 'EN353', '16MnCr5', '20MnCr5', '34CrNiMo6', 'H13', 'D2', 'OHNS', 'P20'],
           note: 'Bearing, case-carburizing, high-tensile alloy and hot/cold-work tool steels.'
         }
@@ -676,16 +693,19 @@
       fabrication: [
         {
           name: 'Carbon Steel / Mild Steel',
+          img: 'https://images.unsplash.com/photo-1671022442106-c787685d9fed?auto=format&fit=crop&w=900&q=80',
           grades: ['IS 2062 E250', 'IS 2062 E350', 'IS 2062 E410', 'ASTM A36', 'IS 1079 (sheet)', 'IS 5986 (hot rolled sheet / strip)'],
           note: 'Applicable carbon steel / mild steel grades for CNC laser/waterjet cutting, CNC bending and fabrication.'
         },
         {
           name: 'Engineering Carbon / Alloy Steel (where offered)',
+          img: 'https://images.unsplash.com/photo-1705490899854-2e4b15a0c811?auto=format&fit=crop&w=900&q=80',
           grades: ['EN8/C45', 'EN9', 'EN19/42CrMo4', 'EN24/817M40'],
           note: 'Listed where applicable sheet/plate forms and thicknesses can be sourced and fabricated.'
         },
         {
           name: 'Stainless Steel',
+          img: 'https://images.unsplash.com/photo-1697698532602-ccf880036281?auto=format&fit=crop&w=900&q=80',
           grades: ['SS 304', 'SS 304L', 'SS 316', 'SS 316L', 'SS 321', 'SS 310/310S', 'SS 410', 'SS 420', 'SS 430', 'SS 904L'],
           note: 'Stainless steel grades applicable for fabrication subject to availability and customer specification.'
         }
@@ -693,76 +713,60 @@
     };
 
     var curMatScope = 'machining';
-    var curFamIdx = 0;
-    var curGradeVal = 'IS 2062 E250/E350/E410';
+    var procStack = createProcStack('proc-stack');
 
     function switchMatScope(scope) {
       curMatScope = scope;
-      curFamIdx = 0;
-      curGradeVal = matCatalog[scope][0].grades[0];
       document.getElementById('mode-machining').classList.toggle('active', scope === 'machining');
       document.getElementById('mode-fabrication').classList.toggle('active', scope === 'fabrication');
       document.getElementById('fab-exclusion-banner').style.display = scope === 'fabrication' ? 'block' : 'none';
       renderMatBoard();
     }
 
+    // Footer links: clear any search so every family is present, then scroll to the card
     function pickMatFamily(idx) {
-      curFamIdx = idx;
-      var fam = matCatalog[curMatScope][idx];
-      if (fam && fam.grades.length > 0) curGradeVal = fam.grades[0];
+      document.getElementById('mat-filter-input').value = '';
       renderMatBoard();
+      procStack.goTo(idx);
     }
 
-    function pickGradeVal(g) {
-      curGradeVal = g;
-      renderMatBoard();
-    }
-
-    function renderMatBoard() {
-      var q = (document.getElementById('mat-filter-input').value || '').toLowerCase().trim();
-      var list = matCatalog[curMatScope];
-      var rail = document.getElementById('mat-fam-rail');
-
-      rail.innerHTML = list.map(function (f, i) {
-        var cnt = f.grades.filter(function (g) {
-          return !q || g.toLowerCase().indexOf(q) !== -1 || f.name.toLowerCase().indexOf(q) !== -1;
-        }).length;
-        var active = i === curFamIdx;
-        return '<button type="button" class="fam-item-btn ' + (active ? 'active' : '') + '" onclick="pickMatFamily(' + i + ')">' +
-          '<div style="display:flex;justify-content:space-between;font-size:10.5px;">' +
-            '<span style="font-weight:700;color:' + (active ? 'var(--cyan)' : 'var(--cobalt)') + ';">ALLOY FAMILY</span>' +
-            '<span style="opacity:0.8;">' + cnt + ' GRADES</span>' +
-          '</div>' +
-          '<div style="font-family:var(--font-display);font-size:19px;font-weight:700;text-transform:uppercase;margin-top:2px;line-height:1.15;">' + f.name + '</div>' +
-        '</button>';
-      }).join('');
-
-      var fam = list[curFamIdx] || list[0];
-      var filtered = fam.grades.filter(function (g) {
-        return !q || g.toLowerCase().indexOf(q) !== -1 || fam.name.toLowerCase().indexOf(q) !== -1;
+    function pickGrade(btn) {
+      btn.parentNode.querySelectorAll('.g-pill').forEach(function (b) {
+        b.classList.toggle('selected', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
       });
+      btn.closest('.proc-info').querySelector('.mat-selected').textContent = btn.textContent;
+    }
 
-      document.getElementById('mat-active-fam-title').textContent = fam.name;
-      document.getElementById('mat-active-fam-count').textContent = filtered.length + ' GRADES';
-
-      var pillsEl = document.getElementById('mat-grade-pills');
-      if (filtered.length === 0) {
-        pillsEl.innerHTML = '<div style="font-size:12.5px;color:var(--muted);">No matching grades in <strong>' + fam.name + '</strong> for &ldquo;' + q + '&rdquo;.</div>';
-      } else {
-        pillsEl.innerHTML = filtered.map(function (g) {
-          var sel = g === curGradeVal;
-          var esc = g.replace(/'/g, "\\'");
-          return '<button type="button" class="g-pill ' + (sel ? 'selected' : '') + '" onclick="pickGradeVal(\'' + esc + '\')">' + g + '</button>';
-        }).join('');
-      }
-
-      document.getElementById('mat-inspector-box').innerHTML =
-        '<div style="font-size:11px;font-weight:700;color:var(--cobalt);text-transform:uppercase;">Selected Grade / Standard</div>' +
-        '<div style="font-family:var(--font-display);font-size:26px;font-weight:700;color:var(--navy);margin:4px 0;">' + curGradeVal + '</div>' +
-        '<div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Scope: <strong style="color:var(--navy);">' + fam.name + '</strong></div>' +
-        '<div style="padding:12px;background:var(--white);border:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.55;">' +
-          fam.note + ' Subject to drawing, specification, stock availability and order confirmation.' +
+    function famInfoHtml(fam, grades) {
+      var terms = 'Subject to drawing, specification, stock availability and order confirmation.';
+      return '<div class="grade-pills">' + grades.map(function (g, i) {
+          return '<button type="button" class="g-pill ' + (i === 0 ? 'selected' : '') + '" aria-pressed="' + (i === 0) + '" onclick="pickGrade(this)">' + g + '</button>';
+        }).join('') + '</div>' +
+        '<p class="proc-desc">' + fam.note + (fam.note.indexOf('order confirmation') === -1 ? ' ' + terms : '') + '</p>' +
+        '<div class="proc-specs">' +
+          '<div><div class="proc-spec-lbl">Selected Grade / Standard</div><div class="mat-selected">' + grades[0] + '</div></div>' +
+          '<div class="mat-quote"><a href="contact.html" class="btn-outline-navy">Quote This Grade in RFQ &rarr;</a></div>' +
         '</div>';
+    }
+
+    // One card per alloy family; the search keeps only families with a matching grade
+    function renderMatBoard() {
+      var query = document.getElementById('mat-filter-input').value.trim();
+      var q = query.toLowerCase();
+      var cards = [];
+      matCatalog[curMatScope].forEach(function (fam) {
+        var grades = fam.grades.filter(function (g) {
+          return !q || g.toLowerCase().indexOf(q) !== -1 || fam.name.toLowerCase().indexOf(q) !== -1;
+        });
+        if (!grades.length) return;
+        cards.push({
+          name: fam.name, tag: 'ALLOY FAMILY', status: grades.length + (grades.length === 1 ? ' GRADE' : ' GRADES'),
+          img: fam.img, infoHtml: famInfoHtml(fam, grades)
+        });
+      });
+      procStack.render(cards);
+      document.getElementById('mat-no-match').textContent = cards.length ? '' : 'No matching grades for \u201C' + query + '\u201D.';
     }
 
     var wfLabels = [
@@ -786,7 +790,7 @@
     var mgGallery = [
       { tag: 'CARBON & ALLOY', title: 'Carbon & Alloy Steel Bars', img: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80', desc: 'IS 2062, EN8/C45, EN19/42CrMo4, EN24/817M40 & ASTM A105 stock.' },
       { tag: 'STAINLESS', title: 'Stainless Steel Sheets & Bars', img: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=800&q=80', desc: 'SS 304/304L, 316/316L, 321, 310/310S, 17-4 PH & 904L grades.' },
-      { tag: 'AL / CU / BRASS', title: 'Non-Ferrous Alloys', img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80', desc: 'Aluminium 6061/7075/ADC12, Copper C11000 & Brass CZ121 for machining.' },
+      { tag: 'AL / CU / BRASS', title: 'Non-Ferrous Alloys', img: 'https://images.unsplash.com/photo-1625465104346-1ec72f86a54b?auto=format&fit=crop&w=800&q=80', desc: 'Aluminium 6061/7075/ADC12, Copper C11000 & Brass CZ121 for machining.' },
       { tag: 'NICKEL / TOOL', title: 'Nickel & Tool Steels', img: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=80', desc: 'Inconel 625/718, Monel 400, Hastelloy C-276, H13, D2 & P20 grades.' }
     ];
 

@@ -1,0 +1,39 @@
+/* "Details for Aluminium Pressure Die Casting" on al-pressure-die-casting.html (uses the page's colour variables) */
+.dc-figures { display: grid; grid-template-columns: 1fr; gap: 1px; margin: 0; background: rgba(255, 255, 255, 0.16); border-bottom: 4px solid var(--cyan); }
+@media (min-width: 900px) { .dc-figures { grid-template-columns: repeat(3, 1fr); } }
+.dc-figures div { background: var(--navy); padding: 22px 22px 20px; }
+.dc-figures dt { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #9FD6F5; }
+.dc-figures dd { margin: 6px 0 0; font-family: var(--font-display); font-size: clamp(26px, 3vw, 36px); font-weight: 800; line-height: 1.05; color: var(--white); }
+
+.dc-body { display: grid; grid-template-columns: 1fr; border: 1px solid var(--border); border-top: none; background: var(--white); }
+@media (min-width: 1000px) { .dc-body { grid-template-columns: 1.2fr 1fr; } }
+.dc-photo { position: relative; min-height: 300px; margin: 0; background: #D9DADF; }
+.dc-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.dc-text { padding: 8px 28px; }
+.dc-item { padding: 22px 0; }
+.dc-item + .dc-item { border-top: 1px solid var(--border); }
+.dc-item h3 { font-family: var(--font-display); font-size: 21px; font-weight: 700; text-transform: uppercase; color: var(--navy); margin: 0 0 8px; }
+.dc-item p { font-size: 14px; color: var(--ink); line-height: 1.65; margin: 0; }
+
+.dc-chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.dc-chips li { border: 1px solid var(--border); background: var(--slate-50); padding: 6px 12px; font-size: 13px; font-weight: 600; color: var(--navy); }
+@media (max-width: 599px) { .dc-text { padding: 4px 16px; } }
+
+/* Machines for Al pressure die casting */
+.dm-sec { background: var(--navy); }
+.dm-sec .sec-tag { color: var(--cyan); }
+.dm-sec .sec-h2, .dm-sec .sec-intro { color: var(--white); }
+.dm-sec .sec-head { border-color: rgba(255, 255, 255, 0.18); }
+.dm-photo { margin: 0; height: clamp(240px, 40vw, 480px); overflow: hidden; }
+.dm-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 62%; }
+.dm-list { list-style: none; margin: -64px 24px 0; padding: 0; position: relative; display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 800px) { .dm-list { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 599px) { .dm-list { margin: 16px 0 0; } }
+.dm-card { background: var(--white); border-top: 5px solid var(--cyan); padding: 22px 24px 20px; box-shadow: 0 16px 32px rgba(0, 0, 0, 0.25); }
+.dm-ton { display: block; font-family: var(--font-display); font-size: 62px; font-weight: 800; line-height: 1; color: var(--navy); }
+.dm-ton small { font-size: 24px; color: var(--cobalt); margin-left: 6px; text-transform: uppercase; }
+.dm-card h3 { font-size: 13px; font-weight: 600; color: var(--muted); margin: 8px 0 14px; }
+.dm-qty { display: flex; align-items: baseline; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 12px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.dm-qty b { font-family: var(--font-display); font-size: 26px; letter-spacing: 0; color: var(--navy); }
+.dm-note { font-size: 12px; color: #C9D6E8; margin: 20px 0 0; }
+.dm-note a { color: inherit; text-decoration: underline; }

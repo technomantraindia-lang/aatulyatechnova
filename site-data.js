@@ -508,7 +508,7 @@ window.AATULYA_DEFAULT_DATA = {
       title: "Pressure Die-Cast Aluminium Housing",
       process: "Aluminium Pressure Die Casting (Partner)",
       material: "ADC12 / LM6 • Chromate + Powder Coat",
-      image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80",
+      image: "https://images.unsplash.com/photo-1625465104346-1ec72f86a54b?auto=format&fit=crop&w=700&q=80",
       desc: "High-pressure die-cast aluminium enclosure with post-cast CNC face milling and protective industrial powder coating."
     }
   ],

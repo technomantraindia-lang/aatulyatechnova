@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
+  <link href="process-stack.css" rel="stylesheet" />
   <style>
     /* =====================================================================
        1. DESIGN SYSTEM & STRICT LIGHT-THEME INDUSTRIAL PALETTE
@@ -105,6 +106,13 @@
     @media (min-width: 1180px) { .nav-links { display: flex; } }
     .nav-links a { padding: 6px 0; border-bottom: 2px solid transparent; transition: color 0.15s ease, border-color 0.15s ease; }
     .nav-links a:hover, .nav-links a.active { color: var(--cobalt); border-bottom-color: var(--cobalt); }
+    .nav-dropdown { position: relative; }
+    .nav-dropdown-panel { display: none; position: absolute; top: 100%; left: 0; width: 320px; background-color: var(--white); border: 1px solid var(--border); box-shadow: 0 12px 26px rgba(4, 22, 56, 0.08); z-index: 70; }
+    .nav-dropdown:hover .nav-dropdown-panel,
+    .nav-dropdown:focus-within .nav-dropdown-panel { display: block; }
+    .nav-dropdown-panel a { display: block; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+    .nav-dropdown-panel a:last-child { border-bottom: none; }
+    .nav-dropdown-panel a:hover { background-color: var(--slate-100); }
 
     .header-right { display: flex; align-items: center; gap: 10px; }
 
@@ -180,25 +188,6 @@
       border: 1px solid var(--border); border-left: 4px solid var(--cobalt);
       font-size: 13px; color: var(--ink); line-height: 1.6; margin-bottom: 24px;
     }
-
-    /* Interactive 5-Treatment Explorer (Blackodize, Anodize, EP, Pickling, HDG) */
-    .proc-layout { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
-    @media (min-width: 1024px) { .proc-layout { grid-template-columns: 4fr 8fr; } }
-    .proc-rail { background-color: var(--white); border: 1px solid var(--border); }
-    .proc-btn {
-      width: 100%; text-align: left; padding: 15px 18px; background-color: var(--white);
-      color: var(--navy); border: none; border-bottom: 1px solid var(--border); cursor: pointer; display: block;
-      transition: background-color 0.15s ease;
-    }
-    .proc-btn:last-child { border-bottom: none; }
-    .proc-btn:hover { background-color: var(--slate-100); }
-    .proc-btn.active { background-color: var(--navy); color: var(--white); }
-    .proc-panel { background-color: var(--white); border: 1px solid var(--border); padding: 24px; }
-    @media (min-width: 640px) { .proc-panel { padding: 30px; } }
-    .spec-grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 16px; }
-    @media (min-width: 640px) { .spec-grid-2 { grid-template-columns: repeat(2, 1fr); } }
-    .spec-box { padding: 14px; background-color: var(--slate-50); border: 1px solid var(--border); }
-    .spec-box-lbl { font-size: 10.5px; font-weight: 700; color: var(--cobalt); text-transform: uppercase; margin-bottom: 4px; letter-spacing: 0.04em; }
 
     /* Substrate Compatibility Checker */
     .compat-box { background-color: var(--white); border: 1px solid var(--border); border-top: 4px solid var(--cobalt); padding: 26px; }
@@ -294,7 +283,28 @@
       </a>
       <nav class="nav-links" aria-label="Main Navigation">
         <a href="index.html">Home</a>
-        <a href="services.html" class="active">Services</a>
+        <div class="nav-dropdown">
+          <a href="services.html" class="active">Services &#9662;</a>
+          <div class="nav-dropdown-panel">
+            <a href="cnc-machining.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">CNC Machining</strong>
+              <span style="font-size:11px;color:var(--muted);">Turning, VMC (3000&times;2000&times;700), VTL, Multi-Axis, Gun Drilling</span>
+            </a>
+            <a href="sheet-metal.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Sheet Metal Fabrication</strong>
+              <span style="font-size:11px;color:var(--muted);">Laser Cutting, Waterjet Cutting, CNC Bending (MS &amp; SS)</span>
+            </a>
+            <a href="forging.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Forging</strong>
+              <span style="font-size:11px;color:var(--muted);">Open Die, Closed Die &amp; Ring Forging</span>
+            </a>
+            <a href="al-pressure-die-casting.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Aluminium Pressure Die Casting</strong>
+              <span style="font-size:11px;color:var(--muted);">Per Customer Drawings &amp; Samples</span>
+            </a>
+          </div>
+        </div>
+        <a href="products.html">Products</a>
         <a href="facilities.html">Manufacturing Facilities</a>
         <a href="industries.html">Industries We Serve</a>
         <a href="quality.html">Quality</a>
@@ -310,6 +320,7 @@
     <div id="mobile-nav" class="mobile-nav">
       <a href="index.html" onclick="toggleMobileNav()">Home</a>
       <a href="services.html" onclick="toggleMobileNav()" style="color:var(--cobalt);">Services</a>
+      <a href="products.html" onclick="toggleMobileNav()">Products</a>
       <a href="facilities.html" onclick="toggleMobileNav()">Manufacturing Facilities</a>
       <a href="industries.html" onclick="toggleMobileNav()">Industries We Serve</a>
       <a href="quality.html" onclick="toggleMobileNav()">Quality</a>
@@ -398,18 +409,15 @@
         <div class="sec-tag">Featured Surface Treatments</div>
         <h2 class="sec-h2">Blackodize, Anodize, EP, Pickling &amp; HDG</h2>
         <p class="sec-intro">
-          Select any of the five primary surface treatments to inspect base substrate suitability, typical applications, coating characteristics, and finish notes.
+          Scroll through the five primary surface treatments to inspect base substrate suitability, typical applications, coating characteristics, and finish notes.
         </p>
       </div>
 
       <div class="partner-notice">
-        <strong>Outsourced Finishing Scope:</strong> Only surface treatment and heat treatment are outsourced through qualified finishing partners. Actual suitability depends on base material, alloy, component geometry, dimensional tolerances, and customer specification.
+        <strong>Outsourced Finishing Scope:</strong> Only surface treatment and heat treatment are outsourced. Actual suitability depends on base material, alloy, component geometry, dimensional tolerances, and customer specification.
       </div>
 
-      <div class="proc-layout">
-        <div id="st-rail" class="proc-rail"></div>
-        <div id="st-panel" class="proc-panel"></div>
-      </div>
+      <ol id="proc-stack" class="proc-stack"></ol>
     </div>
   </section>
 
@@ -595,23 +603,24 @@
           </div>
         </div>
         <div>
-          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Core Treatments</div>
-          <ul class="footer-links">
-            <li><a href="#sec-explorer" onclick="pickStProc(0)">Blackodize (Black Oxide)</a></li>
-            <li><a href="#sec-explorer" onclick="pickStProc(1)">Anodize (Natural / Colour / Hard)</a></li>
-            <li><a href="#sec-explorer" onclick="pickStProc(2)">EP (Electropolishing)</a></li>
-            <li><a href="#sec-explorer" onclick="pickStProc(3)">Pickling &amp; Passivation</a></li>
-            <li><a href="#sec-explorer" onclick="pickStProc(4)">HDG (Hot Dip Galvanizing)</a></li>
-          </ul>
-        </div>
-        <div>
-          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Navigation</div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Quick Links</div>
           <ul class="footer-links">
             <li><a href="index.html">Home</a></li>
             <li><a href="services.html">Services</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="facilities.html">Manufacturing Facilities</a></li>
+            <li><a href="industries.html">Industries We Serve</a></li>
+            <li><a href="quality.html">Quality &amp; Inspection</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Services</div>
+          <ul class="footer-links">
             <li><a href="cnc-machining.html">CNC Machining</a></li>
             <li><a href="sheet-metal.html">Sheet Metal Fabrication</a></li>
-            <li><a href="surface-treatment.html" style="color:var(--cobalt);font-weight:700;">Surface Treatment</a></li>
+            <li><a href="forging.html">Forging</a></li>
+            <li><a href="al-pressure-die-casting.html">Aluminium Pressure Die Casting</a></li>
           </ul>
         </div>
         <div>
@@ -650,6 +659,7 @@
     </div>
   </div>
 
+  <script src="process-stack.js"></script>
   <script>
     function toggleMobileNav() {
       var el = document.getElementById('mobile-nav');
@@ -660,7 +670,7 @@
       {
         tag: 'BLACKODIZE', name: 'Blackodize (Black Oxide)',
         spec: 'Conversion Coating • Negligible Dimensional Build-Up',
-        img: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=80',
+        img: 'https://images.unsplash.com/photo-1548683726-203119be6a39?auto=format&fit=crop&w=900&q=80',
         desc: 'Black oxide conversion finish for carbon and alloy steel machined components providing mild corrosion resistance (with oil/wax seal), glare reduction, and uniform matte black appearance with virtually zero dimensional change.',
         substrate: 'Carbon Steel, Low-Alloy Steel (EN8, EN19, EN24)',
         note: 'Not a standard treatment for stainless steel or aluminium.'
@@ -668,7 +678,7 @@
       {
         tag: 'ANODIZE', name: 'Anodize (Natural, Colour & Hard Type III)',
         spec: 'Electrochemical Oxide Layer for Aluminium',
-        img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80',
+        img: 'https://images.unsplash.com/photo-1621235218916-91cf741819be?auto=format&fit=crop&w=900&q=80',
         desc: 'Enhances wear resistance, corrosion protection, electrical insulation, and cosmetic finish on CNC-machined and die-cast aluminium components. Available in natural, colour, and Hard Anodizing (Type III).',
         substrate: 'Aluminium Alloys (6061, 6082, 5052, 7075, ADC12)',
         note: 'Account for dimensional build-up on precision mating bores and threads.'
@@ -676,7 +686,7 @@
       {
         tag: 'EP', name: 'EP (Electropolishing)',
         spec: 'Electrochemical Smoothing & Cleanability',
-        img: 'https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=900&q=80',
+        img: 'https://images.unsplash.com/photo-1513828418004-7aa1c7e5c824?auto=format&fit=crop&w=900&q=80',
         desc: 'Removes a microscopic surface layer on stainless steel to level peaks, eliminate burrs, brighten appearance, and significantly improve corrosion resistance and hygienic cleanability.',
         substrate: 'Stainless Steel (SS 304/304L, SS 316/316L, 904L)',
         note: 'Ideal for chemical, marine, food/pharma & high-purity machined/fabricated parts.'
@@ -684,7 +694,7 @@
       {
         tag: 'PICKLING', name: 'Pickling (and Passivation)',
         spec: 'Weld Heat-Tint & Oxide Scale Removal',
-        img: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=900&q=80',
+        img: 'https://images.unsplash.com/photo-1642797735471-3e90055c5ff9?auto=format&fit=crop&w=900&q=80',
         desc: 'Removes weld heat tint, oxide scale, and free iron contamination after stainless steel welding and fabrication, restoring a clean corrosion-resistant surface (typically paired with Passivation).',
         substrate: 'Stainless Steel Fabricated & Welded Assemblies',
         note: 'Essential post-weld treatment for SS 304/316 fabrications.'
@@ -692,54 +702,24 @@
       {
         tag: 'HDG', name: 'HDG (Hot Dip Galvanizing)',
         spec: 'Heavy-Duty Zinc Coating for Structural Steel',
-        img: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=900&q=80',
+        img: 'https://images.unsplash.com/photo-1520697517317-6767553cc51a?auto=format&fit=crop&w=900&q=80',
         desc: 'Thick, metallurgically bonded zinc coating providing long-term outdoor corrosion protection for fabricated carbon steel frames, brackets, and structural assemblies.',
         substrate: 'Carbon Steel / Mild Steel (IS 2062, ASTM A36)',
         note: 'Venting holes & thread clearance required. Not standard for stainless steel.'
       }
     ];
 
-    var activeStIdx = 0;
+    var procStack = createProcStack('proc-stack');
+    procStack.render(stProcs.map(function (p) {
+      return {
+        name: p.name, tag: p.tag, status: 'FINISH', cap: p.spec, desc: p.desc, img: p.img,
+        facts: [['Applicable Substrates', p.substrate], ['Engineering Note', p.note]]
+      };
+    }));
 
-    function buildStProcs() {
-      var rail = document.getElementById('st-rail');
-      if (!rail) return;
-      rail.innerHTML = stProcs.map(function (p, i) {
-        var act = i === activeStIdx;
-        return '<button type="button" class="proc-btn ' + (act ? 'active' : '') + '" onclick="pickStProc(' + i + ')">' +
-          '<div style="display:flex;justify-content:space-between;font-size:10.5px;">' +
-            '<span style="color:' + (act ? 'var(--cyan)' : 'var(--cobalt)') + ';font-weight:700;">' + p.tag + '</span>' +
-            '<span style="opacity:0.8;">FINISH</span>' +
-          '</div>' +
-          '<div style="font-family:var(--font-display);font-size:20px;font-weight:700;text-transform:uppercase;margin-top:2px;">' + p.name + '</div>' +
-          '<div style="font-size:11px;opacity:0.85;margin-top:2px;">' + p.spec + '</div>' +
-        '</button>';
-      }).join('');
-      renderStPanel(activeStIdx);
-    }
-
+    // Footer links
     function pickStProc(idx) {
-      activeStIdx = idx;
-      buildStProcs();
-    }
-
-    function renderStPanel(idx) {
-      var p = stProcs[idx];
-      var panel = document.getElementById('st-panel');
-      if (!p || !panel) return;
-      var fb = 'https://placehold.co/800x500/F4F7FA/041638?text=' + encodeURIComponent(p.name);
-      panel.innerHTML =
-        '<div class="fig-plate" style="margin-bottom:18px;">' +
-          '<div class="fig-plate-bar"><span>' + p.name.toUpperCase() + '</span><span>' + p.tag + '</span></div>' +
-          '<div class="img-16-10"><img src="' + p.img + '" data-fallback="' + fb + '" onerror="this.onerror=null;this.src=this.dataset.fallback;" alt="' + p.name + '" /></div>' +
-        '</div>' +
-        '<h3 style="font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--navy);text-transform:uppercase;margin:0 0 6px 0;">' + p.name + '</h3>' +
-        '<div style="font-size:13px;font-weight:700;color:var(--cobalt);margin-bottom:10px;">' + p.spec + '</div>' +
-        '<p style="font-size:14px;color:var(--ink);margin:0;line-height:1.6;">' + p.desc + '</p>' +
-        '<div class="spec-grid-2">' +
-          '<div class="spec-box"><div class="spec-box-lbl">Applicable Substrates</div><div style="font-size:12.5px;color:var(--navy);font-weight:600;">' + p.substrate + '</div></div>' +
-          '<div class="spec-box"><div class="spec-box-lbl">Engineering Note</div><div style="font-size:12.5px;color:var(--muted);">' + p.note + '</div></div>' +
-        '</div>';
+      procStack.goTo(idx);
     }
 
     var compatData = {
@@ -801,7 +781,7 @@
 
     var stGallery = [
       { tag: 'BLACKODIZE', title: 'Black Oxide Steel Parts', img: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80', desc: 'Matte black conversion finish on CNC-machined carbon & alloy steel.' },
-      { tag: 'ANODIZE', title: 'Anodized Aluminium', img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80', desc: 'Natural, colour & Hard Type III anodizing for aluminium housings.' },
+      { tag: 'ANODIZE', title: 'Anodized Aluminium', img: 'https://images.unsplash.com/photo-1625465104346-1ec72f86a54b?auto=format&fit=crop&w=800&q=80', desc: 'Natural, colour & Hard Type III anodizing for aluminium housings.' },
       { tag: 'EP / PICKLING', title: 'Pickled & Electropolished SS', img: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=800&q=80', desc: 'Weld-scale removal & bright corrosion-resistant stainless finishes.' },
       { tag: 'HDG', title: 'Hot Dip Galvanized Steel', img: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80', desc: 'Heavy-duty zinc protection for fabricated steel structures.' }
     ];
@@ -838,7 +818,6 @@
       document.getElementById('st-modal').classList.remove('open');
     }
 
-    buildStProcs();
     selectSubstrate('cs');
     buildStGallery();
 

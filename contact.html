@@ -207,6 +207,41 @@
       border-bottom-color: var(--cobalt);
     }
 
+    .nav-dropdown {
+      position: relative;
+    }
+
+    .nav-dropdown-panel {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 320px;
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 26px rgba(4, 22, 56, 0.08);
+      z-index: 70;
+    }
+
+    .nav-dropdown:hover .nav-dropdown-panel,
+    .nav-dropdown:focus-within .nav-dropdown-panel {
+      display: block;
+    }
+
+    .nav-dropdown-panel a {
+      display: block;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-dropdown-panel a:last-child {
+      border-bottom: none;
+    }
+
+    .nav-dropdown-panel a:hover {
+      background-color: var(--slate-100);
+    }
+
     .btn-cobalt {
       display: inline-flex;
       align-items: center;
@@ -684,7 +719,28 @@
 
       <nav class="nav-links" aria-label="Main Navigation">
         <a href="index.html">Home</a>
-        <a href="services.html">Services</a>
+        <div class="nav-dropdown">
+          <a href="services.html">Services &#9662;</a>
+          <div class="nav-dropdown-panel">
+            <a href="cnc-machining.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">CNC Machining</strong>
+              <span style="font-size:11px;color:var(--muted);">Turning, VMC (3000&times;2000&times;700), VTL, Multi-Axis, Gun Drilling</span>
+            </a>
+            <a href="sheet-metal.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Sheet Metal Fabrication</strong>
+              <span style="font-size:11px;color:var(--muted);">Laser Cutting, Waterjet Cutting, CNC Bending (MS &amp; SS)</span>
+            </a>
+            <a href="forging.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Forging</strong>
+              <span style="font-size:11px;color:var(--muted);">Open Die, Closed Die &amp; Ring Forging</span>
+            </a>
+            <a href="al-pressure-die-casting.html">
+              <strong style="font-size:12px;color:var(--navy);display:block;">Aluminium Pressure Die Casting</strong>
+              <span style="font-size:11px;color:var(--muted);">Per Customer Drawings &amp; Samples</span>
+            </a>
+          </div>
+        </div>
+        <a href="products.html">Products</a>
         <a href="facilities.html">Manufacturing Facilities</a>
         <a href="industries.html">Industries We Serve</a>
         <a href="quality.html">Quality</a>
@@ -702,6 +758,7 @@
     <div id="mobile-nav" class="mobile-nav">
       <a href="index.html" onclick="toggleMobileNav()">Home</a>
       <a href="services.html" onclick="toggleMobileNav()">Services</a>
+      <a href="products.html" onclick="toggleMobileNav()">Products</a>
       <a href="facilities.html" onclick="toggleMobileNav()">Manufacturing Facilities</a>
       <a href="industries.html" onclick="toggleMobileNav()">Industries We Serve</a>
       <a href="quality.html" onclick="toggleMobileNav()">Quality</a>
@@ -1027,7 +1084,7 @@
             </div>
           </div>
 
-          <a href="index.html#sec-capabilities" class="btn-outline-navy" style="width:100%;">
+          <a href="facilities.html" class="btn-outline-navy" style="width:100%;">
             Explore Machine Capacities &rarr;
           </a>
         </div>
@@ -1062,24 +1119,25 @@
         </div>
 
         <div>
-          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Capabilities</div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Quick Links</div>
           <ul class="footer-links">
-            <li><a href="index.html#sec-capabilities">CNC Machining</a></li>
-            <li><a href="index.html#sec-capabilities">Sheet Metal Fabrication</a></li>
-            <li><a href="index.html#sec-capabilities">Forging</a></li>
-            <li><a href="index.html#sec-capabilities">Container Corner Blocks</a></li>
-            <li><a href="index.html#sec-capabilities">Aluminium Pressure Die Casting</a></li>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="facilities.html">Manufacturing Facilities</a></li>
+            <li><a href="industries.html">Industries We Serve</a></li>
+            <li><a href="quality.html">Quality &amp; Inspection</a></li>
+            <li><a href="contact.html" aria-current="page" style="color:var(--cobalt);font-weight:700;">Contact Us</a></li>
           </ul>
         </div>
 
         <div>
-          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Navigation</div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;">Services</div>
           <ul class="footer-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="facilities.html">Manufacturing Facilities</a></li>
-            <li><a href="index.html#sec-materials">Material Grades</a></li>
-            <li><a href="industries.html">Industries We Serve</a></li>
-            <li><a href="quality.html">Quality &amp; Inspection</a></li>
+            <li><a href="cnc-machining.html">CNC Machining</a></li>
+            <li><a href="sheet-metal.html">Sheet Metal Fabrication</a></li>
+            <li><a href="forging.html">Forging</a></li>
+            <li><a href="al-pressure-die-casting.html">Aluminium Pressure Die Casting</a></li>
           </ul>
         </div>
 
@@ -1139,6 +1197,30 @@
       var item = btn.parentElement;
       if (item) item.classList.toggle('open');
     }
+
+    // Quote buttons on products.html open this page as contact.html?product=tl (or tr, bl, br, set, sheet)
+    (function prefillProduct() {
+      var names = {
+        tl: 'Container Corner Block - Top Left (TL)',
+        tr: 'Container Corner Block - Top Right (TR)',
+        bl: 'Container Corner Block - Bottom Left (BL)',
+        br: 'Container Corner Block - Bottom Right (BR)',
+        set: 'Container Corner Blocks - TL, TR, BL and BR',
+        sheet: 'ISO Container Corner Casting'
+      };
+      var match = /[?&]product=(tl|tr|bl|br|set|sheet)(?:&|$)/.exec(window.location.search);
+      if (!match) return;
+      var process = 'Container Corner Blocks';
+      var btns = document.querySelectorAll('.dept-btn');
+      for (var i = 0; i < btns.length; i++) {
+        if (btns[i].getAttribute('onclick').indexOf(process) !== -1) selectDept(btns[i], process);
+      }
+      document.getElementById('c-part').value = names[match[1]];
+      if (match[1] === 'sheet') {
+        document.getElementById('c-material').value = 'SCW490';
+        document.getElementById('c-remarks').value = 'Please send the specification sheet for the ISO container corner casting.';
+      }
+    })();
 
     function handleContactSubmit(ev) {
       ev.preventDefault();

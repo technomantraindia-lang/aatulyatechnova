@@ -1,0 +1,37 @@
+/* Forging shop and furnaces section on facilities.html (uses the page's colour variables) */
+.fs-presses { display: grid; grid-template-columns: 1fr; gap: 20px; }
+@media (min-width: 900px) { .fs-presses { grid-template-columns: 1.55fr 1fr; } }
+
+.fs-press { position: relative; min-height: 440px; margin: 0; overflow: hidden; background: var(--navy); }
+.fs-press img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fs-press + .fs-press img { object-position: center bottom; }
+.fs-press figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0; color: var(--white); padding: 70px 24px 22px;
+  background: linear-gradient(180deg, rgba(4, 22, 56, 0) 0, rgba(4, 22, 56, 0.86) 45%, #041638 100%);
+}
+.fs-ton { display: block; font-family: var(--font-display); font-size: clamp(56px, 7vw, 92px); font-weight: 800; line-height: 0.95; }
+.fs-ton small { font-size: 0.38em; color: var(--cyan); margin-left: 8px; text-transform: uppercase; }
+.fs-press h3 { font-family: var(--font-display); font-size: 24px; font-weight: 700; text-transform: uppercase; line-height: 1.1; margin: 6px 0 12px; }
+.fs-press dl { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 0; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.25); }
+.fs-press dt { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #9FD6F5; }
+.fs-press dd { font-size: 14px; font-weight: 600; margin: 2px 0 0; }
+
+.fs-furnaces { display: grid; grid-template-columns: 1fr; margin-top: 56px; border: 1px solid var(--border); border-top: 4px solid var(--navy); }
+@media (min-width: 1000px) { .fs-furnaces { grid-template-columns: 1fr 1.6fr; } }
+.fs-photos { display: grid; grid-template-rows: 1fr 1fr; gap: 4px; min-height: 420px; }
+.fs-photos img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.fs-photos div { position: relative; }
+.fs-photos div img { position: absolute; inset: 0; }
+.fs-list { padding: 26px 28px 10px; }
+.fs-list h3 { font-family: var(--font-display); font-size: 30px; font-weight: 700; text-transform: uppercase; color: var(--navy); margin: 0; }
+.fs-list > p { font-size: 13px; color: var(--muted); margin: 4px 0 8px; }
+.fs-row { padding: 18px 0; border-top: 1px solid var(--border); }
+.fs-row-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+.fs-type { font-size: 13px; font-weight: 700; color: var(--navy); text-transform: uppercase; letter-spacing: 0.04em; }
+.fs-size { font-family: var(--font-display); font-size: 27px; font-weight: 700; color: var(--navy); line-height: 1.1; }
+.fs-size small { font-size: 16px; color: var(--cobalt); }
+/* bar length is proportional to the furnace length, 8 m = full width */
+.fs-bar { height: 10px; background: #EDF1F6; margin: 10px 0 8px; }
+.fs-bar i { display: block; height: 100%; width: calc(var(--len) / 8 * 100%); background: linear-gradient(90deg, var(--navy), var(--cobalt)); }
+.fs-meta { font-size: 12px; color: var(--muted); }
+@media (max-width: 599px) { .fs-list { padding: 20px 16px 6px; } }
