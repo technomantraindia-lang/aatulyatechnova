@@ -30,15 +30,15 @@
 
   function it(name, make, label, size, unit, art, photo) { return { name: name, make: make, label: label, size: size, unit: unit, art: art, photo: photo || '' }; }
   var items = [
-    it('Bore Gauge', 'Yamayo', 'Range', '6 – 12', 'mm', bore, 'instrument-bore-1.jpg'),
-    it('Bore Gauge', 'Yamayo', 'Range', '18 – 35', 'mm', bore, 'instrument-bore-1.jpg'),
-    it('Bore Gauge', 'Yamayo', 'Range', '35 – 60', 'mm', bore, 'instrument-bore-1.jpg'),
-    it('Bore Gauge', 'Mitutoyo', 'Range', '50 – 150', 'mm', bore, 'instrument-bore-2.jpg'),
-    it('Bore Gauge', 'Yamayo', 'Range', '150 – 250', 'mm', bore, 'instrument-bore-2.jpg'),
+    it('Bore Gauge', 'Yamayo', 'Range', '6 – 12', 'mm', bore, 'instrument-bore-yamayo.jpg'),
+    it('Bore Gauge', 'Yamayo', 'Range', '18 – 35', 'mm', bore, 'instrument-bore-yamayo.jpg'),
+    it('Bore Gauge', 'Yamayo', 'Range', '35 – 60', 'mm', bore, 'instrument-bore-yamayo.jpg'),
+    it('Bore Gauge', 'Mitutoyo', 'Range', '50 – 150', 'mm', bore, 'instrument-bore-mitutoyo.jpg'),
+    it('Bore Gauge', 'Yamayo', 'Range', '150 – 250', 'mm', bore, 'instrument-bore-yamayo.jpg'),
     it('Height Gauge', 'Yamayo', 'Range', '0 – 600', 'mm', height, 'instrument-height.jpg'),
     it('Micrometer', 'Yamayo', 'Range', '0 – 300', 'mm', '', 'instrument-micrometer.jpg'),
     it('Vernier Caliper', 'Aerospace', 'Range', '0 – 450', 'mm', '', 'instrument-vernier.jpg'),
-    it('Dial Vernier', 'Mitutoyo', 'Range · 5 nos.', '0 – 300', 'mm', dialVernier, 'instrument-dial-vernier.jpg'),
+    it('Dial Vernier', 'Mitutoyo', 'Range · 5 nos.', '0 – 300', 'mm', dialVernier, 'instrument-dial-caliper.jpg'),
     it('Dial Indicator', 'Mitutoyo', 'Range · 2 nos.', '10', 'mm', '', 'instrument-indicator.jpg'),
     it('Ring Gauge', 'Baker', 'Range', '3 to 30', 'mm', ring, 'instrument-ring.jpg'),
     it('Thread Plug Gauge', 'Baker', 'Range', '3 to 12', 'mm', '', 'instrument-thread-plug.jpg'),
