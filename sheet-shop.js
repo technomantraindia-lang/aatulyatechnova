@@ -10,7 +10,7 @@
   var lasers = [
     { kw: '1.5', make: 'Sigma Mechotronics', photo: 'machine-laser-sigma.jpg', bed: [3150, 1500], cuts: [['Mild steel (MS)', 12], ['Stainless steel (SS)', 6]] },
     { kw: '3', make: 'CES', photo: 'machine-laser-ces.jpg', bed: [6300, 2000], cuts: [['Mild steel (MS)', 16], ['Stainless steel (SS)', 10]] },
-    { kw: '12', make: 'SIL (Suresh Indu Lasers)', photo: 'machine-laser-sil.png', bed: [13150, 3050], cuts: [['Mild steel (MS)', 36], ['Stainless steel (SS)', 20], ['Aluminium', 20]] }
+    { kw: '12', make: 'SIL (Suresh Indu Lasers)', photo: 'machine-laser-sil.jpg', bed: [13150, 3050], cuts: [['Mild steel (MS)', 36], ['Stainless steel (SS)', 20], ['Aluminium', 20]] }
   ];
 
   var others = [

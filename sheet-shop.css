@@ -47,7 +47,3 @@
 .ss-info dd { margin: 0; font-size: 14px; font-weight: 700; color: var(--navy); }
 
 .ss-note { font-size: 12px; color: var(--muted); margin: 24px 0 0; }
-
-/* the SIL picture has a wide empty border of its own */
-.ss-machine { overflow: hidden; }
-.ss-machine img[src="machine-laser-sil.png"] { transform: scale(1.5) translateY(-4%); }
